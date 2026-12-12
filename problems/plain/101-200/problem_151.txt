@@ -1,0 +1,68 @@
+Problem 151: A Preference for A5
+
+<p><b>The setup</b></p>
+<p><b>Paper sizes</b></p>
+<p>The problem uses 5 paper sizes: A1, A2, A3, A4 and A5. A1 is the largest and A5 is the smallest. Cutting a sheet in half gives 2 sheets of the next smaller size:</p>
+<ul>
+<li>1 sheet of A1 gives 2 sheets of A2.</li>
+<li>1 sheet of A2 gives 2 sheets of A3.</li>
+<li>1 sheet of A3 gives 2 sheets of A4.</li>
+<li>1 sheet of A4 gives 2 sheets of A5.</li>
+</ul>
+<p>So one A1 sheet holds enough paper for exactly 16 sheets of A5.</p>
+
+<p><b>The week in the printing shop</b></p>
+<p>A printing shop runs 16 batches (jobs) every week. Each batch needs exactly 1 sheet of special paper of size A5. In this text the batches are numbered 1 to 16.</p>
+<p>The paper is kept in an envelope. Every Monday morning the supervisor opens a new envelope. It contains 1 sheet of size A1 and nothing else.</p>
+<p><b>Batch 1.</b> The supervisor takes the A1 sheet and cuts like this:</p>
+<ol>
+<li>Cut the A1 sheet in half. This gives 2 sheets of A2.</li>
+<li>Cut one of the A2 sheets in half. This gives 2 sheets of A3.</li>
+<li>Cut one of the A3 sheets in half. This gives 2 sheets of A4.</li>
+<li>Cut one of the A4 sheets in half. This gives 2 sheets of A5.</li>
+<li>Use one of the A5 sheets for batch 1.</li>
+</ol>
+<p>All the unused sheets go back into the envelope. After batch 1 the envelope holds 4 sheets: one A2, one A3, one A4 and one A5.</p>
+<div class="center"><img src="resources/images/0151.png" class="dark_img" alt=""></div>
+<p>The picture shows the A1 sheet after the cuts of batch 1. The left half is one A2 sheet. The upper part of the right half is one A3 sheet. Below it are one A4 sheet and, to the right of that, two A5 sheets, one above the other.</p>
+<p><b>Batches 2 to 16.</b> At the beginning of each of these batches, the supervisor does this:</p>
+<ol>
+<li>Take 1 sheet from the envelope at random. Every sheet that is in the envelope at that moment has the same chance of being taken.</li>
+<li>If the sheet is of size A5, use it for the batch.</li>
+<li>If the sheet is larger, cut it in half. Keep one half as it is. If the other half is larger than A5, cut that half in half again. Repeat until an A5 sheet is obtained. Use one A5 sheet for the batch.</li>
+<li>Put all the remaining sheets back into the envelope.</li>
+</ol>
+<p>For example, suppose the supervisor takes an A3 sheet. Cutting it gives 2 sheets of A4. Cutting one of those gives 2 sheets of A5. One A5 sheet is used. One A4 sheet and one A5 sheet go back into the envelope.</p>
+
+<p><b>What is counted</b></p>
+<p>At the beginning of a batch, the supervisor looks in the envelope. Sometimes the envelope contains exactly 1 sheet of paper, of any size. The problem counts how many times this happens during one week.</p>
+<p>Two batches are left out of this count:</p>
+<ul>
+<li>The first batch. The envelope then always contains exactly 1 sheet, the A1 sheet.</li>
+<li>The last batch, batch 16. The envelope then always contains exactly 1 sheet, the last A5 sheet.</li>
+</ul>
+<p>So the count covers batches 2 to 15. Both 2 and 15 are included.</p>
+<p>Because the sheets are taken at random, this count is not the same every week. The problem asks for its <b>expected number</b>. That is the average of the count over all the ways a week can go, where each way is weighted by its probability. It is also the average you would get in the long run over a very large number of weeks. The expected number does not have to be a whole number.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find the expected number of batches, among batches 2 to 15 of one week, at which the supervisor finds exactly 1 sheet of paper in the envelope.</li>
+<li>Round that number to six decimal places.</li>
+<li>Give it in the format x.xxxxxx . That is one digit, then a decimal point, then six digits. That number is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Batch</b>: one print job. There are 16 each week.</li>
+<li><b>At random</b>: by chance, with no preference. Here each sheet in the envelope is equally likely to be the one that is taken.</li>
+<li><b>Probability</b>: how likely something is, as a number from 0 (never happens) to 1 (always happens).</li>
+<li><b>Expected number</b>: the long-run average of a count that depends on chance. If a coin is tossed 3 times, the expected number of heads is 1.5.</li>
+<li><b>Rounded to six decimal places</b>: keep six digits after the decimal point, rounding the sixth digit to the nearest value. In Python, <code>round(2 / 3, 6)</code> gives 0.666667.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=151">Project Euler problem 151</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

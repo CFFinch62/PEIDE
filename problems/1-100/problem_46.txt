@@ -13,23 +13,6 @@ $$\begin{align}
 <p>What is the smallest odd composite that cannot be written as the sum of a prime and twice a square?</p>
 
 Hint:
-1. We need to find the smallest odd composite number that breaks Goldbach's conjecture
-2. Strategy:
-   - Generate odd composite numbers in order
-   - For each number, try to express it as prime + 2×square
-   - Find the first number that cannot be expressed this way
-3. Implementation:
-   - Generate odd composite numbers (odd numbers > 1 that are not prime)
-   - For each composite number:
-     - Try all primes less than the number
-     - For each prime, check if (number - prime) is twice a square
-   - Return the first number where no such combination exists
-4. Optimization:
-   - Pre-compute primes up to a reasonable limit
-   - Use a set for prime lookups
-   - Check squares up to sqrt((number-2)/2)
-5. Key points:
-   - Start checking from 9 (the first odd composite)
-   - Need to check all primes less than the number
-   - Need to check all squares up to a certain limit
-   - The answer is the first number that fails all combinations
+1. Check on the examples: 9 = 7 + 2 x 1^2 and 33 = 31 + 2 x 1^2.
+2. For one odd composite number there are only a few squares small enough to try. What has to be true of the part that is left over?
+3. The answer is the first odd composite number for which every attempt fails.

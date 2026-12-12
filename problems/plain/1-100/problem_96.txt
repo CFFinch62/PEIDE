@@ -1,0 +1,78 @@
+Problem 96: Su Doku
+
+<p><b>The setup</b></p>
+<p>Su Doku (Japanese meaning <i>number place</i>) is the name of a popular puzzle. A Su Doku puzzle is a grid with 9 rows and 9 columns, so it has 81 cells.</p>
+<p>The grid is also divided into nine 3 by 3 boxes. The boxes do not overlap. They are the 3 by 3 blocks of cells in rows 1 to 3, rows 4 to 6 or rows 7 to 9, and in columns 1 to 3, columns 4 to 6 or columns 7 to 9.</p>
+<p>At the start, some cells hold a digit from 1 to 9. The other cells are blank. In this problem a blank cell is written as 0.</p>
+<p>To solve the puzzle, replace every blank with a digit from 1 to 9 so that all of these are true:</p>
+<ul>
+<li>Each row contains each of the digits 1 to 9. That means every digit appears exactly once in the row.</li>
+<li>Each column contains each of the digits 1 to 9.</li>
+<li>Each 3 by 3 box contains each of the digits 1 to 9.</li>
+</ul>
+<p>The digits that are given at the start stay where they are.</p>
+<p>The original adds some background:</p>
+<ul>
+<li>The origin of the puzzle is unclear. Leonhard Euler invented a similar, and much more difficult, puzzle idea called Latin Squares.</li>
+<li>A well constructed Su Doku puzzle has a unique solution and can be solved by logic. It may be necessary to use "guess and test" methods to eliminate options. Opinions differ about this.</li>
+<li>The complexity of the search determines the difficulty of the puzzle.</li>
+</ul>
+
+<p><b>Example</b></p>
+<div class="center">
+<img src="resources/images/0096_1.png" alt="0096_1.png">     <img src="resources/images/0096_2.png" alt="0096_2.png">
+</div>
+<p>The picture on the left shows a typical starting puzzle grid. The picture on the right shows its solution grid. Thick lines mark the nine 3 by 3 boxes. The 2 grids are written out below, with <code>|</code> and <code>-</code> marking the boxes.</p>
+<p>The starting puzzle grid (0 means blank):</p>
+<p class="monospace">0 0 3 | 0 2 0 | 6 0 0<br>
+9 0 0 | 3 0 5 | 0 0 1<br>
+0 0 1 | 8 0 6 | 4 0 0<br>
+------+-------+------<br>
+0 0 8 | 1 0 2 | 9 0 0<br>
+7 0 0 | 0 0 0 | 0 0 8<br>
+0 0 6 | 7 0 8 | 2 0 0<br>
+------+-------+------<br>
+0 0 2 | 6 0 9 | 5 0 0<br>
+8 0 0 | 2 0 3 | 0 0 9<br>
+0 0 5 | 0 1 0 | 3 0 0</p>
+<p>The solution grid:</p>
+<p class="monospace">4 8 3 | 9 2 1 | 6 5 7<br>
+9 6 7 | 3 4 5 | 8 2 1<br>
+2 5 1 | 8 7 6 | 4 9 3<br>
+------+-------+------<br>
+5 4 8 | 1 3 2 | 9 7 6<br>
+7 2 9 | 5 6 4 | 1 3 8<br>
+1 3 6 | 7 9 8 | 2 4 5<br>
+------+-------+------<br>
+3 7 2 | 6 8 9 | 5 1 4<br>
+8 1 4 | 2 5 3 | 7 6 9<br>
+6 9 5 | 4 1 7 | 3 8 2</p>
+<p>The top row of the solution grid starts with the digits 4, 8 and 3. Read from left to right, they make the 3-digit number 483. This is the 3-digit number found in the top left corner of the solution grid.</p>
+<p>The original considers this example <i>easy</i>, because it can be solved by straight forward direct deduction.</p>
+
+<p><b>What to find</b></p>
+<p>The file <a href="https://projecteuler.net/resources/documents/0096_sudoku.txt">sudoku.txt</a> (right click and 'Save Link/Target As...') is a 6K text file. It contains 50 Su Doku puzzles. They range in difficulty. Each one has a unique solution. The first puzzle in the file is the example above.</p>
+<p>The file has 500 lines, 10 lines for each puzzle. The first line of a puzzle is a title line, from <code>Grid 01</code> to <code>Grid 50</code>. The next 9 lines are the 9 rows of the grid, from the top row to the bottom row. Each of these lines holds 9 digits with no spaces between them. 0 means blank. The first 3 lines of the file are <code>Grid 01</code>, <code>003020600</code> and <code>900305001</code>.</p>
+<p>The original calls the puzzles fifty different puzzles. In the file, Grid 09 and Grid 41 are the same puzzle. Both are counted, so 50 numbers are added.</p>
+<ol>
+<li>Solve all 50 puzzles.</li>
+<li>For each solution grid, take the first 3 digits of the top row, from left to right, as one 3-digit number. For the example this number is 483.</li>
+<li>Add up the 50 numbers. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Grid</b>: cells arranged in rows (across) and columns (down).</li>
+<li><b>9 by 9</b>: 9 rows and 9 columns. <b>3 by 3 box</b>: a block of 3 rows and 3 columns, 9 cells in all.</li>
+<li><b>Blank</b>: a cell without a digit. The original says "blanks (or zeros)".</li>
+<li><b>Unique solution</b>: exactly one way to fill in the blanks follows all the rules.</li>
+<li><b>Top left corner</b>: here, the first 3 cells of the top row.</li>
+<li><b>6K</b>: the size of the file, about 6 kilobytes.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=96">Project Euler problem 96</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Test on the first grid: its solution is shown in the problem, and its top row starts 4, 8, 3.
+2. Some grids can be finished just by filling in cells that have only one possible digit. Others need more than that.
+3. When no cell is certain, what could a person do with a pencil and an eraser?

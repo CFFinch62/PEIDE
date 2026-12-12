@@ -26,21 +26,6 @@ Problem 54: Poker Hands
 <p>How many hands does Player 1 win?</p>
 
 Hint:
-1. We need to determine how many poker hands Player 1 wins
-2. Strategy:
-   - Parse the poker hands from the file
-   - For each hand, determine its rank
-   - Compare Player 1's and Player 2's hands
-   - Count Player 1's wins
-3. Implementation:
-   - Create functions to evaluate poker hands
-   - Implement hand comparison logic
-   - Read and parse the input file
-4. Optimization:
-   - Pre-compute hand values for quick comparison
-   - Use efficient data structures for card representation
-   - Implement tie-breaking rules correctly
-5. Key points:
-   - Need to handle all poker hand rankings
-   - Must implement proper tie-breaking
-   - Consider all edge cases
+1. Test on the five example deals in the problem before you run the whole file.
+2. Split the work in two: first decide which rank a hand has, then decide how to compare two hands of the same rank.
+3. Give the card letters T, J, Q, K and A number values, so that cards can be compared.

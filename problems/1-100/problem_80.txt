@@ -5,21 +5,6 @@ Problem 80: Square Root Digital Expansion
 <p>For the first one hundred natural numbers, find the total of the digital sums of the first one hundred decimal digits for all the irrational square roots.</p>
 
 Hint:
-1. We need to sum digits of irrational square roots up to 100 decimal places
-2. Strategy:
-   - Calculate precise square roots
-   - Extract first 100 decimal digits
-   - Sum digits for irrational roots
-3. Implementation:
-   - Use arbitrary precision arithmetic
-   - Handle decimal point carefully
-   - Skip perfect squares
-4. Optimization:
-   - Pre-compute perfect squares
-   - Use efficient square root algorithm
-   - Consider mathematical properties
-5. Key points:
-   - Need high precision calculation
-   - Skip rational square roots
-   - Handle decimal expansion carefully
-   - Consider numerical stability
+1. Check on the example: for the square root of 2 the total is 475.
+2. The 100 digits include the digit in front of the decimal point. For the square root of 2 that is the 1, followed by 99 digits after the point.
+3. Ordinary decimal numbers keep only about 16 digits. Python has tools that keep more; ask for a few digits more than you need, because the last one is rounded. Or stay with whole numbers: compare the whole-number square roots of 200, 20000 and 2000000 with the digits of the square root of 2.

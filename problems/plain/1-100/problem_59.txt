@@ -1,0 +1,70 @@
+Problem 59: XOR Decryption
+
+<p><b>The setup</b></p>
+<p><b>ASCII codes</b></p>
+<p>A computer stores each character as a number. The usual standard for this is ASCII (American Standard Code for Information Interchange). For example, uppercase A is 65, the asterisk (*) is 42, and lowercase k is 107.</p>
+<p><b>XOR</b></p>
+<p>XOR is an operation that takes two whole numbers and gives one whole number. It works on the numbers written in binary, one bit position at a time. Where the two bits are different, the result bit is 1. Where the two bits are the same, the result bit is 0.</p>
+<p>XOR has this useful property: if you XOR a number with a value, and then XOR the result with the same value again, you get the first number back.</p>
+<p><b>The encryption method</b></p>
+<ol>
+<li>Take the text of a message. This is the <b>plain text</b>. Turn each character into its ASCII code.</li>
+<li>Take a secret <b>key</b>. In this problem the key is a short password. Turn each character of the key into its ASCII code.</li>
+<li>XOR the 1st code of the message with the 1st code of the key, the 2nd with the 2nd, and so on.</li>
+<li>When the key runs out, start again at the beginning of the key. The original problem says the key is "repeated cyclically". With a 3-character key, the 4th code of the message is paired with the 1st code of the key, the 5th with the 2nd, the 6th with the 3rd, the 7th with the 1st again, and so on.</li>
+</ol>
+<p>The list of results is the encrypted message. The original problem calls it the <b>cipher text</b>.</p>
+<p>To decrypt, do exactly the same thing to the encrypted codes, with the same key. Because of the property of XOR, this gives back the codes of the plain text.</p>
+<p>The original problem also describes a stronger method, in which the key is made of random bytes and is as long as the message. That is background only. This problem uses the password method above.</p>
+
+<p><b>Example</b></p>
+<p>65 XOR 42 = 107, and then 107 XOR 42 = 65. In binary:</p>
+<ul>
+<li>65 is <code>1000001</code></li>
+<li>42 is <code>0101010</code></li>
+<li>107 is <code>1101011</code></li>
+</ul>
+<p>In terms of characters: encrypting A (65) with the key character * (42) gives k (107). Decrypting k (107) with the same key character * (42) gives A (65) again.</p>
+<p>A second example shows how a 3-character key repeats. It is not from the original problem. The plain text is <code>Hello</code> and the key is <code>abc</code>.</p>
+<table border="1">
+<tr><th>Plain text character</th><td>H</td><td>e</td><td>l</td><td>l</td><td>o</td></tr>
+<tr><th>Its ASCII code</th><td>72</td><td>101</td><td>108</td><td>108</td><td>111</td></tr>
+<tr><th>Key character</th><td>a</td><td>b</td><td>c</td><td>a</td><td>b</td></tr>
+<tr><th>Its ASCII code</th><td>97</td><td>98</td><td>99</td><td>97</td><td>98</td></tr>
+<tr><th>Encrypted code (XOR of the two codes)</th><td>41</td><td>7</td><td>15</td><td>13</td><td>13</td></tr>
+</table>
+
+<p><b>What you are given</b></p>
+<ul>
+<li>The file <a href="https://projecteuler.net/resources/documents/0059_cipher.txt">0059_cipher.txt</a> (right click and 'Save Link/Target As...'). It contains the encrypted ASCII codes of a message. The whole file is one line of text. It holds 1455 whole numbers, written in ordinary decimal digits and separated by commas, with no spaces. It begins <code>36,22,80,0,0,4</code>. Each number is the encrypted code of one character of the message, in message order. So the message has 1455 characters, and the 1st number was encrypted with the 1st character of the key.</li>
+<li>The key consists of three lower case characters. Each of the three is one of the letters a to z. Their ASCII codes run from 97 for a to 122 for z. The key itself is not given.</li>
+<li>The plain text contains common English words. This is how you can tell when you have the right key.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find the three-character key.</li>
+<li>Decrypt the message with it.</li>
+<li>Add up the ASCII codes of all the characters in the decrypted text. Include every character: letters, spaces, punctuation and anything else. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>ASCII</b>: a standard table that gives each character a code number. In Python, <code>ord('A')</code> gives 65 and <code>chr(65)</code> gives <code>'A'</code>.</li>
+<li><b>Byte</b>: a whole number from 0 to 255. Here each character of the text is one byte.</li>
+<li><b>Bit</b>: one binary digit, 0 or 1.</li>
+<li><b>XOR</b>: "exclusive or", defined above. In Python the operator is <code>^</code>. <code>65 ^ 42</code> gives 107.</li>
+<li><b>Encrypt</b>: turn readable text into a coded form. <b>Decrypt</b>: turn it back.</li>
+<li><b>Plain text</b>: the readable message. In the original problem "the original text" means the same thing.</li>
+<li><b>Cipher text</b>: the encrypted message.</li>
+<li><b>Key</b>: the secret value used to encrypt and decrypt.</li>
+<li><b>Lower case</b>: the small letters a to z, as opposed to the capital letters A to Z.</li>
+<li><b>ASCII values</b>: the same thing as ASCII codes.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=59">Project Euler problem 59</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. The key is 3 lowercase letters, so there are 26 x 26 x 26 = 17576 possible keys. A program can try them all.
+2. How can a program tell that a decrypted text is English? Think about what almost every English text contains.
+3. Python has an operator for XOR. Look up how to turn a character into its code number and back.

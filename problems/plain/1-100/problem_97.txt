@@ -1,0 +1,43 @@
+Problem 97: Large Non-Mersenne Prime
+
+<p><b>The setup</b></p>
+<p>This problem is about one very large prime number. The original gives this background:</p>
+<ul>
+<li>A <b>Mersenne prime</b> is a prime of the form $2^p - 1$. That is: 2 raised to some power $p$, minus 1.</li>
+<li>The first known prime with more than one million digits was discovered in 1999. It is the Mersenne prime $2^{6972593} - 1$. It contains exactly $2\,098\,960$ digits.</li>
+<li>Since then, other Mersenne primes with more digits have been found.</li>
+<li>In 2004 a massive prime was found that is not a Mersenne prime. The original calls it a non-Mersenne prime. It contains $2\,357\,207$ digits.</li>
+</ul>
+<p>The non-Mersenne prime is this number:</p>
+<p>$28433 \times 2^{7830457} + 1$</p>
+<p>The order of the calculation is:</p>
+<ol>
+<li>Raise 2 to the power 7830457.</li>
+<li>Multiply the result by 28433.</li>
+<li>Add 1.</li>
+</ol>
+<p>Everything in this problem is given. Nothing is free to choose.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Think of the number $28433 \times 2^{7830457} + 1$ written out in full as an ordinary decimal number. It has $2\,357\,207$ digits.</li>
+<li>Take its last ten digits. These are the 10 digits at the right-hand end, kept in the same order. Those ten digits are the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li>$2^p$: 2 raised to the power $p$. It is 2 multiplied by itself, using 2 a total of $p$ times. $2^5 = 2 \times 2 \times 2 \times 2 \times 2 = 32$. In Python, <code>2 ** 5</code>.</li>
+<li><b>Mersenne prime</b>: a prime that is 1 less than a power of 2. For example, $2^5 - 1 = 31$ is a Mersenne prime.</li>
+<li><b>Non-Mersenne prime</b>: a prime that is not a Mersenne prime.</li>
+<li><b>Digits</b>: the figures a number is written with. 2048 has 4 digits.</li>
+<li><b>Last ten digits</b>: the 10 digits at the right-hand end of the number. For example, the last three digits of 28433 are 433.</li>
+<li>$2\,098\,960$ and $2\,357\,207$: ordinary whole numbers, written with thin spaces between groups of 3 digits.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=97">Project Euler problem 97</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Only the last ten digits are asked for. The number itself has 2,357,207 digits.
+2. When you multiply two numbers, which of their digits can affect the last ten digits of the result?
+3. What does that let you throw away after each step?

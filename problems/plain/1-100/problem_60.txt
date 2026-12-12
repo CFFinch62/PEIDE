@@ -1,0 +1,45 @@
+Problem 60: Prime Pair Sets
+
+<p><b>The setup</b></p>
+<p>To <b>concatenate</b> two numbers, write one directly after the other to make a single number. Two numbers can be concatenated in two orders. Concatenating 7 and 109 gives 7109. Concatenating 109 and 7 gives 1097.</p>
+<p>This problem is about sets of primes with this property:</p>
+<p>Take any two primes from the set. Concatenate them in either order. The result is always a prime.</p>
+<p>The property must hold for every pair of primes in the set, and for both orders of each pair.</p>
+<p>The primes in a set are all different. They are not given. Finding them is the problem.</p>
+
+<p><b>Example</b></p>
+<p>The set of four primes 3, 7, 109 and 673 has the property. Four primes make 6 pairs. Each pair can be concatenated in 2 orders. All 12 results are prime:</p>
+<table border="1">
+<tr><th>Pair</th><th>One order</th><th>Other order</th></tr>
+<tr><td>3 and 7</td><td>37</td><td>73</td></tr>
+<tr><td>3 and 109</td><td>3109</td><td>1093</td></tr>
+<tr><td>3 and 673</td><td>3673</td><td>6733</td></tr>
+<tr><td>7 and 109</td><td>7109</td><td>1097</td></tr>
+<tr><td>7 and 673</td><td>7673</td><td>6737</td></tr>
+<tr><td>109 and 673</td><td>109673</td><td>673109</td></tr>
+</table>
+<p>The sum of these four primes is $3 + 7 + 109 + 673 = 792$. No other set of four primes with the property has a lower sum.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every set of five different primes that has the property. Five primes make 10 pairs, so 20 concatenations must all be prime.</li>
+<li>For each such set, add its five primes together.</li>
+<li>Find the lowest sum. That sum is the answer.</li>
+</ol>
+<p>The five primes do not have to include any of the four primes from the example.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Concatenate</b>: join end to end. In Python, <code>int(str(7) + str(109))</code> gives 7109.</li>
+<li><b>Set</b>: a group of different numbers. The order in which the members are listed does not matter.</li>
+<li><b>Pair</b>: two members of the set.</li>
+<li><b>Lowest sum</b>: the smallest total.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=60">Project Euler problem 60</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the example: 3, 7, 109 and 673 work in every pair and add up to 792.
+2. Whether two primes work together does not depend on the other primes in the set. You can settle that once for each pair.
+3. The joined numbers are much larger than the primes themselves. Your prime test has to cope with them.

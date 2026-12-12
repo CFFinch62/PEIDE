@@ -1,0 +1,46 @@
+Problem 50: Consecutive Prime Sum
+
+<p><b>The setup</b></p>
+<p>Write the primes in order: 2, 3, 5, 7, 11, 13, 17, 19, 23, and so on.</p>
+<p><b>Consecutive primes</b> are primes that sit next to each other in this list, with none skipped. 5, 7, 11 are consecutive primes. 5, 11, 13 are not, because 7 is skipped.</p>
+<p>A <b>sum of consecutive primes</b> is made like this:</p>
+<ol>
+<li>Pick any prime in the list as the start.</li>
+<li>Take that prime and the primes that follow it, without skipping any, for as many primes as you like.</li>
+<li>Add them together.</li>
+</ol>
+<p>The number of primes added together is the number of <b>terms</b>. The original problem calls the sum with the most terms the longest sum.</p>
+<p>The start is not given, and the number of terms is not given. You are free to choose both. The start does not have to be 2.</p>
+<p>The problem is about sums of consecutive primes whose total is itself a prime.</p>
+
+<p><b>Example</b></p>
+<p>The prime 41 can be written as a sum of 6 consecutive primes:</p>
+$$41 = 2 + 3 + 5 + 7 + 11 + 13.$$
+<p>Look at every sum of consecutive primes whose total is a prime below 100. The one above has the most terms.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>Look at every sum of consecutive primes whose total is a prime below 1000. The one with the most terms has 21 terms and its total is 953.</p>
+<p>That sum starts at 7 and ends at 89: 7 + 11 + 13 + 17 + 19 + 23 + 29 + 31 + 37 + 41 + 43 + 47 + 53 + 59 + 61 + 67 + 71 + 73 + 79 + 83 + 89 = 953.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every sum of consecutive primes whose total is a prime and is below 1000000. The largest total allowed is 999999.</li>
+<li>Find the sum that has the most terms.</li>
+<li>The total of that sum is the answer. The answer is the prime, not the number of terms.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself.</li>
+<li><b>Consecutive</b>: following one another with no gaps. Here the gaps are judged in the list of primes, not in the list of all whole numbers.</li>
+<li><b>Term</b>: one of the numbers being added in a sum.</li>
+<li><b>Longest sum</b>: the sum with the most terms. It does not mean the sum with the largest total.</li>
+<li><b>Below</b>: less than. "Below 1000000" does not include 1000000 itself.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=50">Project Euler problem 50</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small cases: 41 = 2 + 3 + 5 + 7 + 11 + 13, and 953 is the sum of 21 consecutive primes.
+2. The run of primes does not have to start at 2. The run for 953 does not.
+3. Adding up the same primes again and again for every possible run is slow. Can a new sum be worked out from one you already have?

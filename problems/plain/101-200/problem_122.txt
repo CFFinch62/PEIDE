@@ -1,0 +1,66 @@
+Problem 122: Efficient Exponentiation
+
+<p><b>The setup</b></p>
+<p>This problem is about computing a power of a number, $n^k$, using multiplication and nothing else.</p>
+<ul>
+<li>$n$ is any number. Its value does not matter in this problem.</li>
+<li>$k$ is the exponent (the power). It is a positive whole number. It is given to you.</li>
+<li>The steps you use to reach $n^k$ are not given. You are free to choose them.</li>
+</ul>
+<p>You start with $n$ itself. Then you work in steps. Each step is one multiplication:</p>
+<ul>
+<li>Pick two powers of $n$ that you already have. At the start the only one you have is $n$. Later you also have the result of every earlier step.</li>
+<li>You may pick the same power twice, for example $n^2 \times n^2$.</li>
+<li>Multiply the two. The result is a new power of $n$. You may use it in any later step.</li>
+</ul>
+<p>Multiplication is the only operation allowed. You are finished when the result of a step is $n^k$.</p>
+<p>There are many different ways to reach the same $n^k$. They do not all use the same number of multiplications. The smallest number of multiplications that can reach $n^k$ is called $m(k)$.</p>
+
+<p><b>Example</b></p>
+<p>Here are three ways to compute $n^{15}$.</p>
+<p>Way 1. Multiply by $n$ again and again. This writes $n$ 15 times with 14 multiplication signs between them, so it uses 14 multiplications:</p>
+$$n \times n \times \cdots \times n = n^{15}.$$
+<p>Way 2. The original problem calls this a "binary" method. It uses 6 multiplications:</p>
+$$\begin{align}
+n \times n &amp;= n^2\\
+n^2 \times n^2 &amp;= n^4\\
+n^4 \times n^4 &amp;= n^8\\
+n^8 \times n^4 &amp;= n^{12}\\
+n^{12} \times n^2 &amp;= n^{14}\\
+n^{14} \times n &amp;= n^{15}
+\end{align}$$
+<p>Way 3. This uses 5 multiplications:</p>
+$$\begin{align}
+n \times n &amp;= n^2\\
+n^2 \times n &amp;= n^3\\
+n^3 \times n^3 &amp;= n^6\\
+n^6 \times n^6 &amp;= n^{12}\\
+n^{12} \times n^3 &amp;= n^{15}
+\end{align}$$
+<p>In each line, the two powers on the left are ones that were already available: either $n$ itself or the result of an earlier line.</p>
+<p>No way of computing $n^{15}$ uses fewer than 5 multiplications. So $m(15) = 5$.</p>
+<p>The smallest case is $k = 1$. $n^1$ is $n$ itself, which you have at the start. No multiplication is needed, so $m(1) = 0$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For every whole number $k$ from 1 to 200 (both 1 and 200 are included), find $m(k)$. That is the smallest number of multiplications that can reach $n^k$.</li>
+<li>This gives 200 numbers, one for each $k$.</li>
+<li>Add up all 200 numbers. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$n^k$: the number $n$ multiplied by itself, using $n$ a total of $k$ times. $n^3 = n \times n \times n$. The small raised number $k$ is called the exponent or the power.</li>
+<li>$n^8 \times n^4 = n^{12}$: the first power uses $n$ 8 times and the second uses $n$ 4 times, so the product uses $n$ 12 times.</li>
+<li>$m(k)$: the minimum number of multiplications needed to compute $n^k$ under the rules above.</li>
+<li><b>Minimum</b>: the smallest possible value.</li>
+<li>$\sum\limits_{k = 1}^{200} m(k)$: "add up $m(k)$ for every whole number $k$ from 1 to 200". This is how the original problem writes the total: $m(1) + m(2) + m(3) + \cdots + m(200)$.</li>
+<li>$\cdots$: "and so on in the same way".</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=122">Project Euler problem 122</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

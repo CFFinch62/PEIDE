@@ -10,21 +10,6 @@ $$\begin{align}
 <p>How many numbers below fifty million can be expressed as the sum of a prime square, prime cube, and prime fourth power?</p>
 
 Hint:
-1. We need to count numbers expressible as sum of prime powers
-2. Strategy:
-   - Generate primes up to limit
-   - Calculate all possible combinations
-   - Count unique sums
-3. Implementation:
-   - Use sieve for primes
-   - Calculate powers efficiently
-   - Store sums in set
-4. Optimization:
-   - Pre-calculate powers
-   - Use early termination
-   - Consider mathematical bounds
-5. Key points:
-   - Need to handle large numbers
-   - Consider all prime combinations
-   - Track unique sums
-   - Use efficient prime generation
+1. Check on the small case: exactly four numbers below 50 can be written this way.
+2. Some numbers can be written in more than one way. Count each number once.
+3. How large can a prime be if its square alone must stay below fifty million? That decides how many primes you need.

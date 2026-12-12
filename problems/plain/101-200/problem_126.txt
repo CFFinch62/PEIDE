@@ -1,0 +1,77 @@
+Problem 126: Cuboid Layers
+
+<p><b>The setup</b></p>
+<p>This problem is about solid shapes built from small cubes. Every small cube is the same size: 1 by 1 by 1.</p>
+<p><b>Cuboids</b></p>
+<p>A cuboid is a solid rectangular block. Its three side lengths are positive whole numbers. A cuboid measuring $3 \times 2 \times 1$ is 3 cubes long, 2 cubes wide and 1 cube high, so it is made of 6 cubes.</p>
+<p>The order of the three side lengths does not matter. $3 \times 2 \times 1$ and $1 \times 2 \times 3$ are the same cuboid.</p>
+<p><b>Layers</b></p>
+<p>Think of space as divided into 1 by 1 by 1 cells, like a three-dimensional grid. The solid fills some of the cells. To add a layer to a solid:</p>
+<ol>
+<li>Find every empty cell that shares a whole square face with a cube of the solid.</li>
+<li>Put one new cube in each of those cells.</li>
+</ol>
+<p>A cell that touches the solid only along an edge or only at a corner stays empty. After the layer is added, no face of the old solid can be seen. This uses the fewest cubes that can cover every visible face.</p>
+<p>The new cubes are the layer. The number of cubes in the layer is the number of new cubes, not the total number of cubes in the solid.</p>
+<ul>
+<li>The first layer is added to the cuboid itself.</li>
+<li>The second layer is added to the solid made of the cuboid plus the first layer.</li>
+<li>The third layer is added to the solid made of the cuboid plus the first 2 layers, and so on.</li>
+</ul>
+<p>The cuboid itself is not a layer.</p>
+<p><b>The count $C(n)$</b></p>
+<p>$C(n)$ is the number of different cuboids that have a layer containing exactly $n$ cubes. The layer can be the first layer, the second layer, or any later layer. Cuboids of every size are considered. There is no upper limit on the side lengths.</p>
+
+<p><b>Example</b></p>
+<p>Start with the cuboid measuring $3 \times 2 \times 1$. Its first layer contains 22 cubes.</p>
+<div class="center">
+<img src="resources/images/0126.png" class="dark_img" alt=""><br></div>
+<p>The picture shows the $3 \times 2 \times 1$ cuboid in a light color, lying flat. Six dark groups of cubes are drawn pulled away from it, one group for each of its 6 sides:</p>
+<ul>
+<li>a flat group of 6 cubes above it and a flat group of 6 cubes below it,</li>
+<li>a row of 3 cubes in front of it and a row of 3 cubes behind it,</li>
+<li>a row of 2 cubes at its left end and a row of 2 cubes at its right end.</li>
+</ul>
+<p>That is $6 + 6 + 3 + 3 + 2 + 2 = 22$ cubes. An arrow points down to the result: the solid after the 6 groups are pushed into place.</p>
+<p>Later layers on the same cuboid:</p>
+<ul>
+<li>The second layer contains 46 cubes.</li>
+<li>The third layer contains 78 cubes.</li>
+<li>The fourth layer contains 118 cubes.</li>
+</ul>
+<p>Other cuboids have layers of the same sizes:</p>
+<ul>
+<li>The first layer on the cuboid measuring $5 \times 1 \times 1$ also contains 22 cubes.</li>
+<li>The first layers on the cuboids measuring $5 \times 3 \times 1$, $7 \times 2 \times 1$ and $11 \times 1 \times 1$ each contain 46 cubes.</li>
+</ul>
+<p>So exactly 2 cuboids have a layer of 22 cubes: $3 \times 2 \times 1$ and $5 \times 1 \times 1$. That means $C(22) = 2$.</p>
+<p>Exactly 4 cuboids have a layer of 46 cubes: $3 \times 2 \times 1$ (its second layer), $5 \times 3 \times 1$, $7 \times 2 \times 1$ and $11 \times 1 \times 1$. That means $C(46) = 4$.</p>
+<p>The original problem also gives $C(78) = 5$ and $C(118) = 8$.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>The smallest $n$ for which $C(n)$ is exactly 10 is $n = 154$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find the smallest $n$ for which $C(n)$ is exactly 1000. A value of $C(n)$ that is larger than 1000 does not count.</li>
+<li>That value of $n$ is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Cube</b>: a solid block with 6 square faces, all the same size. Here every cube measures 1 by 1 by 1.</li>
+<li><b>Cuboid</b>: a solid block with 6 rectangular faces, shaped like a brick or a box.</li>
+<li>$3 \times 2 \times 1$: the three side lengths of a cuboid, measured in cubes.</li>
+<li><b>Face</b>: one flat side of a solid.</li>
+<li><b>Visible face</b>: a square face of a cube in the solid that has no other cube against it, so it can be seen from outside.</li>
+<li><b>Layer</b>: the set of new cubes added in one round of covering, as defined above.</li>
+<li>$C(n)$: the number of cuboids that have a layer of exactly $n$ cubes.</li>
+<li><b>Least</b>: smallest.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=126">Project Euler problem 126</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

@@ -1,0 +1,59 @@
+Problem 123: Prime Square Remainders
+
+<p><b>The setup</b></p>
+<p>This problem uses one whole number, $n$, and the list of prime numbers in order: $2, 3, 5, 7, 11, \dots$</p>
+<ul>
+<li>$n$ is not given. You are free to choose it. It can be any positive whole number: 1, 2, 3, 4, and so on, with no upper limit.</li>
+<li>$p_n$ is the prime at position $n$ in the list of primes. So $p_1 = 2$, $p_2 = 3$, $p_3 = 5$, $p_4 = 7$, $p_5 = 11$. You do not choose $p_n$. Once $n$ is chosen, $p_n$ is fixed.</li>
+<li>The same $n$ is used in two places: as the position of the prime, and as the exponent (the power) in the calculation below.</li>
+</ul>
+<p>For one value of $n$, do this calculation:</p>
+<ol>
+<li>Find $p_n$, the prime at position $n$.</li>
+<li>Take the number that is 1 less than $p_n$ and raise it to the power $n$. This is $(p_n - 1)^n$.</li>
+<li>Take the number that is 1 more than $p_n$ and raise it to the power $n$. This is $(p_n + 1)^n$.</li>
+<li>Add the two results together.</li>
+<li>Divide that total by $p_n^2$ (which is $p_n \times p_n$) and keep only the remainder.</li>
+</ol>
+<p>The remainder from step 5 is called $r$. Each value of $n$ gives exactly one remainder $r$.</p>
+
+<p><b>Example</b></p>
+<p>Take $n = 3$.</p>
+<ol>
+<li>The prime at position 3 is $p_3 = 5$.</li>
+<li>$4^3 = 64$</li>
+<li>$6^3 = 216$</li>
+<li>$64 + 216 = 280$</li>
+<li>$p_3^2 = 25$. Dividing 280 by 25 gives 11 with 5 left over, because $11 \times 25 = 275$ and $280 - 275 = 5$.</li>
+</ol>
+<p>So for $n = 3$, the remainder is $r = 5$.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>Go through $n = 1, 2, 3, \dots$ in order and compute the remainder $r$ for each one. The first $n$ whose remainder is larger than $10^9$ (which is 1000000000) is $n = 7037$. Every $n$ smaller than 7037 gives a remainder of $10^9$ or less.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Go through $n = 1, 2, 3, \dots$ in order. For each $n$, compute the remainder $r$ as described above.</li>
+<li>Stop at the first $n$ whose remainder is larger than $10^{10}$ (which is 10000000000).</li>
+<li>That value of $n$ is the answer. The answer is $n$ itself. It is not the remainder and it is not the prime.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li>$p_n$: the $n$th prime, counting from $p_1 = 2$. The small lowered $n$ is a position number, not a multiplication.</li>
+<li><b>Remainder</b>: what is left over when one whole number is divided by another. 17 divided by 5 is 3 with remainder 2. In Python, <code>17 % 5</code> gives 2.</li>
+<li>$x^n$: the number $x$ multiplied by itself, using $x$ a total of $n$ times. $6^3 = 6 \times 6 \times 6$. In Python, <code>6 ** 3</code> gives 216.</li>
+<li>$p_n^2$: the prime $p_n$ multiplied by itself.</li>
+<li>$280 \equiv 5 \mod 25$: read this as "280 divided by 25 leaves remainder 5". The original problem writes the example this way.</li>
+<li>$10^9$ and $10^{10}$: a 1 followed by 9 zeros, and a 1 followed by 10 zeros.</li>
+<li><b>Exceeds</b>: "is larger than". A remainder that is exactly equal to $10^{10}$ does not exceed $10^{10}$.</li>
+<li><b>Least</b>: smallest. The original problem asks for "the least value of $n$ for which the remainder first exceeds $10^{10}$". That is the smallest $n$ whose remainder is larger than $10^{10}$.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=123">Project Euler problem 123</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

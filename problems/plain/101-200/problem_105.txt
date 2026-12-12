@@ -1,0 +1,73 @@
+Problem 105: Special Subset Sums: Testing
+
+<p><b>The setup</b></p>
+<p>This problem defines a special kind of set of numbers, called a special sum set. It then gives you a file of 100 sets and asks which of them are special sum sets.</p>
+
+<p><b>What a special sum set is</b></p>
+<p>A set is a collection of numbers in which no number appears twice. The numbers in a set are called its elements. In this problem every element is a positive whole number.</p>
+<p>Call the set $A$. The number of elements in $A$ is called $n$. $S(A)$ means the sum of all the elements of $A$.</p>
+<p>Now choose some elements of $A$ and call that group $B$. Choose some other elements of $A$ and call that group $C$. The choice must follow these conditions:</p>
+<ul>
+<li>$B$ has at least 1 element, and $C$ has at least 1 element.</li>
+<li>No element is in both $B$ and $C$.</li>
+<li>$B$ and $C$ do not have to use every element of $A$. Some elements can be left out of both.</li>
+</ul>
+<p>$S(B)$ is the sum of the elements of $B$. $S(C)$ is the sum of the elements of $C$.</p>
+<p>$A$ is called a <b>special sum set</b> when both of these rules are true for every possible choice of $B$ and $C$:</p>
+<ol>
+<li>$S(B)$ is not equal to $S(C)$.</li>
+<li>If $B$ has more elements than $C$, then $S(B)$ is larger than $S(C)$.</li>
+</ol>
+
+<p>In this problem you do not choose the sets. They are given to you in a file. For each set, the only question is whether it is a special sum set.</p>
+
+<p><b>Example</b></p>
+<p>The set $\{81, 88, 75, 42, 87, 84, 86, 65\}$ is <b>not</b> a special sum set. Choose $B = \{65, 87, 88\}$ and $C = \{75, 81, 84\}$. Then:</p>
+<ul>
+<li>$S(B) = 65 + 87 + 88 = 240$</li>
+<li>$S(C) = 75 + 81 + 84 = 240$</li>
+</ul>
+<p>The two sums are equal, which breaks rule 1. One failing choice of $B$ and $C$ is enough to show that a set is not a special sum set.</p>
+<p>The set $\{157, 150, 164, 119, 79, 159, 161, 139, 158\}$ <b>is</b> a special sum set. Both rules hold for every possible choice of $B$ and $C$. The sum of its elements is $S(A) = 1286$.</p>
+
+<p><b>The data file</b></p>
+<p>The file <a href="https://projecteuler.net/resources/documents/0105_sets.txt">sets.txt</a> is a text file of about 4K. To download it, right click the link and choose "Save Link/Target As...". It holds 100 sets.</p>
+<ul>
+<li>Each line of the file is 1 set. The elements are whole numbers separated by commas.</li>
+<li>Each set has at least 7 and at most 12 elements.</li>
+<li>The elements on a line are not sorted.</li>
+<li>The first 2 sets in the file are the 2 sets from the example above, in that order.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take each of the 100 sets in the file.</li>
+<li>Decide whether that set is a special sum set.</li>
+<li>For each set that is a special sum set, work out $S(A)$, the sum of all its elements.</li>
+<li>Add up those sums. Sets that are not special sum sets add nothing. That total is the answer.</li>
+</ol>
+
+<p><b>Note from the original problem</b></p>
+<p>This problem is related to <a href="https://projecteuler.net/problem=103">Problem 103</a> and <a href="https://projecteuler.net/problem=106">Problem 106</a>.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Set</b>: a collection of different numbers. The order in which they are written does not matter.</li>
+<li>$\{81, 88, 75\}$: curly brackets list the elements of a set.</li>
+<li><b>Element</b>: one of the numbers in a set.</li>
+<li><b>Subset</b>: a group of elements taken from a set. In this text, $B$ and $C$ are subsets of $A$.</li>
+<li><b>Non-empty</b>: having at least 1 element.</li>
+<li><b>Disjoint</b>: two subsets are disjoint when no element is in both of them.</li>
+<li>$S(A)$: the sum of all the elements of the set $A$. In Python, <code>sum(A)</code>.</li>
+<li>$S(B) \ne S(C)$: the two sums are not equal. This is rule 1 in the original problem.</li>
+<li>$S(B) \gt S(C)$: $S(B)$ is larger than $S(C)$. This is rule 2 in the original problem.</li>
+<li>$A_1, A_2, \dots, A_k$: the original problem's names for the special sum sets found in the file. $k$ is how many there are. It is not given.</li>
+<li>$S(A_1) + S(A_2) + \cdots + S(A_k)$: the sum of the first of those sets, plus the sum of the second, and so on through the last.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=105">Project Euler problem 105</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

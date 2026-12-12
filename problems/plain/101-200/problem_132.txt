@@ -1,0 +1,39 @@
+Problem 132: Large Repunit Factors
+
+<p><b>The setup</b></p>
+<p>This problem defines a kind of number called a repunit, written $R(k)$. It asks about the prime factors of one very long repunit.</p>
+<p><b>Repunits and $R(k)$</b></p>
+<p>A repunit is a whole number whose digits are all 1. The repunit with $k$ digits is written $R(k)$. The number $k$ is called the length of the repunit. So $R(1) = 1$, $R(2) = 11$, $R(3) = 111$ and $R(6) = 111111$.</p>
+<p><b>Prime factors</b></p>
+<p>The prime factors of a number are the prime numbers that divide it evenly. A repunit can have several prime factors.</p>
+
+<p><b>Example</b></p>
+<p>$R(10)$ is the repunit with 10 digits: 1111111111.</p>
+<p>$R(10) = 1111111111 = 11 \times 41 \times 271 \times 9091$.</p>
+<p>The four numbers 11, 41, 271 and 9091 are all prime. They are the prime factors of $R(10)$. Adding them gives $11 + 41 + 271 + 9091 = 9414$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>The number in this problem is $R(10^9)$. It is the repunit with $10^9$ digits. That is 1000000000 digits (one billion), every one of them a 1.</li>
+<li>List the primes that divide $R(10^9)$ evenly, from smallest to largest. List each prime once.</li>
+<li>Take the first 40 primes in that list. These are the 40 smallest prime factors of $R(10^9)$.</li>
+<li>Add up those 40 primes. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Repunit</b>: a whole number written with the digit 1 only, such as 1, 11 or 111.</li>
+<li>$R(k)$: the repunit with $k$ digits. $k$ is its length.</li>
+<li><b>Divisible</b>: "$x$ is divisible by $y$" means $x$ divided by $y$ leaves remainder 0. It is the same as "$x$ can be divided evenly by $y$" and "$y$ divides $x$". In Python, <code>x % y == 0</code> is true.</li>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Prime factor</b>: a prime that divides a number evenly. 11 is a prime factor of 1111111111.</li>
+<li>$10^9$: a 1 followed by 9 zeros, which is 1000000000. In $R(10^9)$ it is the number of digits, not the value of the repunit.</li>
+<li><b>First forty prime factors</b>: the original problem's words for the 40 smallest prime factors.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=132">Project Euler problem 132</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

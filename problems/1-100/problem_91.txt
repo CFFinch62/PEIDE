@@ -13,21 +13,6 @@ Problem 91: Right Triangles with Integer Coordinates
 <p>Given that $0 \le x_1, y_1, x_2, y_2 \le 50$, how many right triangles can be formed?</p>
 
 Hint:
-1. We need to count right triangles formed with integer coordinates
-2. Strategy:
-   - Consider all possible point pairs
-   - Check for right angles
-   - Count valid triangles
-3. Implementation:
-   - Generate coordinate pairs
-   - Check angle conditions
-   - Avoid duplicate counting
-4. Optimization:
-   - Use mathematical properties
-   - Consider symmetry
-   - Skip impossible cases
-5. Key points:
-   - Points must be distinct
-   - Right angle can be at any vertex
-   - Consider coordinate bounds
-   - Handle special cases
+1. Check on the small case: with coordinates from 0 to 2 there are exactly 14 triangles.
+2. The right angle can be at O, at P or at Q. Do not look only for right angles at O.
+3. How can you test for a right angle using only the whole-number coordinates, without measuring an angle?

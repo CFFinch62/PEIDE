@@ -9,19 +9,6 @@ Problem 53: Combinatoric Selections
 <p>How many, not necessarily distinct, values of $\displaystyle \binom n r$ for $1 \le n \le 100$, are greater than one-million?</p>
 
 Hint:
-1. We need to count how many combinations C(n,r) exceed one million for n from 1 to 100
-2. Strategy:
-   - Calculate C(n,r) for all n from 1 to 100 and r from 0 to n
-   - Count how many values exceed one million
-3. Implementation:
-   - Use dynamic programming to compute combinations
-   - Use logarithms to avoid overflow with large numbers
-   - Compare with log(1000000) instead of 1000000
-4. Optimization:
-   - Use symmetry: C(n,r) = C(n,n-r)
-   - Stop when C(n,r) exceeds one million
-   - Use memoization to store computed values
-5. Key points:
-   - Need to handle large numbers
-   - Consider all valid combinations
-   - Count only values exceeding one million
+1. Check on the examples: selecting 3 items from 5 gives 10 ways, and selecting 10 from 23 gives 1144066.
+2. Each pair of n and r counts separately, even when two pairs give the same value.
+3. Python whole numbers have no size limit, and Python has a ready-made function for this count. Look in the math module.

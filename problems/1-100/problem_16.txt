@@ -4,7 +4,6 @@ Problem 16: Power Digit Sum
 <p>What is the sum of the digits of the number $2^{1000}$?</p>
 
 Hint:
-1. Calculate 2^1000
-2. Convert the result to a string
-3. Sum the digits
-4. Consider using arbitrary-precision arithmetic
+1. Check on the small case: 2^15 = 32768, and its digits add up to 26.
+2. Python whole numbers have no size limit, so 2^1000 can be calculated directly.
+3. How can a program look at the digits of a number one at a time?

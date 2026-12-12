@@ -11,20 +11,6 @@ Problem 58: Spiral Primes
 <p>If one complete new layer is wrapped around the spiral above, a square spiral with side length $9$ will be formed. If this process is continued, what is the side length of the square spiral for which the ratio of primes along both diagonals first falls below $10\%$?</p>
 
 Hint:
-1. We need to find when the ratio of primes on the diagonals falls below 10%
-2. Strategy:
-   - Generate diagonal numbers for each layer
-   - Count how many are prime
-   - Calculate the ratio after each layer
-3. Implementation:
-   - Generate diagonal numbers using the pattern
-   - Use a primality test for each diagonal number
-   - Keep track of total numbers and prime count
-4. Optimization:
-   - Use efficient primality testing
-   - Only test the new diagonal numbers in each layer
-   - Stop when ratio falls below 10%
-5. Key points:
-   - Each layer adds 4 new diagonal numbers
-   - Need to track both total count and prime count
-   - Look for patterns in diagonal numbers
+1. Check on the example: with side length 7, 8 of the 13 diagonal numbers are prime.
+2. Each new layer adds exactly 4 numbers to the diagonals. You only need those 4, not the whole spiral.
+3. One of the 4 new corner numbers in each layer is never prime. Which one, and why?

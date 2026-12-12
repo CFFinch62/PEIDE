@@ -1,0 +1,57 @@
+Problem 157: Base-10 Diophantine Reciprocal
+
+<p><b>The setup</b></p>
+<p>The problem is about this equation:</p>
+$$\frac 1 a + \frac 1 b = \frac p {10^n}$$
+<p>It uses 4 letters. Each one stands for a positive whole number:</p>
+<ul>
+<li>$a$ and $b$ are the bottoms of two fractions that each have 1 on top. The rule $a \le b$ applies: $a$ is never larger than $b$, but the two may be equal.</li>
+<li>$n$ is the power that 10 is raised to. $10^n$ is 10 for $n = 1$, 100 for $n = 2$, 1000 for $n = 3$, and so on.</li>
+<li>$p$ is the top of the fraction on the right side.</li>
+</ul>
+<p>A <b>solution</b> is a choice of values for $a$, $b$, $p$ and $n$ that makes the equation exactly true. In words: the two fractions $\frac 1 a$ and $\frac 1 b$ must add up to a whole number of tenths (for $n = 1$), or hundredths (for $n = 2$), or thousandths (for $n = 3$), and so on. That whole number is $p$.</p>
+<p>These points follow from the list of solutions that the original problem gives for $n=1$:</p>
+<ul>
+<li>$a$ and $b$ may be equal. For example, $\frac 1 2 + \frac 1 2 = \frac{10}{10}$ is a solution.</li>
+<li>Because $a \le b$, each pair is listed once, with the smaller number first. $\frac 1 2 + \frac 1 5$ is in the list. $\frac 1 5 + \frac 1 2$ is not a separate solution.</li>
+<li>The fraction on the right side is not reduced to lowest terms. $\frac 1 3 + \frac 1 6$ equals one half, and it is a solution with $p = 5$, written $\frac 5 {10}$.</li>
+<li>Different pairs $a$, $b$ can have the same $p$. $\frac 1 3 + \frac 1 6 = \frac 5 {10}$ and $\frac 1 4 + \frac 1 4 = \frac 5 {10}$ are two solutions.</li>
+</ul>
+
+<p><b>Example</b></p>
+<p>For $n=1$ the right side is $\frac p {10}$. The equation then has exactly $20$ solutions. The original problem lists them:</p>
+$$\begin{matrix}
+\frac 1 1 + \frac 1 1 = \frac{20}{10} &amp; \frac 1 1 + \frac 1 2 = \frac{15}{10} &amp; \frac 1 1 + \frac 1 5 = \frac{12}{10} &amp; \frac 1 1 + \frac 1 {10} = \frac{11}{10} &amp; \frac 1 2 + \frac 1 2 = \frac{10}{10}\\
+\frac 1 2 + \frac 1 5 = \frac 7 {10} &amp; \frac 1 2 + \frac 1 {10} = \frac 6 {10} &amp; \frac 1 3 + \frac 1 6 = \frac 5 {10} &amp; \frac 1 3 + \frac 1 {15} = \frac 4 {10} &amp; \frac 1 4 + \frac 1 4 = \frac 5 {10}\\
+\frac 1 4 + \frac 1 {20} = \frac 3 {10} &amp; \frac 1 5 + \frac 1 5 = \frac 4 {10} &amp; \frac 1 5 + \frac 1 {10} = \frac 3 {10} &amp; \frac 1 6 + \frac 1 {30} = \frac 2 {10} &amp; \frac 1 {10} + \frac 1 {10} = \frac 2 {10}\\
+\frac 1 {11} + \frac 1 {110} = \frac 1 {10} &amp; \frac 1 {12} + \frac 1 {60} = \frac 1 {10} &amp; \frac 1 {14} + \frac 1 {35} = \frac 1 {10} &amp; \frac 1 {15} + \frac 1 {30} = \frac 1 {10} &amp; \frac 1 {20} + \frac 1 {20} = \frac 1 {10}
+\end{matrix}$$
+<p>Take the solution $\frac 1 4 + \frac 1 {20} = \frac 3 {10}$ from the list. One quarter is $\frac 5 {20}$. Adding $\frac 1 {20}$ gives $\frac 6 {20}$, which is the same as $\frac 3 {10}$. So $a = 4$, $b = 20$, $p = 3$ and $n = 1$.</p>
+<p>A choice that is not a solution for $n = 1$ is $a = 3$, $b = 3$. The sum $\frac 1 3 + \frac 1 3$ is two thirds. Two thirds is not a whole number of tenths, so no whole number $p$ fits.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For each $n$ from 1 to 9 (both included), count the solutions of the equation. For $n = 1$ the count is 20.</li>
+<li>Add up the 9 counts. That total is the answer.</li>
+</ol>
+<p>A solution is made of all 4 values $a$, $b$, $p$ and $n$. Solutions with different $n$ are different solutions, even when $a$ and $b$ are the same. For example, $a = 1$, $b = 1$ gives $\frac{20}{10}$ for $n = 1$ and $\frac{200}{100}$ for $n = 2$. Those are 2 solutions.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Diophantine equation</b>: an equation for which only whole-number solutions are wanted.</li>
+<li><b>Positive integer</b>: a whole number that is 1 or larger.</li>
+<li><b>Reciprocal</b>: 1 divided by a number. $\frac 1 a$ is the reciprocal of $a$. The word is in the title of the original problem.</li>
+<li>$\frac 1 a$: 1 divided by $a$.</li>
+<li>$10^n$: 10 multiplied by itself, using it $n$ times. $10^3 = 1000$. In Python, <code>10**n</code>.</li>
+<li><b>Base-10</b>: in the title, this refers to the powers of 10 on the right side of the equation.</li>
+<li>$a \le b$: $a$ is less than or equal to $b$.</li>
+<li>$1 \le n \le 9$: $n$ is at least 1 and at most 9.</li>
+<li><b>Exact fractions in Python</b>: <code>fractions.Fraction(1, 4) + fractions.Fraction(1, 20)</code> gives <code>Fraction(3, 10)</code>.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=157">Project Euler problem 157</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

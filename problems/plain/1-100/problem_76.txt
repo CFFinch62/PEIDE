@@ -1,0 +1,43 @@
+Problem 76: Counting Summations
+
+<p><b>The setup</b></p>
+<p>This problem counts the ways to write a whole number as a sum of smaller positive whole numbers. These rules decide what counts as a "way":</p>
+<ul>
+<li>Every number in the sum is a positive whole number (1 or more).</li>
+<li>The sum has at least 2 numbers in it. The number written alone does not count as a sum.</li>
+<li>The same number may be used more than once in a sum. For example, $3 + 1 + 1$ is allowed.</li>
+<li>The order of the numbers does not matter. $4 + 1$ and $1 + 4$ are the same way and are counted once.</li>
+</ul>
+
+<p><b>Example</b></p>
+<p>The number 5 can be written as a sum in exactly 6 different ways:</p>
+$$\begin{align}
+&amp;4 + 1\\
+&amp;3 + 2\\
+&amp;3 + 1 + 1\\
+&amp;2 + 2 + 1\\
+&amp;2 + 1 + 1 + 1\\
+&amp;1 + 1 + 1 + 1 + 1
+\end{align}$$
+<p>Each line adds up to 5. Each way is written with its largest number first. $5$ alone is not in the list, because a sum needs at least 2 numbers.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Count the different ways to write 100 as a sum of at least 2 positive whole numbers, under the rules above.</li>
+<li>That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Positive integer</b>: a whole number that is 1 or more.</li>
+<li><b>Sum</b>: the result of adding numbers together. Here it also means the written addition itself, such as $3 + 2$.</li>
+<li><b>Different ways</b>: two sums are different when they do not use the same collection of numbers. Changing only the order does not make a different way.</li>
+<li><b>One hundred</b>: 100. The original writes its numbers as words.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=76">Project Euler problem 76</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: 5 can be written in exactly 6 ways.
+2. Order does not matter: 3 + 2 and 2 + 3 are the same way.
+3. This is the same kind of counting as Problem 31, where the 'coins' are now 1, 2, 3 and so on up to 99.

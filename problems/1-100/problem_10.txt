@@ -4,6 +4,6 @@ Problem 10: Summation of Primes
 <p>Find the sum of all the primes below two million.</p>
 
 Hint:
-1. Generate all prime numbers below 2,000,000
-2. Sum them up
-3. Consider using the Sieve of Eratosthenes for efficiency
+1. Check on the small case: the primes below 10 should add up to 17.
+2. Testing every number below two million one at a time works, but it can be slow. Time your method on a smaller limit first.
+3. Twice a prime, three times a prime, and so on are never prime. Could you rule out many numbers at once instead of testing each one separately?

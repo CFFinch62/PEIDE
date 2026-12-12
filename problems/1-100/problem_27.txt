@@ -11,7 +11,6 @@ $n^2 + an + b$, where $|a| &lt; 1000$ and $|b| \le 1000$<br><br><div>where $|n|$
 <p>Find the product of the coefficients, $a$ and $b$, for the quadratic expression that produces the maximum number of primes for consecutive values of $n$, starting with $n = 0$.</p>
 
 Hint:
-1. Test different combinations of a and b
-2. For each combination, count consecutive primes
-3. Keep track of the maximum number of primes
-4. Consider that b must be prime (when n = 0)
+1. Check on the example: n^2 + n + 41 gives 40 primes in a row, starting from n = 0.
+2. The formula can give negative numbers, 0 or 1. None of those is prime, so your prime test must reject them.
+3. Look at what the formula gives when n = 0. What does that tell you about b?

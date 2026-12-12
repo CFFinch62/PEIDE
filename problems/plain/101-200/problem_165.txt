@@ -1,0 +1,86 @@
+Problem 165: Intersections
+
+<p><b>The setup</b></p>
+<p>This problem is about straight line segments drawn on a flat surface, and the points where they cross.</p>
+
+<p><b>Segments and common points</b></p>
+<p>Every point has two coordinates and is written $(x, y)$. A segment is the straight line drawn between two points. Those two points are its endpoints. The segment includes its endpoints and stops there. The two endpoints fully define the segment.</p>
+<p>A point that two segments both pass through is called a common point. Two segments have one of these:</p>
+<ul>
+<li>zero common points: they do not touch at all,</li>
+<li>exactly one common point, or</li>
+<li>infinitely many common points: they lie along the same straight line and overlap for some length.</li>
+</ul>
+<p>A point of a segment that is not one of its two endpoints is called an interior point of that segment.</p>
+
+<p><b>What a true intersection point is</b></p>
+<p>Take two segments $L_1$ and $L_2$. A point $T$ is a true intersection point of $L_1$ and $L_2$ when both of these are true:</p>
+<ol>
+<li>$T$ is the only common point of $L_1$ and $L_2$.</li>
+<li>$T$ is an interior point of $L_1$ and also an interior point of $L_2$. It is not an endpoint of either segment.</li>
+</ol>
+<p>So two segments that only touch at an endpoint of one of them, or of both, have no true intersection point. Two segments with infinitely many common points have no true intersection point either.</p>
+
+<p><b>Example</b></p>
+<p>Take these three segments:</p>
+<ul>
+<li>$L_1$: $(27, 44)$ to $(12, 32)$</li>
+<li>$L_2$: $(46, 53)$ to $(17, 62)$</li>
+<li>$L_3$: $(46, 70)$ to $(22, 40)$</li>
+</ul>
+<p>Three segments make three pairs. Checking each pair:</p>
+<ul>
+<li>$L_2$ and $L_3$ cross at one point. It is an interior point of both segments, so it is a true intersection point. Its coordinates are $x = 6354/181$ and $y = 10205/181$, which is about $(35.105, 56.381)$.</li>
+<li>$L_1$ and $L_3$ have one common point, $(22,40)$. It lies on $L_1$, but it is an endpoint of $L_3$. So it is not a true intersection point.</li>
+<li>$L_1$ and $L_2$ have no common point.</li>
+</ul>
+<p>So these three segments have 1 true intersection point.</p>
+
+<p><b>How the 5000 segments are made</b></p>
+<p>The real task uses $5000$ segments. Their endpoints come from $20000$ numbers. The numbers are produced by a fixed recipe called the "Blum Blum Shub" pseudo-random number generator:</p>
+$$\begin{align}
+s_0 &amp;= 290797\\
+s_{n + 1} &amp;= s_n \times s_n \pmod{50515093}\\
+t_n &amp;= s_n \pmod{500}
+\end{align}$$
+<p>In words:</p>
+<ol>
+<li>Start with $s_0 = 290797$.</li>
+<li>To get the next $s$ value, multiply the current $s$ value by itself, divide the result by $50515093$, and keep the remainder. This gives $s_1$ from $s_0$, then $s_2$ from $s_1$, and so on.</li>
+<li>For each $s_n$, the number $t_n$ is the remainder when $s_n$ is divided by $500$. So every $t_n$ is a whole number from 0 to 499.</li>
+</ol>
+<p>The $20000$ numbers used are $t_1$ to $t_{20000}$. The number $t_0$ is not used. As a check, $s_1 = 629527$ and $t_1 = 27$.</p>
+<p>Each segment uses four numbers in a row. The first two are the $x$ and $y$ of one endpoint. The last two are the $x$ and $y$ of the other endpoint.</p>
+<ul>
+<li>Segment 1 goes from $(t_1, t_2)$ to $(t_3, t_4)$.</li>
+<li>Segment 2 goes from $(t_5, t_6)$ to $(t_7, t_8)$.</li>
+<li>This continues in the same way. Segment 5000 goes from $(t_{19997}, t_{19998})$ to $(t_{19999}, t_{20000})$.</li>
+</ul>
+<p>The first four numbers are $t_1 = 27$, $t_2 = 144$, $t_3 = 12$ and $t_4 = 232$. So segment 1 goes from $(27,144)$ to $(12,232)$. The next four numbers are 46, 53, 117 and 462. So segment 2 goes from $(46,53)$ to $(117,462)$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Make the $5000$ segments as described above.</li>
+<li>Look at every pair of two different segments. If the pair has a true intersection point, record that point.</li>
+<li>Count the different points you recorded. Two recorded points are the same point when their $x$ values are exactly equal and their $y$ values are exactly equal. A point that is the true intersection point of more than one pair of segments is counted only once.</li>
+</ol>
+<p>That count is the answer.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Plane geometry</b>: geometry on a flat surface, where each point has an $x$ and a $y$ coordinate.</li>
+<li><b>Segment</b> or <b>line segment</b>: the straight line between two points, including both points. The original problem uses both names for the same thing.</li>
+<li><b>Endpoint</b>: one of the two points where a segment starts and stops.</li>
+<li><b>Interior point</b>: any point of a segment other than its two endpoints.</li>
+<li><b>Distinct</b>: different from each other. "Distinct true intersection points" means each point is counted once, no matter how many pairs of segments cross there.</li>
+<li>$L_1$, $s_0$, $t_n$: the small lowered number or letter is a label or a position number. It is not a multiplication. $s_{n+1}$ is the $s$ value that comes right after $s_n$.</li>
+<li>$\pmod{500}$: "keep the remainder after dividing by 500". $s_n \pmod{500}$ is <code>s % 500</code> in Python. In the same way, $s_n \times s_n \pmod{50515093}$ is <code>(s * s) % 50515093</code>.</li>
+<li><b>Pseudo-random number generator</b>: a fixed recipe that produces numbers that look random. It produces the same numbers every time. "Blum Blum Shub" is the name of this recipe.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=165">Project Euler problem 165</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

@@ -1,0 +1,77 @@
+Problem 194: Coloured Configurations
+
+<p><b>The setup</b></p>
+<p>This problem is about graphs. A graph is a drawing made of dots, called vertices, and lines that join pairs of dots, called edges. Two vertices that are joined by an edge are called adjacent.</p>
+<p><b>The two units</b></p>
+<p>Graphs in this problem are built from two small building blocks, called unit $A$ and unit $B$.</p>
+<p>Unit $A$: <img src="resources/images/0194_GraphA.png" style="vertical-align:middle;" class="dark_img" alt=""> &nbsp; Unit $B$: <img src="resources/images/0194_GraphB.png" style="vertical-align:middle;" class="dark_img" alt=""></p>
+<p>Each unit has 7 vertices:</p>
+<ul>
+<li>4 corner vertices at the corners of an upright rectangle: top-left, top-right, bottom-left and bottom-right.</li>
+<li>3 inner vertices inside the rectangle, one above the other on its center line: an upper one, a middle one and a lower one.</li>
+</ul>
+<p>Unit $A$ has 10 edges:</p>
+<ul>
+<li>The 4 sides of the rectangle: top-left to top-right, bottom-left to bottom-right, top-left to bottom-left, and top-right to bottom-right.</li>
+<li>The upper inner vertex is joined to the top-left corner and to the top-right corner.</li>
+<li>The lower inner vertex is joined to the bottom-left corner and to the bottom-right corner.</li>
+<li>The middle inner vertex is joined to the upper inner vertex and to the lower inner vertex.</li>
+</ul>
+<p>Unit $B$ is the same as unit $A$ with one edge removed: the bottom side of the rectangle, from bottom-left to bottom-right. Unit $B$ has 9 edges.</p>
+<p>In the two pictures the vertices are drawn in red, green and blue, as an example of a coloring.</p>
+<p><b>Gluing units into a row</b></p>
+<p>Units are placed side by side in a row. Each unit is glued to the next one along a vertical edge: the right side of one unit and the left side of the next unit become one and the same edge. The 2 corner vertices on that edge are shared by both units and exist only once.</p>
+<p>The units are always upright, as drawn. They are not turned or flipped.</p>
+<p>This picture shows 4 units glued together. From left to right they are $A$, $B$, $B$, $A$:</p>
+<p><img src="resources/images/0194_Fig.png" class="dark_img" style="vertical-align:middle;" alt=""></p>
+<p>The graph in the picture has 22 vertices. Its vertices are colored with 4 colors: red, green, blue and magenta. No edge joins two vertices of the same color.</p>
+<p><b>Configurations</b></p>
+<p>A <b>configuration of type</b> $(a, b, c)$ is made like this:</p>
+<ol>
+<li>Take $a$ copies of unit $A$ and $b$ copies of unit $B$.</li>
+<li>Glue all of them into one row, in some left-to-right order.</li>
+<li>Give every vertex of the resulting graph a color. There are $c$ different colors to choose from. You do not have to use all of them.</li>
+<li>The coloring must follow one rule: two adjacent vertices never have the same color.</li>
+</ol>
+<p>Two configurations are different when the left-to-right order of the units is different, or when at least one vertex has a different color. Colors are told apart: swapping two colors everywhere gives a different configuration.</p>
+<p>$N(a, b, c)$ is the number of different configurations of type $(a, b, c)$.</p>
+
+<p><b>Example</b></p>
+<p>The picture of 4 units above has 2 units $A$ and 2 units $B$, and it uses 4 colors. So it is a configuration of type $(2,2,6)$: with 6 colors to choose from, it uses only 4 of them. For the same reason it is a configuration of type $(2,2,c)$ for every $c$ that is 4 or more.</p>
+
+<p><b>Known results you can test against</b></p>
+<ul>
+<li>$N(1,0,3) = 24$. One unit $A$ on its own, with 3 colors to choose from, can be colored in 24 ways.</li>
+<li>$N(0,2,4) = 92928$. Two units $B$ glued together, with 4 colors to choose from. There is only one order: $B$, $B$.</li>
+<li>$N(2,2,3) = 20736$. Two units $A$ and two units $B$, with 3 colors to choose from. There are 6 possible orders: $AABB$, $ABAB$, $ABBA$, $BAAB$, $BABA$ and $BBAA$. The number 20736 is the total for all 6 orders together.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Use $a = 25$, $b = 75$ and $c = 1984$. That is 25 units $A$ and 75 units $B$, 100 units in one row, and 1984 colors to choose from.</li>
+<li>$N(25,75,1984)$ is the number of different configurations of that type.</li>
+<li>Find the last 8 digits of $N(25,75,1984)$. These are the 8 digits at the right-hand end when the number is written out in full.</li>
+<li>Those 8 digits are the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Graph</b>: a set of dots (vertices) with lines (edges) joining some pairs of them. Only which vertices are joined matters, not the exact shape of the drawing.</li>
+<li><b>Vertex</b> (plural <b>vertices</b>): a dot of a graph.</li>
+<li><b>Edge</b>: a line joining 2 vertices.</li>
+<li><b>Adjacent</b>: joined by an edge.</li>
+<li><b>Unit</b>: one of the two building blocks, $A$ or $B$.</li>
+<li><b>Compound graph</b>: a graph made by gluing units together.</li>
+<li><b>Up to $c$ colours</b>: at most $c$ colors. There are $c$ colors available and a coloring can use any number of them. The original uses the British spelling "colour".</li>
+<li>$(a, b, c)$: three numbers in a fixed order. The first is the number of units $A$, the second is the number of units $B$, and the third is the number of colors available.</li>
+<li>$N(a, b, c)$: the number of configurations of type $(a, b, c)$.</li>
+<li>$c \ge 4$: $c$ is 4 or more.</li>
+<li><b>Last 8 digits</b>: the same as the remainder when the number is divided by 100000000. In Python, <code>x % 10**8</code>.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=194">Project Euler problem 194</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

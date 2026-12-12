@@ -1,0 +1,47 @@
+Problem 94: Almost Equilateral Triangles
+
+<p><b>The setup</b></p>
+<p>This problem is about triangles whose 3 side lengths are whole numbers.</p>
+<p>An <b>equilateral triangle</b> has 3 equal sides. The original states this fact: no equilateral triangle has whole-number sides and also a whole-number area.</p>
+<p>An <b>almost equilateral triangle</b> is a triangle for which 2 sides are equal and the third side differs from them by no more than 1 unit.</p>
+<p>The side lengths in this problem are whole numbers. So for an almost equilateral triangle that is not equilateral, the third side is exactly 1 longer or exactly 1 shorter than the 2 equal sides.</p>
+<p>The 3 lengths must form a real triangle, with an area greater than 0. For example, the lengths 1, 1 and 2 do not form a triangle. The 2 short sides together are only as long as the third side, so the shape is flat.</p>
+
+<p><b>Example</b></p>
+<p>The triangle 5-5-6 has sides of length 5, 5 and 6.</p>
+<ul>
+<li>2 sides are equal (5 and 5). The third side is 6, which is 1 more. So it is an almost equilateral triangle.</li>
+<li>Its area is 12 square units. That is a whole number.</li>
+<li>Its perimeter is $5 + 5 + 6 = 16$.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find every almost equilateral triangle that meets all 3 of these conditions:
+<ul>
+<li>All 3 side lengths are whole numbers.</li>
+<li>The area is a whole number.</li>
+<li>The perimeter is not more than $1\,000\,000\,000$ (one billion). A perimeter of exactly $1\,000\,000\,000$ is allowed.</li>
+</ul>
+</li>
+<li>Add up the perimeters of all these triangles. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Integral</b>: having a whole-number value. "Integral length sides" means that every side length is a whole number. "Integral area" means that the area is a whole number.</li>
+<li><b>Equilateral triangle</b>: a triangle with 3 equal sides.</li>
+<li><b>5-5-6</b>: the original's way of naming a triangle by its 3 side lengths.</li>
+<li><b>Perimeter</b>: the distance around the triangle. It is the sum of the 3 side lengths.</li>
+<li><b>Area</b>: the amount of flat space inside the triangle, measured in square units.</li>
+<li><b>Unit</b>: the length 1. The problem does not use a named unit such as meters.</li>
+<li><b>Do not exceed</b>: are not more than.</li>
+<li>$1\,000\,000\,000$: one billion, written with thin spaces between groups of 3 digits.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=94">Project Euler problem 94</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the example: the triangle 5, 5, 6 has area 12.
+2. Decimal numbers are not exact enough to decide whether a large area is a whole number. Use a test that stays with whole numbers.
+3. List the first few triangles that qualify and look at how fast they grow.

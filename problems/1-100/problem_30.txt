@@ -11,7 +11,6 @@ $$\begin{align}
 <p>Find the sum of all the numbers that can be written as the sum of fifth powers of their digits.</p>
 
 Hint:
-1. Determine the upper bound for the search
-2. For each number, calculate the sum of its digits raised to the fifth power
-3. Check if the sum equals the original number
-4. Sum all such numbers
+1. Check on the small case: with fourth powers the only such numbers are 1634, 8208 and 9474.
+2. The problem gives no upper limit, so you have to find one yourself.
+3. What is the largest total that the digits of a 7-digit number could give? Compare that with the size of a 7-digit number.

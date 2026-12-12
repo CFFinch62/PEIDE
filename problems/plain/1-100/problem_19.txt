@@ -1,0 +1,45 @@
+Problem 19: Counting Sundays
+
+<p><b>The setup</b></p>
+<p>This problem is about the calendar. It asks how often the 1st day of a month is a Sunday.</p>
+<p>The original gives these 3 facts:</p>
+<ol>
+<li><b>A known day.</b> 1 Jan 1900 was a Monday.</li>
+<li><b>The lengths of the months.</b> The original gives them as a rhyme. In plain form:
+<ul>
+<li>September, April, June and November have 30 days.</li>
+<li>February has 28 days. In a leap year it has 29 days.</li>
+<li>All the other months have 31 days. They are January, March, May, July, August, October and December.</li>
+</ul></li>
+<li><b>Leap years.</b> A year that can be divided by 4 with no remainder is a leap year. There is one exception. A century year, which is a year ending in 00, is a leap year only if it can also be divided by 400 with no remainder.</li>
+</ol>
+<p>Some results of fact 3:</p>
+<ul>
+<li>1904 can be divided by 4 and is not a century year. It is a leap year.</li>
+<li>1900 is a century year. It cannot be divided by 400. It is not a leap year.</li>
+<li>2000 is a century year. It can be divided by 400. It is a leap year.</li>
+</ul>
+<p>The days of the week repeat in a fixed cycle of 7: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday, and then Monday again.</p>
+<p>The original also says that you may prefer to do some research for yourself. You are allowed to use calendar facts from other sources.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Look at the 1st day of every month from January 1901 to December 2000. Both of those months are included. That is 100 years, which is 1200 months.</li>
+<li>Count how many of those 1200 first days are a Sunday. That count is the answer.</li>
+</ol>
+<p>The known day in fact 1 is in the year 1900. The counting starts 1 year later, on 1 Jan 1901. The months of 1900 are not counted.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Twentieth century</b>: the original defines it as 1 Jan 1901 to 31 Dec 2000.</li>
+<li><b>Evenly divisible by 4</b>: can be divided by 4 with no remainder. In Python, <code>1904 % 4</code> gives 0.</li>
+<li><b>A century</b>: in fact 3, the original uses this word for a year that ends in 00, such as 1900 or 2000.</li>
+<li><b>Sundays that fell on the first of the month</b>: the original's wording for months whose 1st day is a Sunday.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=19">Project Euler problem 19</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Write down the number of days in each month, and the rule for leap years, before you start.
+2. If you know the weekday of the 1st of one month, how do you get the weekday of the 1st of the next month?
+3. The known Monday is 1 Jan 1900, but the counting starts in 1901. Your method has to pass through 1900 without counting it.

@@ -1,0 +1,98 @@
+Problem 153: Investigating Gaussian Integers
+
+<p><b>The setup</b></p>
+<p>This problem uses a kind of number called a Gaussian integer. The sections below build it up in steps.</p>
+
+<p><b>The number $i$</b></p>
+<p>No ordinary number gives $-1$ when it is multiplied by itself. In the original's words, the equation $x^2=-1$ has no solutions for real $x$.</p>
+<p>Mathematicians add a new number to fix this. It is called $i$, the imaginary number. Its one rule is:</p>
+$$i \times i = -1$$
+<p>With $i$ available, the equation $x^2=-1$ has two solutions: $x=i$ and $x=-i$.</p>
+
+<p><b>Complex numbers</b></p>
+<p>A <b>complex number</b> is a number of the form $a+bi$. Here $a$ and $b$ are ordinary numbers, and $bi$ means $b \times i$.</p>
+<ul>
+<li>$a$ is called the <b>real part</b>.</li>
+<li>$b$ is called the imaginary part. It is the amount of $i$.</li>
+<li>$3+2i$ has $a = 3$ and $b = 2$. $3-2i$ has $a = 3$ and $b = -2$. The number $7$ is $7 + 0i$, with $a = 7$ and $b = 0$.</li>
+</ul>
+<p>The <b>complex conjugate</b> of $a+bi$ is $a-bi$. It is the same number with the sign of the $i$ part flipped. $a+bi$ and $a-bi$ are each other's complex conjugate.</p>
+<p>The original problem gives this example: the equation $(x-3)^2=-4$ has two complex solutions, $x=3+2i$ and $x=3-2i$. These two are each other's complex conjugate.</p>
+<p>Arithmetic with complex numbers follows the ordinary rules, plus the rule $i \times i = -1$:</p>
+<ul>
+<li><b>Adding</b>: add the real parts, and add the $i$ parts. $(1+2i) + (1-2i) = 2$.</li>
+<li><b>Multiplying</b>: multiply out the brackets as usual, then replace every $i \times i$ by $-1$. $(1+2i) \times (1-2i) = 1 - 2i + 2i - 4 \times i \times i = 1 + 4 = 5$.</li>
+</ul>
+
+<p><b>Gaussian integers</b></p>
+<p>A <b>Gaussian integer</b> is a complex number $a+bi$ in which both $a$ and $b$ are whole numbers. They can be positive, negative or zero.</p>
+<p>The ordinary whole numbers are Gaussian integers too, with $b=0$. To tell them apart from Gaussian integers with $b \ne 0$, the original problem calls the ordinary whole numbers <b>rational integers</b>.</p>
+
+<p><b>Divisors</b></p>
+<p>Let $n$ be a rational integer. A Gaussian integer $a+bi$ is called a <b>divisor</b> of $n$ if the result of the division $\dfrac n {a + bi}$ is also a Gaussian integer.</p>
+<p>To work out such a division, the original problem uses this method: multiply the top and the bottom of the fraction by the complex conjugate of the bottom. The bottom then becomes an ordinary number.</p>
+<p>Example 1: divide $5$ by $1+2i$. The complex conjugate of $1+2i$ is $1-2i$.</p>
+<p>$\dfrac{5}{1 + 2i} = \dfrac{5}{1 + 2i}\dfrac{1 - 2i}{1 - 2i} = \dfrac{5(1 - 2i)}{1 - (2i)^2} = \dfrac{5(1 - 2i)}{1 - (-4)} = \dfrac{5(1 - 2i)}{5} = 1 - 2i$</p>
+<p>The result is $1-2i$. Both of its parts are whole numbers, so it is a Gaussian integer. So $1+2i$ is a divisor of $5$.</p>
+<p>Example 2: divide $5$ by $1+i$. The same method gives $\dfrac{5}{1 + i} = \dfrac{5}{2} - \dfrac{5}{2}i$. Here $\dfrac{5}{2}$ is not a whole number, so the result is not a Gaussian integer. So $1+i$ is not a divisor of $5$.</p>
+<p>The original problem also states this fact: if the Gaussian integer $(a+bi)$ is a divisor of a rational integer $n$, then its complex conjugate $(a-bi)$ is also a divisor of $n$.</p>
+
+<p><b>The sum $s(n)$</b></p>
+<p>For a positive rational integer $n$:</p>
+<ol>
+<li>List every Gaussian integer $a+bi$ that is a divisor of $n$ and has a positive real part. That means $a$ is 1 or more. The other number $b$ can be positive, negative or zero.</li>
+<li>Add up all the divisors in the list. The total is called $s(n)$.</li>
+</ol>
+<p>Divisors whose real part is zero or negative are left out. For example, $-5$ is a divisor of $5$, but it is not in the list.</p>
+<p>The divisors in the list with $b \ne 0$ come in conjugate pairs, $a+bi$ and $a-bi$. When a pair is added, the $i$ parts cancel. So $s(n)$ is always an ordinary whole number.</p>
+
+<p><b>Example</b></p>
+<p>The number $5$ has six divisors with a positive real part: $\{1, 1 + 2i, 1 - 2i, 2 + i, 2 - i, 5\}$.</p>
+<p>Adding them: the real parts give $1 + 1 + 1 + 2 + 2 + 5 = 12$. The $i$ parts give $2i - 2i + i - i = 0$. So $s(5) = 12$.</p>
+<p>This table from the original problem lists the divisors for the first five positive rational integers:</p>
+<table align="center" border="1"><tr><td width="20">
+$n$</td><td> Gaussian integer divisors<br>
+with positive real part</td><td>Sum $s(n)$ of <br>these
+divisors</td></tr><tr><td>$1$</td><td>$1$</td><td>$1$</td>
+</tr><tr><td>$2$</td><td>$1, 1+i, 1-i, 2$</td><td>$5$</td>
+</tr><tr><td>$3$</td><td>$1, 3$</td><td>$4$</td>
+</tr><tr><td>$4$</td><td>$1, 1+i, 1-i, 2, 2+2i, 2-2i,4$</td><td>$13$</td>
+</tr><tr><td>$5$</td><td>$1, 1+2i, 1-2i, 2+i, 2-i, 5$</td><td>$12$</td>
+</tr></table>
+<p>Adding the five values of $s(n)$ in the table gives $1 + 5 + 4 + 13 + 12 = 35$. The original problem writes this as $\sum \limits_{n = 1}^{5} {s(n)} = 35$.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>Adding $s(n)$ for every $n$ from 1 to $10^5$ (which is 100,000) gives $17924657155$. In the original's notation: $\sum \limits_{n = 1}^{10^5} {s(n)} = 17924657155$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For every whole number $n$ from 1 to $10^8$ (which is 100,000,000), find $s(n)$. Both 1 and $10^8$ are included.</li>
+<li>Add up all those values of $s(n)$. That total is the answer.</li>
+</ol>
+<p>The original problem writes the answer as $\sum \limits_{n = 1}^{10^8} {s(n)}$.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Real number</b>: an ordinary number, such as $3$, $-4$ or $2.5$. "No solutions for real $x$" means no ordinary number works.</li>
+<li>$x^2$: $x$ multiplied by itself.</li>
+<li>$i$: the imaginary number, with $i \times i = -1$.</li>
+<li>$2i$: a number written next to $i$ means multiply. This is $2 \times i$. And $(2i)^2 = 2i \times 2i = 4 \times i \times i = -4$.</li>
+<li><b>Complex number</b>: a number $a+bi$. <b>Real part</b>: the number $a$.</li>
+<li><b>Complex conjugate</b>: the same complex number with the sign of its $i$ part flipped. The complex conjugate of $2+i$ is $2-i$.</li>
+<li><b>Gaussian integer</b>: a complex number $a+bi$ in which $a$ and $b$ are both whole numbers.</li>
+<li><b>Rational integer</b>: an ordinary whole number.</li>
+<li>$b \ne 0$: $b$ is not equal to 0.</li>
+<li><b>Numerator</b> and <b>denominator</b>: the top and the bottom of a fraction.</li>
+<li><b>Divisor</b>: here, a Gaussian integer that divides $n$ and leaves a Gaussian integer as the result.</li>
+<li>$s(n)$: the sum of the divisors of $n$ that have a positive real part.</li>
+<li>$\sum \limits_{n = 1}^{5} {s(n)}$: "add up $s(n)$ for every whole number $n$ from 1 to 5". The value under the $\sum$ sign is where $n$ starts. The value above it is where $n$ stops.</li>
+<li>$10^5$ and $10^8$: 10 multiplied by itself 5 times and 8 times. These are 100,000 and 100,000,000. In Python, <code>10**5</code> and <code>10**8</code>.</li>
+<li><b>Complex numbers in Python</b>: Python writes $i$ as <code>1j</code>. <code>(1+2j) * (1-2j)</code> gives <code>(5+0j)</code>.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=153">Project Euler problem 153</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

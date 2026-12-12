@@ -1,0 +1,59 @@
+Problem 55: Lychrel Numbers
+
+<p><b>The setup</b></p>
+<p><b>Reverse and add</b></p>
+<p>Take a whole number. Write its digits in reverse order to get a second number. Add the two numbers together. This is one "reverse and add" step. The original problem calls each step an <b>iteration</b>.</p>
+<p>If the number ends in 0, its reverse begins with 0. Drop that 0: the reverse of 120 is 021, which is 21.</p>
+<p><b>Palindromes</b></p>
+<p>A number is a palindrome (or "palindromic") when it reads the same from left to right and from right to left. 121 and 7337 are palindromes.</p>
+<p><b>Repeating the step</b></p>
+<p>Do one iteration on a starting number. If the result is not a palindrome, do another iteration on that result. Keep going until a palindrome appears.</p>
+<p><b>Lychrel numbers</b></p>
+<p>A Lychrel number is a starting number that never produces a palindrome, however many iterations are done. Nobody has proved that any number is really like this. Some numbers, such as 196, are thought to be.</p>
+
+<p><b>Example</b></p>
+<p>Start with 47. Its reverse is 74. $47 + 74 = 121$, which is a palindrome. So 47 produces a palindrome after 1 iteration.</p>
+<p>Start with 349:</p>
+$$\begin{align}
+349 + 943 &amp;= 1292\\
+1292 + 2921 &amp;= 4213\\
+4213 + 3124 &amp;= 7337
+\end{align}$$
+<p>1292 is not a palindrome. 4213 is not a palindrome. 7337 is a palindrome. So 349 produces a palindrome after 3 iterations.</p>
+
+<p><b>The rule this problem uses</b></p>
+<p>Because nobody can prove that a number is Lychrel, the problem gives a working rule. It says that every number below 10000 is one of two kinds:</p>
+<ol>
+<li>It becomes a palindrome in fewer than 50 iterations.</li>
+<li>Nobody, with all the computing power that exists, has ever managed to reach a palindrome from it.</li>
+</ol>
+<p>For this problem, treat every number of the second kind as a Lychrel number. So a starting number below 10000 counts as a Lychrel number when none of its first 49 iterations produces a palindrome. Using 50 iterations in place of 49 gives the same count.</p>
+<p>The starting number itself is not tested. At least one iteration is always done, and only the results of the additions are tested. This matters because some palindromes are Lychrel numbers. The first example is 4994: it is a palindrome, and it is also a Lychrel number.</p>
+<p>The original problem adds one more fact. The first number shown to need more than 50 iterations is 10677. It needs 53 iterations and produces the 28-digit palindrome $4668731596684224866951378664$. This number is above 10000, so it is not part of the count. The rule above is given only for numbers below 10000.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take every whole number from 1 to 9999 (both included) as a starting number.</li>
+<li>Decide whether it counts as a Lychrel number under the rule above.</li>
+<li>Count the starting numbers that count as Lychrel numbers. That count is the answer.</li>
+</ol>
+
+<p><b>Note from the original problem</b></p>
+<p class="smaller">NOTE: Wording was modified slightly on 24 April 2007 to emphasise the theoretical nature of Lychrel numbers.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Reverse</b>: write the digits in the opposite order. The reverse of 349 is 943.</li>
+<li><b>Iteration</b>: one repeat of a step. Here, one "reverse and add".</li>
+<li><b>Palindrome, palindromic</b>: reads the same in both directions.</li>
+<li><b>Lychrel number</b>: defined above.</li>
+<li><b>Below ten-thousand</b>: less than 10000. The largest starting number is 9999.</li>
+<li><b>Less than fifty iterations</b>: 49 iterations or fewer.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=55">Project Euler problem 55</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the examples: 47 becomes a palindrome after 1 step, and 349 after 3 steps.
+2. Always do at least one reverse-and-add step before you test. 4994 is a palindrome itself, but it still counts as a Lychrel number.
+3. How do you reverse the digits of a number? Treating the number as text may help.

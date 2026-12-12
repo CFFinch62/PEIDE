@@ -1,0 +1,38 @@
+Problem 41: Pandigital Prime
+
+<p><b>The setup</b></p>
+<p>This problem defines one term: pandigital.</p>
+<p>A whole number with $n$ digits is called pandigital when it uses every digit from 1 to $n$ exactly once. The digits can be in any order.</p>
+<ul>
+<li>A 3-digit pandigital number uses the digits 1, 2 and 3, each exactly once. There are six of them: 123, 132, 213, 231, 312 and 321.</li>
+<li>A 4-digit pandigital number uses the digits 1, 2, 3 and 4, each exactly once.</li>
+<li>The digit 0 is never used.</li>
+</ul>
+<p>The number of digits, $n$, is not given. You are free to choose it. It can be any whole number from 1 to 9. It cannot be more than 9, because 9 is the largest single digit.</p>
+
+<p><b>Example</b></p>
+<p>The number 2143 has 4 digits. It uses the digits 1, 2, 3 and 4, each exactly once. So 2143 is a 4-digit pandigital number.</p>
+<p>2143 is also a prime number. So 2143 is a pandigital prime.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every pandigital number, for every number of digits $n$ from 1 to 9.</li>
+<li>Keep only the ones that are prime.</li>
+<li>Find the largest of those primes. That number is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Digit</b>: one of the single symbols 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 used to write a number. The number 2143 has 4 digits.</li>
+<li><b>$n$-digit number</b>: a number written with $n$ digits. 2143 is a 4-digit number.</li>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Pandigital</b>: defined above. In this problem it always means "uses each of the digits 1 to $n$ exactly once", where $n$ is how many digits the number has.</li>
+<li><b>"The largest $n$-digit pandigital prime that exists"</b>: the original problem asks the question this way. It does not fix $n$. It means the largest pandigital prime over every possible $n$.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=41">Project Euler problem 41</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check that your tests accept 2143: it uses 1 to 4 once each, and it is prime.
+2. n can be anything from 1 to 9, so there are several lengths to consider. Which length should you look at first?
+3. There are only 362880 nine-digit candidates, so a program can test them all. If none of them is prime, find a number that divides every one of them, and ask why.

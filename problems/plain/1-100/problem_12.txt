@@ -1,0 +1,48 @@
+Problem 12: Highly Divisible Triangular Number
+
+<p><b>The setup</b></p>
+<p>This problem uses triangle numbers and divisors.</p>
+<p><b>Triangle numbers</b></p>
+<p>The triangle number at position $k$ is the total of all the whole numbers from 1 up to $k$. For example, the 7th triangle number is $1 + 2 + 3 + 4 + 5 + 6 + 7 = 28$.</p>
+<p>The sequence of triangle numbers goes on without end. Its first 10 terms are:
+$$1, 3, 6, 10, 15, 21, 28, 36, 45, 55, \dots$$</p>
+<p><b>Divisors</b></p>
+<p>A divisor of a number is a whole number that divides it with nothing left over. The original also uses the word "factor" for the same thing. The number 1 and the number itself both count as divisors.</p>
+
+<p><b>Example</b></p>
+<p>This table lists the divisors of the first 7 triangle numbers.</p>
+<table border="1">
+<tr><th>Position</th><th>Triangle number</th><th>Its divisors</th><th>How many divisors</th></tr>
+<tr><td>1</td><td>$\mathbf 1$</td><td>$1$</td><td>1</td></tr>
+<tr><td>2</td><td>$\mathbf 3$</td><td>$1,3$</td><td>2</td></tr>
+<tr><td>3</td><td>$\mathbf 6$</td><td>$1,2,3,6$</td><td>4</td></tr>
+<tr><td>4</td><td>$\mathbf{10}$</td><td>$1,2,5,10$</td><td>4</td></tr>
+<tr><td>5</td><td>$\mathbf{15}$</td><td>$1,3,5,15$</td><td>4</td></tr>
+<tr><td>6</td><td>$\mathbf{21}$</td><td>$1,3,7,21$</td><td>4</td></tr>
+<tr><td>7</td><td>$\mathbf{28}$</td><td>$1,2,4,7,14,28$</td><td>6</td></tr>
+</table>
+<p>"Over five divisors" means more than 5 divisors. The first 6 triangle numbers each have 4 divisors or fewer. The triangle number 28 has 6 divisors. So 28 is the first triangle number to have over five divisors.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Go through the triangle numbers in order, starting from the 1st.</li>
+<li>Count the divisors of each one.</li>
+<li>Find the first triangle number that has more than 500 divisors. Exactly 500 is not enough. It needs 501 or more.</li>
+</ol>
+<p>That triangle number is the answer. The answer is the triangle number itself. It is not its position in the sequence and it is not its number of divisors.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Natural numbers</b>: the original's name for the positive whole numbers 1, 2, 3, and so on. "Adding the natural numbers" means adding 1, then 2, then 3, and so on.</li>
+<li><b>Sequence</b>: a list of numbers in a fixed order. <b>Term</b>: one number in a sequence.</li>
+<li><b>Divisor</b> or <b>factor</b>: a whole number that divides another with nothing left over. 7 is a divisor of 28. In Python, <code>28 % 7</code> gives 0.</li>
+<li><b>First</b>: the earliest one in the sequence. The triangle numbers get larger at every step, so it is also the smallest one.</li>
+<li><b>Highly divisible</b>: the title's words for "has many divisors".</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=12">Project Euler problem 12</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: 28 is the first triangle number with more than 5 divisors.
+2. Divisors usually come in pairs: 4 divides 28, and so does 28 / 4 = 7. How far do you need to search to find every pair? Try 36 as well: what does 6 pair with?
+3. The answer is a large number. Time your divisor count on one large number before you run the whole search.

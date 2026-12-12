@@ -16,7 +16,6 @@ $$\begin{align}
 <p>What is the value of the first triangle number to have over five hundred divisors?</p>
 
 Hint:
-1. Generate triangle numbers in sequence
-2. For each triangle number, find its number of divisors
-3. Stop when you find a number with more than 500 divisors
-4. Consider using prime factorization to count divisors efficiently
+1. Check on the small case: 28 is the first triangle number with more than 5 divisors.
+2. Divisors usually come in pairs: 4 divides 28, and so does 28 / 4 = 7. How far do you need to search to find every pair? Try 36 as well: what does 6 pair with?
+3. The answer is a large number. Time your divisor count on one large number before you run the whole search.

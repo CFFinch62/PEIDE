@@ -8,21 +8,6 @@ Problem 86: Cuboid Route
 <p>Find the least value of $M$ such that the number of solutions first exceeds one million.</p>
 
 Hint:
-1. We need to find smallest M where number of integer shortest paths exceeds 1 million
-2. Strategy:
-   - Calculate shortest paths for cuboids
-   - Count integer solutions
-   - Find M that exceeds target
-3. Implementation:
-   - Use Pythagorean triples
-   - Consider all possible dimensions
-   - Check for integer paths
-4. Optimization:
-   - Use mathematical properties
-   - Consider symmetry
-   - Store intermediate results
-5. Key points:
-   - Need to find shortest paths
-   - Must be integer length
-   - Consider all dimensions
-   - Handle large numbers
+1. Check on the example: the 6 by 5 by 3 room has a shortest route of length 10.
+2. Check your count on the two values given: 1975 for M = 99 and 2060 for M = 100.
+3. Imagine unfolding the room so that the surfaces the route crosses lie flat. The route becomes a straight line. There is more than one way to unfold. Which gives the shortest line?

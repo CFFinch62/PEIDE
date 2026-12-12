@@ -1,0 +1,49 @@
+Problem 118: Pandigital Prime Sets
+
+<p><b>The setup</b></p>
+<p>Start with the 9 digits 1, 2, 3, 4, 5, 6, 7, 8 and 9. Each digit is used exactly once. The digit 0 is not used.</p>
+<p>Use the 9 digits to write a group of whole numbers:</p>
+<ul>
+<li>Split the 9 digits into any number of groups.</li>
+<li>Put the digits of each group in any order and read them as 1 ordinary number. A group with 1 digit gives a 1-digit number.</li>
+</ul>
+<p>The numbers made this way form a set. You are free to choose how the digits are split and how the digits in each group are ordered.</p>
+<p>A set is a collection of numbers. The order in which the numbers are listed does not matter. The set $\{2,5,47,89,631\}$ and the set $\{631,89,47,5,2\}$ are the same set. It is counted once.</p>
+
+<p><b>Example</b></p>
+<p>The set $\{2,5,47,89,631\}$ is made this way.</p>
+<ul>
+<li>2 uses the digit 2.</li>
+<li>5 uses the digit 5.</li>
+<li>47 uses the digits 4 and 7.</li>
+<li>89 uses the digits 8 and 9.</li>
+<li>631 uses the digits 6, 3 and 1.</li>
+</ul>
+<p>Together the 5 numbers use each digit from 1 to 9 exactly once. And all 5 numbers are prime.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every set of numbers that uses each of the digits 1 to 9 exactly once, as described above.</li>
+<li>Keep only the sets in which every number is prime. One number that is not prime rules out the whole set.</li>
+<li>Count the different sets that remain. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11. The number 1 is not a prime.</li>
+<li><b>Digit</b>: one of the characters 0 to 9 that a number is written with.</li>
+<li><b>Concatenating</b>: joining digits end to end to make a longer number. Concatenating 6, 3 and 1 gives 631.</li>
+<li><b>Decimal integer</b>: an ordinary whole number written with the digits 0 to 9.</li>
+<li><b>Set</b>: a collection of different numbers. The order does not matter.</li>
+<li>$\{2,5,47,89,631\}$: curly brackets list the numbers in a set.</li>
+<li><b>Element</b>: one of the numbers in a set.</li>
+<li><b>Distinct sets</b>: sets that differ in at least one number.</li>
+<li><b>Pandigital</b>: the word in the title. It means using every digit, here every digit from 1 to 9, exactly once.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=118">Project Euler problem 118</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

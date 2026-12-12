@@ -6,25 +6,6 @@ Problem 98: Anagramic Squares
 <p class="smaller">NOTE: All anagrams formed must be contained in the given text file.</p>
 
 Hint:
-1. We need to find square anagram word pairs
-2. Strategy:
-   - Find anagram pairs
-   - Generate square numbers
-   - Check digit patterns
-   - Find largest square
-3. Implementation:
-   - Word pair finder
-   - Square number generator
-   - Pattern matcher
-   - Digit substitution
-4. Optimization:
-   - Precompute squares
-   - Use efficient anagram detection
-   - Filter by word length
-   - Cache digit patterns
-5. Key points:
-   - Anagram word pairs
-   - Square numbers
-   - Digit substitution
-   - No leading zeros
-   - Unique digit mapping
+1. Check on the example: CARE = 1296 and RACE = 9216.
+2. First find the pairs of words in the file that use exactly the same letters. There are not many.
+3. The words of a pair can only match squares that have as many digits as the words have letters. Different letters need different digits, and no number may start with 0.

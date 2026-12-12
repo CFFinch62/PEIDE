@@ -1,0 +1,51 @@
+Problem 135: Same Differences
+
+<p><b>The setup</b></p>
+<p>This problem uses four positive whole numbers: $x$, $y$, $z$ and $n$.</p>
+<ul>
+<li>$n$ is the number being examined.</li>
+<li>$x$, $y$ and $z$ are not given. You search for them. There is no upper limit on them.</li>
+</ul>
+<p>For a given $n$, a <b>solution</b> is a set of three positive whole numbers $x$, $y$, $z$ that passes both of these tests:</p>
+<ol>
+<li>$x$, $y$, $z$, in that order, are evenly spaced. The step from $x$ to $y$ is the same as the step from $y$ to $z$. Written as a formula, $y - x = z - y$. The original problem says they are "consecutive terms of an arithmetic progression".</li>
+<li>$x^2 - y^2 - z^2 = n$. Square each of the three numbers. Start with the square of $x$, subtract the square of $y$, then subtract the square of $z$. The result must equal $n$.</li>
+</ol>
+<p>Some values of $n$ have no solution. Some have one. Some have several. Two solutions are different (the original problem says "distinct") when they do not have the same $x$, $y$ and $z$.</p>
+
+<p><b>Example</b></p>
+<p>$n = 27$ has exactly 2 solutions.</p>
+<ul>
+<li>$x = 34$, $y = 27$, $z = 20$. Each number is 7 less than the one before. And $34^2 - 27^2 - 20^2 = 1156 - 729 - 400 = 27$.</li>
+<li>$x = 12$, $y = 9$, $z = 6$. Each number is 3 less than the one before. And $12^2 - 9^2 - 6^2 = 144 - 81 - 36 = 27$.</li>
+</ul>
+<p>No other $x$, $y$, $z$ pass both tests for $n = 27$. And 27 is the smallest $n$ that has exactly 2 solutions.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>The smallest $n$ that has exactly 10 solutions is $n = 1155$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For every whole number $n$ from 1 to 999999 (every positive whole number less than one million), count its solutions.</li>
+<li>Count how many of these values of $n$ have exactly 10 solutions. Not 9, and not 11 or more.</li>
+<li>That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Positive integer</b>: a whole number that is 1 or larger.</li>
+<li><b>Arithmetic progression</b>: a list of numbers in which each number differs from the one before it by the same fixed amount. 34, 27, 20, 13 is an arithmetic progression that goes down by 7 each time.</li>
+<li><b>Consecutive terms</b>: numbers that are next to each other in the list, with none skipped. 34, 27, 20 are three consecutive terms.</li>
+<li>$x^2$: $x$ multiplied by itself. $34^2 = 34 \times 34 = 1156$.</li>
+<li><b>Equation</b>: a statement that two things are equal. Here it is $x^2 - y^2 - z^2 = n$.</li>
+<li><b>Solution</b>: values of $x$, $y$, $z$ that make the equation true and also pass test 1.</li>
+<li><b>Distinct</b>: different from each other.</li>
+<li><b>Least</b>: smallest.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=135">Project Euler problem 135</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

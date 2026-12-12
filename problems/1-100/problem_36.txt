@@ -5,8 +5,6 @@ Problem 36: Double-base Palindromes
 <p class="smaller">(Please note that the palindromic number, in either base, may not include leading zeros.)</p>
 
 Hint:
-1. Generate all palindromic numbers in base 10 below one million
-2. For each palindromic number, convert it to binary
-3. Check if the binary representation is also a palindrome
-4. Sum all numbers that are palindromic in both bases
-5. Note that even numbers can be skipped as their binary representation ends with 0
+1. Check on the example: 585 is 1001001001 in binary.
+2. Python can write a number in base 2 for you. Look up how.
+3. A binary number is written without leading zeros. What does that say about the last binary digit of any number that qualifies?

@@ -1,0 +1,53 @@
+Problem 87: Prime Power Triples
+
+<p><b>The setup</b></p>
+<p>Build a number like this:</p>
+<ol>
+<li>Choose a prime and square it (multiply it by itself, so it is used 2 times).</li>
+<li>Choose a prime and cube it (multiply it by itself, so it is used 3 times).</li>
+<li>Choose a prime and raise it to the fourth power (multiply it by itself, so it is used 4 times).</li>
+<li>Add the 3 results.</li>
+</ol>
+<p>The 3 primes are free. They may be the same prime or different primes.</p>
+<p>The original describes a number built this way as "the sum of a prime square, prime cube, and prime fourth power".</p>
+
+<p><b>Example</b></p>
+<p>The smallest number that can be built this way is 28. It uses the prime 2 three times: $2^2 + 2^3 + 2^4 = 4 + 8 + 16 = 28$.</p>
+<p>Exactly 4 numbers below 50 can be built this way:</p>
+$$\begin{align}
+28 &amp;= 2^2 + 2^3 + 2^4\\
+33 &amp;= 3^2 + 2^3 + 2^4\\
+49 &amp;= 5^2 + 2^3 + 2^4\\
+47 &amp;= 2^2 + 3^3 + 2^4
+\end{align}$$
+<p>Written out:</p>
+<ul>
+<li>$28 = 4 + 8 + 16$</li>
+<li>$33 = 9 + 8 + 16$</li>
+<li>$49 = 25 + 8 + 16$</li>
+<li>$47 = 4 + 27 + 16$</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Look at the whole numbers below 50,000,000 (fifty million). The largest of them is 49,999,999.</li>
+<li>Count how many of them can be built in the way described above. Count each number once, even if it can be built in more than one way. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Square</b>: a number multiplied by itself. $5^2 = 5 \times 5 = 25$. In Python, <code>5 ** 2</code>.</li>
+<li><b>Cube</b>: a number used 3 times in a multiplication. $3^3 = 3 \times 3 \times 3 = 27$. In Python, <code>3 ** 3</code>.</li>
+<li><b>Fourth power</b>: a number used 4 times in a multiplication. $2^4 = 2 \times 2 \times 2 \times 2 = 16$. In Python, <code>2 ** 4</code>.</li>
+<li><b>Prime square, prime cube, prime fourth power</b>: the square, the cube and the fourth power of a prime.</li>
+<li><b>Sum</b>: the result of adding.</li>
+<li><b>Expressible as</b>: can be written as.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=87">Project Euler problem 87</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: exactly four numbers below 50 can be written this way.
+2. Some numbers can be written in more than one way. Count each number once.
+3. How large can a prime be if its square alone must stay below fifty million? That decides how many primes you need.

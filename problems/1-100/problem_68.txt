@@ -22,21 +22,6 @@ Problem 68: Magic 5-gon Ring
 <img src="resources/images/0068_2.png" class="dark_img" alt=""><br></div>
 
 Hint:
-1. We need to find the largest 16-digit string from a magic 5-gon ring
-2. Strategy:
-   - Generate valid arrangements of numbers 1-10
-   - Check if each arrangement forms a magic 5-gon
-   - Convert valid arrangements to strings
-3. Implementation:
-   - Generate permutations of numbers
-   - Check if lines sum to the same value
-   - Create strings starting from lowest external node
-4. Optimization:
-   - Only consider arrangements that give 16 digits
-   - Start with larger numbers in external positions
-   - Use constraints to reduce search space
-5. Key points:
-   - Must use numbers 1-10 exactly once
-   - All lines must sum to same value
-   - Start from lowest external number
-   - Want maximum 16-digit string
+1. Reproduce the eight solutions for the 3-gon ring first.
+2. The string starts at the outer node with the smallest number, so each arrangement gives only one string.
+3. For a 16-digit string, where must the number 10 be placed: on the outside or on the inside of the ring?

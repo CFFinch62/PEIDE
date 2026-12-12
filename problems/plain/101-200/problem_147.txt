@@ -1,0 +1,83 @@
+Problem 147: Rectangles in Cross-hatched Grids
+
+<p><b>The setup</b></p>
+<p><b>Cross-hatched grids</b></p>
+<p>A grid is a rectangle made of small squares of equal size. A grid is named by two numbers, such as $3 \times 2$. The first number is how many small squares it has across (its width). The second number is how many it has down (its height). So a $3 \times 2$ grid is 3 squares wide and 2 squares high.</p>
+<p>A grid is <b>cross-hatched</b> when both diagonals are drawn in every small square. A cross-hatched grid has four kinds of lines: horizontal lines, vertical lines, diagonal lines that go up to the right, and diagonal lines that go down to the right.</p>
+
+<p><b>Rectangles in a cross-hatched grid</b></p>
+<p>The problem counts the rectangles that can be placed in the grid so that all 4 sides of the rectangle lie along lines of the grid. There are two kinds:</p>
+<ul>
+<li><b>Upright rectangles</b>. Their sides lie along the horizontal and vertical lines.</li>
+<li><b>Diagonal rectangles</b>. Their sides lie along the diagonal lines. They look tilted by 45 degrees.</li>
+</ul>
+<p>These rules apply to the count:</p>
+<ul>
+<li>A square counts as a rectangle.</li>
+<li>The whole rectangle must be inside the grid.</li>
+<li>Two rectangles are different when they differ in size, in shape, in direction or in position. The same shape in two different places counts as 2 rectangles.</li>
+</ul>
+
+<p><b>Example</b></p>
+<p>A $3 \times 2$ cross-hatched grid contains $37$ different rectangles. The picture shows them.</p>
+<div class="center"><img src="resources/images/0147.png" class="dark_img" alt=""></div>
+<p>The picture has 12 small drawings of the $3 \times 2$ grid. Each drawing shows one rectangle in black. The number next to the drawing says how many different positions that rectangle can have in the grid. At the bottom the picture says "TOTAL = 37".</p>
+<p>The 6 drawings in the left half of the picture show upright rectangles:</p>
+<ul>
+<li>1 square wide and 1 square high: 6 positions.</li>
+<li>2 wide and 1 high: 4 positions.</li>
+<li>3 wide and 1 high: 2 positions.</li>
+<li>2 wide and 2 high: 2 positions.</li>
+<li>1 wide and 2 high: 3 positions.</li>
+<li>3 wide and 2 high (the whole grid): 1 position.</li>
+</ul>
+<p>That is $6 + 4 + 2 + 2 + 3 + 1 = 18$ upright rectangles.</p>
+<p>The 6 drawings in the right half of the picture show diagonal rectangles. Their sides are measured here in half-diagonals. A half-diagonal is the distance from a corner of a small square to the center of that square.</p>
+<ul>
+<li>A small tilted square, 1 half-diagonal on each side: 7 positions.</li>
+<li>A large tilted square, 2 half-diagonals on each side: 2 positions.</li>
+<li>A tilted rectangle, 2 half-diagonals long and 1 wide, with its long side going up to the right: 4 positions.</li>
+<li>The same rectangle with its long side going down to the right: 4 positions.</li>
+<li>A tilted rectangle, 3 half-diagonals long and 1 wide, with its long side going up to the right: 1 position.</li>
+<li>The same rectangle with its long side going down to the right: 1 position.</li>
+</ul>
+<p>That is $7 + 2 + 4 + 4 + 1 + 1 = 19$ diagonal rectangles.</p>
+<p>Together: $18 + 19 = 37$.</p>
+
+<p><b>Smaller grids</b></p>
+<p>The problem does not stop at one grid. It adds up the counts for a grid and for every smaller grid.</p>
+<p>A grid is "smaller than $3 \times 2$" when its width is at most 3, its height is at most 2, and it is not the $3 \times 2$ grid itself. Width and height are kept apart: a $2 \times 1$ grid and a $1 \times 2$ grid are two different grids, and both are counted.</p>
+<p>There are $5$ grids smaller than $3 \times 2$. They are $1 \times 1$, $2 \times 1$, $3 \times 1$, $1 \times 2$ and $2 \times 2$. This table gives the number of different rectangles in each of them when it is cross-hatched:</p>
+<table class="grid" style="margin:0 auto;">
+<tr><td style="width:50px;" align="center">$1 \times 1$</td><td style="width:50px;" align="right">$1$</td></tr>
+<tr><td align="center">$2 \times 1$</td><td align="right">$4$</td></tr>
+<tr><td align="center">$3 \times 1$</td><td align="right">$8$</td></tr>
+<tr><td align="center">$1 \times 2$</td><td align="right">$4$</td></tr>
+<tr><td align="center">$2 \times 2$</td><td align="right">$18$</td></tr>
+</table>
+<p>Adding these to the $37$ of the $3 \times 2$ grid gives $1 + 4 + 8 + 4 + 18 + 37 = 72$.</p>
+<p>So "$3 \times 2$ and smaller grids" means 6 grids: every width from 1 to 3 combined with every height from 1 to 2. Together they contain $72$ different rectangles.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take every grid whose width is from 1 to 47 and whose height is from 1 to 43. All ends are included. That is 2021 grids. The largest is the $47 \times 43$ grid itself.</li>
+<li>Cross-hatch each grid. Count the different rectangles in it, upright and diagonal together.</li>
+<li>Add up the 2021 counts. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$3 \times 2$: here this is the name of a grid size, 3 squares wide and 2 squares high. It is not a multiplication to carry out.</li>
+<li><b>Diagonal</b>: a straight line from one corner of a square to the opposite corner. Every square has 2 diagonals.</li>
+<li><b>Cross-hatched</b>: with both diagonals drawn in every small square.</li>
+<li><b>Rectangle</b>: a shape with 4 straight sides and 4 right angles. A square is a rectangle whose sides are all equal.</li>
+<li><b>Situated within the grid</b>: the original problem's words for a rectangle that lies inside the grid with its sides along the grid's lines.</li>
+<li><b>Vertical and horizontal dimensions being important</b>: the original problem's words for "width and height are kept apart", so $2 \times 1$ and $1 \times 2$ are different grids.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=147">Project Euler problem 147</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

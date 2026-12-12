@@ -1,0 +1,40 @@
+Problem 1: Multiples of 3 or 5
+
+<p><b>The setup</b></p>
+<p>This problem uses the positive whole numbers: 1, 2, 3, 4, and so on. It also uses a limit.</p>
+<p>Make a list of every positive whole number that passes both of these tests:</p>
+<ul>
+<li>It is below the limit. "Below" means smaller than. The limit itself is not below the limit.</li>
+<li>It is a multiple of 3, or a multiple of 5, or a multiple of both.</li>
+</ul>
+<p>Each number is in the list only once. For example, 15 is a multiple of 3 and also a multiple of 5. When the limit is larger than 15, the number 15 is in the list 1 time, not 2 times.</p>
+
+<p><b>Example</b></p>
+<p>The limit is 10. The positive whole numbers below 10 are 1 to 9.</p>
+<ul>
+<li>3, 6 and 9 are multiples of 3.</li>
+<li>5 is a multiple of 5.</li>
+<li>10 is also a multiple of 5, but 10 is not below 10. It is left out.</li>
+</ul>
+<p>The list is 3, 5, 6, 9. Adding these numbers gives $3 + 5 + 6 + 9 = 23$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>The limit is 1000. List every positive whole number below 1000 that is a multiple of 3 or a multiple of 5. The numbers to test are 1 to 999. The number 1000 is not included.</li>
+<li>Add up all the numbers in the list. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Natural numbers</b>: the original's name for the positive whole numbers 1, 2, 3, and so on.</li>
+<li><b>Multiple of 3</b>: a number that 3 divides with nothing left over. The first few are 3, 6, 9, 12. In Python, <code>12 % 3</code> gives 0, which shows that 12 is a multiple of 3. A multiple of 5 works the same way with 5.</li>
+<li><b>Multiples of 3 or 5</b>: numbers that are a multiple of 3, or of 5, or of both. The word "or" does not exclude numbers that are multiples of both.</li>
+<li><b>Sum</b>: the result of adding numbers together.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=1">Project Euler problem 1</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Try the small case first: your method should give 23 for the numbers below 10.
+2. How can a program tell whether one number divides evenly into another?
+3. Some numbers are multiples of both 3 and 5. Make sure each of those is added only once.

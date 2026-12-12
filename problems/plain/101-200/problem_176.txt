@@ -1,0 +1,43 @@
+Problem 176: Common Cathetus Right-angled Triangles
+
+<p><b>The setup</b></p>
+<p>This problem is about right-angled triangles whose three side lengths are all whole numbers. The original problem calls them integer sided right-angled triangles.</p>
+<p>A right-angled triangle has one corner of exactly 90 degrees. The two sides that meet at that corner are called the <b>catheti</b>. One of them alone is called a <b>cathetus</b>. The third side lies across from the 90 degree corner. It is the longest side. It is not a cathetus.</p>
+<p>A triangle is written by its three side lengths, with the longest side last. So $(9,12,15)$ is the triangle with catheti 9 and 12 and longest side 15.</p>
+<p>Two triangles are different when their side lengths are not the same three numbers.</p>
+<p>For a whole number, the problem counts how many different integer sided right-angled triangles have that number as the length of one of their catheti. The number may be the shorter cathetus or the longer cathetus. Both cases count. A triangle in which the number is only the longest side does not count.</p>
+
+<p><b>Example</b></p>
+<p>Four integer sided right-angled triangles have a cathetus equal to $12$:</p>
+<ul>
+<li>$(9,12,15)$: here 12 is the longer cathetus.</li>
+<li>$(12,16,20)$: here 12 is the shorter cathetus.</li>
+<li>$(5,12,13)$: here 12 is the longer cathetus.</li>
+<li>$(12,35,37)$: here 12 is the shorter cathetus.</li>
+</ul>
+<p>No other integer sided right-angled triangle has a cathetus equal to 12. So 12 is the length of a cathetus of exactly 4 different triangles.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For a whole number, count the different integer sided right-angled triangles that have a cathetus of that length.</li>
+<li>Find the smallest whole number for which that count is exactly $47547$. The count must be exactly 47547, not more and not fewer.</li>
+<li>That smallest whole number is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Integer</b>: a whole number.</li>
+<li><b>Integer sided</b>: every side length is a whole number.</li>
+<li><b>Right-angled triangle</b>: a triangle with one corner of exactly 90 degrees.</li>
+<li><b>Cathetus</b>, plural <b>catheti</b>: one of the two sides that meet at the 90 degree corner. They are the two shorter sides. Another common word for a cathetus is "leg".</li>
+<li><b>Hypotenuse</b>: the usual name for the longest side of a right-angled triangle, the side across from the 90 degree corner. The original problem does not use this word.</li>
+<li>$(5,12,13)$: a triangle with side lengths 5, 12 and 13.</li>
+<li><b>Common</b>: in the title, "common cathetus" means a cathetus length that several triangles share.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=176">Project Euler problem 176</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

@@ -1,0 +1,59 @@
+Problem 67: Maximum Path Sum II
+
+<p><b>The setup</b></p>
+<p>You are given a triangle of numbers. Row 1 has 1 number, row 2 has 2 numbers, row 3 has 3 numbers, and so on.</p>
+<p>A route through the triangle is built like this:</p>
+<ol>
+<li>Start at the single number in the top row.</li>
+<li>Move down to the next row. You may only move to one of the 2 numbers that are adjacent to your current number on the row below: the one just below and to the left, or the one just below and to the right.</li>
+<li>Repeat step 2 until you reach the bottom row.</li>
+</ol>
+<p>Here is the same rule in terms of positions. Count the numbers in each row from the left, starting at 1. From the number at position $p$ in one row, a move goes to position $p$ or to position $p + 1$ in the next row.</p>
+<p>A route uses exactly one number from each row. The total of a route is the sum of all the numbers on it, including the top number and the bottom number.</p>
+<p>The triangle is fixed. The route is what you are free to choose.</p>
+
+<p><b>Example</b></p>
+<p>This triangle has 4 rows:</p>
+<p class="monospace center"><span class="red"><b>3</b></span><br><span class="red"><b>7</b></span> 4<br>
+2 <span class="red"><b>4</b></span> 6<br>
+8 5 <span class="red"><b>9</b></span> 3</p>
+<p>The numbers shown in <span class="red"><b>red</b></span> are 3, then 7, then 4 (the middle number of row 3), then 9. They form one route. Its total is $3 + 7 + 4 + 9 = 23$.</p>
+<p>This small triangle has 8 different routes. No route has a total larger than 23. So the maximum total from top to bottom is 23.</p>
+
+<p><b>The data file</b></p>
+<p>The triangle for this problem is in the file <a href="https://projecteuler.net/resources/documents/0067_triangle.txt">triangle.txt</a> (right-click the link and choose "Save Link/Target As..."). It is a 15K text file. It contains a triangle with 100 rows.</p>
+<p>The file is laid out like this:</p>
+<ul>
+<li>The file has 100 lines. Each line is one row of the triangle. The first line is the top row. The last line is the bottom row.</li>
+<li>Line 1 holds 1 number, line 2 holds 2 numbers, and so on. Line 100 holds 100 numbers.</li>
+<li>The numbers on a line are separated by single spaces.</li>
+<li>Every number is written with exactly 2 digits. A number below 10 has a 0 in front, so <code>09</code> is the number 9. Every number is a whole number from 1 to 99.</li>
+<li>The lines are not indented. Every line starts at the left edge, so the file does not look like the centered triangle in the example. Use the position rule above: from position $p$ on one line, a move goes to position $p$ or to position $p + 1$ on the next line.</li>
+<li>The first 3 lines of the file are <code>59</code>, then <code>73 41</code>, then <code>52 40 09</code>.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Read the triangle from the file triangle.txt.</li>
+<li>Look at every route from the top row to the bottom row of that triangle, following the movement rule above.</li>
+<li>Find the largest total that any route can have. That total is the answer.</li>
+</ol>
+
+<p><b>Note from the original problem</b></p>
+<p>This is a much more difficult version of <a href="https://projecteuler.net/problem=18">Problem 18</a>. It is not possible to solve this problem by trying every route, because there are $2^{99}$ routes altogether. If you could check one trillion ($10^{12}$) routes every second, it would take over twenty billion years to check them all. There is an efficient algorithm to solve it.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Adjacent numbers on the row below</b>: the 2 numbers that sit directly under a number in the triangle picture, one to the lower left and one to the lower right.</li>
+<li><b>Maximum total</b>: the largest total among all possible routes.</li>
+<li>$2^{99}$: 2 multiplied by itself, using 2 a total of 99 times. In Python, <code>2 ** 99</code>.</li>
+<li>$10^{12}$: 1 followed by 12 zeros. This is one trillion.</li>
+<li><b>15K</b>: the size of the file, about 15 kilobytes.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=67">Project Euler problem 67</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Test on the 4-row triangle shown in the problem first: the best total is 23.
+2. Trying every route is impossible here: there are 2^99 of them.
+3. Think about one number in the row above the bottom row. Whatever route reaches it, which way should the route go next?

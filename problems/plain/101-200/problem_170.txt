@@ -1,0 +1,60 @@
+Problem 170: Pandigital Concatenating Products
+
+<p><b>The setup</b></p>
+<p>This problem builds a large number out of several multiplications. The steps are:</p>
+<ol>
+<li>Choose one whole number. Here it is called the multiplier.</li>
+<li>Choose two or more other whole numbers and put them in a list.</li>
+<li>Multiply each number in the list by the multiplier. This gives one product for each number in the list.</li>
+<li>Write the products one after another, in the order of the list, to form one long number. This is called concatenating. The long number is called the <b>concatenated product</b>.</li>
+</ol>
+<p>The numbers you chose are the input numbers. They can be concatenated too: write the multiplier first, then the numbers of the list in order. This gives a second long number, the concatenation of the input numbers.</p>
+<p>Every number is written in the usual way, without leading zeros.</p>
+
+<p><b>Example</b></p>
+<p>Take the multiplier $6$ and the list $(1273, 9854)$.</p>
+$$\begin{align}
+6 \times 1273 &amp;= 7638\\
+6 \times 9854 &amp;= 59124
+\end{align}$$
+<ul>
+<li>Writing the two products one after the other, 7638 then 59124, gives $763859124$. This is the concatenated product of $6$ and $(1273,9854)$.</li>
+<li>Writing the input numbers one after the other, 6 then 1273 then 9854, gives $612739854$.</li>
+</ul>
+<p>Both long numbers have 9 digits and use each of the digits 1 to 9 exactly once. A number like that is called $1$ to $9$ pandigital. So $763859124$ is $1$ to $9$ pandigital, and $612739854$ is $1$ to $9$ pandigital.</p>
+
+<p><b>From 9 digits to 10 digits</b></p>
+<p>The same can be done with the digit 0 added. A $0$ to $9$ pandigital $10$-digit number is a number with 10 digits that uses each of the digits 0, 1, 2, 3, 4, 5, 6, 7, 8 and 9 exactly once. Because it is a 10-digit number, its first digit is not 0.</p>
+<p>The original problem does not say whether the number 0 on its own may be one of the numbers in the list. The answer is the same whether it is allowed or not.</p>
+
+<p><b>What to find</b></p>
+<p>You are free to choose the multiplier, how many other numbers are in the list (2 or more), and what those numbers are.</p>
+<ol>
+<li>Consider every choice for which both of these are true:
+<ul>
+<li>The concatenation of the input numbers is a $0$ to $9$ pandigital $10$-digit number.</li>
+<li>The concatenated product is a $0$ to $9$ pandigital $10$-digit number.</li>
+</ul>
+</li>
+<li>Among all those choices, find the one whose concatenated product is the largest.</li>
+<li>That largest concatenated product is the answer. The answer is the concatenated product, not the input numbers.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Integer</b>: a whole number.</li>
+<li><b>Product</b>: the result of a multiplication. The product of 6 and 1273 is 7638.</li>
+<li><b>Concatenate</b>: write numbers one after another so that their digits form one longer number. Concatenating 7638 and 59124 gives 763859124. In Python, <code>int(str(7638) + str(59124))</code>.</li>
+<li><b>$1$ to $9$ pandigital</b>: a 9-digit number that uses each of the digits 1 to 9 exactly once.</li>
+<li><b>$0$ to $9$ pandigital</b>: a 10-digit number that uses each of the digits 0 to 9 exactly once.</li>
+<li><b>Multiplier</b>: the word used here for the number that multiplies all the others. The original problem only calls it "an integer". In the example it is 6.</li>
+<li>$(1273,9854)$: the list of the other numbers, in order.</li>
+<li><b>Input numbers</b>: the multiplier and the numbers in the list. In the example they are 6, 1273 and 9854.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=170">Project Euler problem 170</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

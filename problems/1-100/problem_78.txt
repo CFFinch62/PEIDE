@@ -13,21 +13,6 @@ O   O   O   O   O
 <p>Find the least value of $n$ for which $p(n)$ is divisible by one million.</p>
 
 Hint:
-1. We need to find smallest n where p(n) is divisible by 1,000,000
-2. Strategy:
-   - Use partition number recurrence
-   - Calculate p(n) modulo 1,000,000
-   - Check each value until found
-3. Implementation:
-   - Use Euler's pentagonal number theorem
-   - Keep track of previous partition numbers
-   - Handle modular arithmetic carefully
-4. Optimization:
-   - Only store necessary values
-   - Use modular arithmetic throughout
-   - Consider mathematical properties
-5. Key points:
-   - Partition numbers grow very quickly
-   - Need modular arithmetic
-   - Use generating functions
-   - Consider mathematical patterns
+1. Check on the small case: p(5) = 7.
+2. p(n) grows very quickly, but you only need to know whether it can be divided by one million. Which part of the number decides that?
+3. The counting method from Problem 76 becomes slow here. There is a famous faster rule for p(n), found by Euler. It is worth looking up.

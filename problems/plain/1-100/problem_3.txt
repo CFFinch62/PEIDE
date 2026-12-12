@@ -1,0 +1,34 @@
+Problem 3: Largest Prime Factor
+
+<p><b>The setup</b></p>
+<p>You are given one number: 600851475143.</p>
+<p>A prime factor of a number is a prime that divides that number with nothing left over.</p>
+
+<p><b>Example</b></p>
+<p>The prime factors of 13195 are 5, 7, 13 and 29.</p>
+<ul>
+<li>Each of these 4 numbers is a prime.</li>
+<li>Each of them divides 13195 with nothing left over. Multiplying them gives $5 \times 7 \times 13 \times 29 = 13195$.</li>
+</ul>
+<p>The largest prime factor of 13195 is 29.</p>
+<p>Other numbers also divide 13195 with nothing left over. One of them is 35, which is $5 \times 7$. But 35 is not a prime, so 35 is not a prime factor.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find the prime factors of 600851475143.</li>
+<li>Take the largest of them. That number is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Factor</b>: a whole number that divides another whole number with nothing left over. 5 is a factor of 13195. In Python, <code>13195 % 5</code> gives 0.</li>
+<li><b>Prime factor</b>: a factor that is also a prime.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=3">Project Euler problem 3</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Work the example by hand first: how would you break 13195 down into 5 x 7 x 13 x 29?
+2. When you find a number that divides evenly, what is left to factor afterwards?
+3. Each time you divide a factor out, the number that remains gets smaller. How does that change how far you still need to look?

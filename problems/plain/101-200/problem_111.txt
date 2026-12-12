@@ -1,0 +1,103 @@
+Problem 111: Primes with Runs
+
+<p><b>The setup</b></p>
+<p>This problem looks at primes that have a fixed number of digits, and asks how many times one chosen digit can appear in such a prime.</p>
+<ul>
+<li>$n$ is the number of digits. An $n$-digit prime is a prime with exactly $n$ digits. Its first digit is not 0. The 4-digit primes lie from 1000 to 9999.</li>
+<li>$d$ is one digit from 0 to 9. The original problem calls it the repeated digit.</li>
+</ul>
+<p>For any $n$-digit prime, count how many of its digits are equal to $d$. The copies of $d$ can be anywhere in the number. They do not have to be next to each other. For example, the prime 1511 contains the digit 1 three times.</p>
+<p>The problem defines three values. Each one depends on $n$ and $d$.</p>
+<ul>
+<li>$M(n, d)$: the largest number of times the digit $d$ appears in any $n$-digit prime.</li>
+<li>$N(n, d)$: how many $n$-digit primes contain the digit $d$ exactly $M(n, d)$ times.</li>
+<li>$S(n, d)$: the sum of those primes.</li>
+</ul>
+<p>Nothing is free to choose. $M$, $N$ and $S$ are fixed once $n$ and $d$ are fixed.</p>
+
+<p><b>Example</b></p>
+<p>Take $n = 4$ and $d = 1$.</p>
+<ul>
+<li>The only 4-digit number that contains the digit 1 four times is 1111. It is not a prime, because 1111 is divisible by 11. So no 4-digit prime contains the digit 1 four times.</li>
+<li>There are 4-digit primes that contain the digit 1 three times. So $M(4, 1) = 3$.</li>
+<li>There are exactly 9 such primes:
+$$1117, 1151, 1171, 1181, 1511, 1811, 2111, 4111, 8111.$$
+So $N(4, 1) = 9$.</li>
+<li>The sum of those 9 primes is 22275. So $S(4, 1) = 22275$.</li>
+</ul>
+<p>The same thing happens for every other digit. A 4-digit number with all four digits the same is never a prime: 1111 is divisible by 11, 2222 is divisible by 22, and so on.</p>
+<p>Now take $n = 4$ and $d = 0$. No 4-digit prime contains the digit 0 three times. The most that is possible is two times, as in the prime 1009. So $M(4, 0) = 2$. There are 13 such primes, so $N(4, 0) = 13$.</p>
+<p>This table gives the results for 4-digit primes, for every digit $d$:</p>
+<div class="center">
+<table align="center" border="1" cellspacing="0" cellpadding="5"><tr><td><b>Digit, <i>d</i></b></td>
+<td><b>M(4, <i>d</i>)</b></td>
+<td><b>N(4, <i>d</i>)</b></td>
+<td><b>S(4, <i>d</i>)</b></td>
+</tr><tr><td>0</td>
+<td>2</td>
+<td>13</td>
+<td>67061</td>
+</tr><tr><td>1</td>
+<td>3</td>
+<td>9</td>
+<td>22275</td>
+</tr><tr><td>2</td>
+<td>3</td>
+<td>1</td>
+<td>2221</td>
+</tr><tr><td>3</td>
+<td>3</td>
+<td>12</td>
+<td>46214</td>
+</tr><tr><td>4</td>
+<td>3</td>
+<td>2</td>
+<td>8888</td>
+</tr><tr><td>5</td>
+<td>3</td>
+<td>1</td>
+<td>5557</td>
+</tr><tr><td>6</td>
+<td>3</td>
+<td>1</td>
+<td>6661</td>
+</tr><tr><td>7</td>
+<td>3</td>
+<td>9</td>
+<td>57863</td>
+</tr><tr><td>8</td>
+<td>3</td>
+<td>1</td>
+<td>8887</td>
+</tr><tr><td>9</td>
+<td>3</td>
+<td>7</td>
+<td>48073</td>
+</tr></table></div>
+<p>Adding the ten values in the last column, for $d = 0$ to $d = 9$, gives 273700.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take $n = 10$. The 10-digit primes lie from 1000000000 to 9999999999.</li>
+<li>For each digit $d$ from 0 to 9 (both 0 and 9 are included), find $M(10, d)$. That is the largest number of times the digit $d$ appears in any 10-digit prime.</li>
+<li>For each $d$, find every 10-digit prime that contains the digit $d$ exactly $M(10, d)$ times. Add those primes together. This is $S(10, d)$.</li>
+<li>Add up the ten values $S(10, 0)$, $S(10, 1)$, and so on up to $S(10, 9)$. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Digit</b>: one of the characters 0 to 9 that a number is written with.</li>
+<li><b>$n$-digit prime</b>: a prime written with exactly $n$ digits, with no leading zeros.</li>
+<li><b>Divisible by</b>: can be divided evenly, with remainder 0. 1111 is divisible by 11 because $1111 = 11 \times 101$. In Python, <code>1111 % 11</code> gives 0.</li>
+<li><b>Repeated digit</b>: the original problem's name for the digit $d$ whose copies are counted.</li>
+<li><b>Runs</b>: the word in the title. In this problem the copies of $d$ do not have to be next to each other.</li>
+<li>$M(n, d)$, $N(n, d)$, $S(n, d)$: the three values defined above. The table writes them as M(4, <i>d</i>), N(4, <i>d</i>) and S(4, <i>d</i>).</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=111">Project Euler problem 111</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

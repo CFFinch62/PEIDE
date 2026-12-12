@@ -6,6 +6,6 @@ Problem 8: Largest Product in a Series
 <p>Find the thirteen adjacent digits in the $1000$-digit number that have the greatest product. What is the value of this product?</p>
 
 Hint:
-1. Consider all possible sequences of 13 adjacent digits
-2. Calculate the product of each sequence
-3. Keep track of the maximum product found
+1. Check on the small case: 4 adjacent digits should give 5832, from 9 x 9 x 8 x 9.
+2. The 1000 digits are one long number. Treat it as text and pick out one digit at a time.
+3. How many different groups of 13 adjacent digits are there in 1000 digits? Is that too many to check them all?

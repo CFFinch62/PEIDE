@@ -1,0 +1,60 @@
+Problem 200: Prime-proof Squbes
+
+<p><b>The setup</b></p>
+<p>This problem defines two terms, sqube and prime-proof, and then combines them with a condition on the digits.</p>
+<p><b>Squbes</b></p>
+<p>A <b>sqube</b> is a number of the form $p^2 q^3$, where $p$ and $q$ are two different primes. To make one: take a prime $p$ and multiply it by itself to get $p^2$. Take a different prime $q$ and work out $q \times q \times q$ to get $q^3$. Multiply the two results.</p>
+<ul>
+<li>$200 = 5^2 \times 2^3 = 25 \times 8$. Here $p = 5$ and $q = 2$.</li>
+<li>$120072949 = 23^2 \times 61^3$. Here $p = 23$ and $q = 61$.</li>
+</ul>
+<p>Listed in increasing order, the first five squbes are 72, 108, 200, 392 and 500:</p>
+<ul>
+<li>$72 = 3^2 \times 2^3$</li>
+<li>$108 = 2^2 \times 3^3$</li>
+<li>$200 = 5^2 \times 2^3$</li>
+<li>$392 = 7^2 \times 2^3$</li>
+<li>$500 = 2^2 \times 5^3$</li>
+</ul>
+<p><b>Prime-proof numbers</b></p>
+<p>Write a number in ordinary decimal digits. Changing a single digit means: pick one digit and replace it with a different digit from 0 to 9. All other digits stay as they are.</p>
+<p>A number is <b>prime-proof</b> when no change of a single digit turns it into a prime. You must consider every digit position and every replacement digit. If at least one such change gives a prime, the number is not prime-proof.</p>
+<p>The original does not say whether the first digit can be replaced by 0, which would leave a number with fewer digits. For this problem it makes no difference. Both readings give the same answer.</p>
+<p><b>Containing "200"</b></p>
+<p>A number contains the contiguous sub-string "200" when its digits include a 2 followed directly by a 0 followed directly by another 0. For example, 1992008 contains it: 199<b>200</b>8.</p>
+
+<p><b>Example</b></p>
+<p>The number 200 is prime-proof. Checking every change of a single digit:</p>
+<ul>
+<li>Changing the last digit gives 201, 202, 203, 204, 205, 206, 207, 208 or 209. None of these is a prime.</li>
+<li>Changing the middle digit gives 210, 220, 230, 240, 250, 260, 270, 280 or 290. None of these is a prime.</li>
+<li>Changing the first digit gives 100, 300, 400, 500, 600, 700, 800 or 900. None of these is a prime.</li>
+</ul>
+<p>The original states that 200 is the smallest prime-proof number of all.</p>
+<p>The number 200 is also a sqube, and it contains "200". So 200 is a prime-proof sqube that contains "200". It is the first one. The next one is 1992008.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every number that has all three of these properties: it is a sqube, it is prime-proof, and it contains the contiguous sub-string "200".</li>
+<li>List those numbers in increasing order. The 1st is 200. The 2nd is 1992008.</li>
+<li>Find the 200th number in the list. That number is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Distinct</b>: different. "$p$ and $q$ are distinct primes" means $p$ and $q$ are not the same prime.</li>
+<li>$p^2$: $p \times p$. $q^3$: $q \times q \times q$. In Python, <code>p**2</code> and <code>q**3</code>.</li>
+<li>$p^2 q^3$ and $5^2 2^3$: two things written side by side mean multiply. $5^2 2^3$ is $5^2 \times 2^3$.</li>
+<li><b>Sqube</b>: a word made up for this problem from "square" and "cube".</li>
+<li><b>Prime-proof</b>: no change of a single digit gives a prime.</li>
+<li><b>Contiguous sub-string</b>: characters that sit directly next to each other, in order, inside a longer string. "200" is a contiguous sub-string of "1992008".</li>
+<li>$200$th: the two-hundredth.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=200">Project Euler problem 200</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

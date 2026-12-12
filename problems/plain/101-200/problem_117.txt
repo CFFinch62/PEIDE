@@ -1,0 +1,61 @@
+Problem 117: Red, Green, and Blue Tiles
+
+<p><b>The setup</b></p>
+<p>A row is built from tiles laid end to end in a straight line. There are 4 kinds of tile:</p>
+<ul>
+<li>A grey tile is a square. It is 1 unit long.</li>
+<li>A red tile is 2 units long.</li>
+<li>A green tile is 3 units long.</li>
+<li>A blue tile is 4 units long.</li>
+</ul>
+<p>The rules are:</p>
+<ul>
+<li>The tiles fill the row exactly, with no gaps and no overlaps.</li>
+<li>The 4 kinds of tile can be mixed freely in one row.</li>
+<li>Any number of tiles of each kind can be used, including none of a kind.</li>
+<li>Colored tiles are allowed to touch each other. No grey tile is needed between them.</li>
+<li>The row made of grey tiles only counts as 1 way.</li>
+</ul>
+<p>You are free to choose which tiles to use and in what order. Each different result is 1 way of tiling the row. Two ways are different when, reading from left to right, the tiles are not the same. Two red tiles side by side are different from one blue tile, even though both cover 4 units.</p>
+
+<p><b>Example</b></p>
+<p>A row that is 5 units long can be tiled in exactly 15 ways.</p>
+
+<div class="center">
+<img src="resources/images/0117.png" alt="png117.png">
+</div>
+
+<p>The picture shows all 15 ways. They are:</p>
+<ul>
+<li>Grey tiles only: 1 way.</li>
+<li>One red tile and 3 grey tiles: 4 ways.</li>
+<li>Two red tiles and 1 grey tile: 3 ways.</li>
+<li>One green tile and 2 grey tiles: 3 ways.</li>
+<li>One green tile and one red tile: 2 ways. The green tile is on the left, or the red tile is on the left.</li>
+<li>One blue tile and 1 grey tile: 2 ways.</li>
+</ul>
+<p>That gives $1 + 4 + 3 + 3 + 2 + 2 = 15$ ways.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take a row that is 50 units long.</li>
+<li>Count all the ways of tiling it under the rules above. The way that uses grey tiles only is included. That count is the answer.</li>
+</ol>
+
+<p><b>Note from the original problem</b></p>
+<p>This is related to <a href="https://projecteuler.net/problem=116">Problem 116</a>.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Unit</b>: the length of 1 grey square tile.</li>
+<li><b>Oblong tile</b>: a tile that is longer than it is wide. Here it means the red, green and blue tiles.</li>
+<li><b>Row measuring five units in length</b>: a row whose tiles have a total length of 5 units.</li>
+<li><b>Tile a row</b>: cover the row completely with tiles.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=117">Project Euler problem 117</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

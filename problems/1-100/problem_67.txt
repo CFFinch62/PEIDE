@@ -9,21 +9,6 @@ Problem 67: Maximum Path Sum II
 <p class="smallest"><b>NOTE:</b> This is a much more difficult version of <a href="https://projecteuler.net/problem=18">Problem 18</a>. It is not possible to try every route to solve this problem, as there are $2^{99}$ altogether! If you could check one trillion ($10^{12}$) routes every second it would take over twenty billion years to check them all. There is an efficient algorithm to solve it. ;o)</p>
 
 Hint:
-1. We need to find the maximum path sum in a large triangle
-2. Strategy:
-   - Work from bottom to top
-   - For each number, add the maximum of the two possible numbers below
-   - Continue until reaching the top
-3. Implementation:
-   - Read the triangle from the file
-   - Use dynamic programming to find maximum path
-   - Start from second-to-last row
-4. Optimization:
-   - Only need to store two rows at a time
-   - Can modify the triangle in place
-   - No need to try all paths
-5. Key points:
-   - Similar to Problem 18 but much larger
-   - Cannot use brute force approach
-   - Dynamic programming gives optimal solution
-   - Work backwards from bottom
+1. Test on the 4-row triangle shown in the problem first: the best total is 23.
+2. Trying every route is impossible here: there are 2^99 of them.
+3. Think about one number in the row above the bottom row. Whatever route reaches it, which way should the route go next?

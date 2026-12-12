@@ -1,0 +1,61 @@
+Problem 189: Tri-colouring a Triangular Grid
+
+<p><b>The setup</b></p>
+<p>The problem uses this grid of 64 small triangles:</p>
+<div class="center"><img src="resources/images/0189_grid.gif" class="dark_img" alt=""></div>
+<p>The picture shows one large triangle that points up. It is cut into 64 small triangles of equal size. The small triangles are arranged in 8 rows:</p>
+<ul>
+<li>Row 1, at the top, has 1 small triangle.</li>
+<li>Each row below has 2 more small triangles than the row above it. From top to bottom the rows have 1, 3, 5, 7, 9, 11, 13 and 15 small triangles. That is 64 in total.</li>
+<li>In each row, going from left to right, the small triangles alternate: one that points up, then one that points down, then one that points up, and so on. Each row starts and ends with a triangle that points up.</li>
+</ul>
+<p><b>Neighbors</b></p>
+<p>Two small triangles are neighbors when they share an edge, which is a whole side. Two small triangles that touch only at a corner point are not neighbors.</p>
+<p>In this grid that means:</p>
+<ul>
+<li>Two triangles that are next to each other in the same row are neighbors.</li>
+<li>A triangle that points down is also a neighbor of the triangle directly above it, in the row above.</li>
+<li>A triangle that points up is also a neighbor of the triangle directly below it, in the row below. The triangles in row 8 have no triangle below them.</li>
+</ul>
+<p>So a small triangle has at most 3 neighbors.</p>
+<p><b>Valid colorings</b></p>
+<p>A coloring gives each of the 64 small triangles one color. There are 3 colors to choose from: red, green and blue. A coloring is <b>valid</b> when no two neighbors have the same color.</p>
+<p>The only rule is the rule about neighbors. A valid coloring does not have to use all 3 colors.</p>
+
+<p><b>Example</b></p>
+<p>Here is one valid coloring of the grid:</p>
+<div class="center"><img src="resources/images/0189_colours.gif" class="dark_img" alt=""></div>
+<p>The picture shows the same grid with every small triangle filled in red, green or blue. Wherever two small triangles share an edge, their colors are different.</p>
+
+<p><b>What counts as a different coloring</b></p>
+<p>The grid stays fixed in place. Two colorings are the same only when every one of the 64 small triangles has the same color in both. If at least one small triangle has a different color, they are 2 different colorings.</p>
+<p>The original adds a remark about rotation and reflection. Suppose you turn a coloring around, or flip it over like a mirror image, and the result does not look identical to what you started with. Then the result counts as a separate coloring. You do not merge colorings that are turned or flipped copies of each other.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every way to give each of the 64 small triangles one of the 3 colors.</li>
+<li>Count the ways that are valid. Count each different coloring once, as described above.</li>
+<li>That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Configuration</b>: an arrangement. Here it means the grid of 64 small triangles.</li>
+<li><b>Edge</b>: one straight side of a small triangle.</li>
+<li><b>Vertex</b>: a corner point of a small triangle.</li>
+<li><b>Neighboring</b>: sharing an edge.</li>
+<li><b>Interior</b>: the inside of a triangle. "Color the interior" means fill the triangle with a color.</li>
+<li><b>Tri-coloring</b>: a coloring with 3 colors available.</li>
+<li><b>Colour, colouring, neighbouring</b>: the original uses the British spellings of color, coloring and neighboring.</li>
+<li><b>Rotation</b>: turning the whole picture around its center.</li>
+<li><b>Reflection</b>: flipping the whole picture over, as in a mirror.</li>
+<li><b>Distinct</b>: different, counted separately.</li>
+<li>$C$ and $C^\prime$: the original's names for two colorings. $C^\prime$ is read "C prime". The mark only makes it a second name. It has nothing to do with prime numbers.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=189">Project Euler problem 189</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

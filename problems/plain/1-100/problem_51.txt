@@ -1,0 +1,45 @@
+Problem 51: Prime Digit Replacements
+
+<p><b>The setup</b></p>
+<p><b>Replacing digits</b></p>
+<p>Start with a whole number. Choose one or more of its digit positions. The chosen positions do not have to be next to each other. The digits in the other positions stay as they are.</p>
+<p>Now put the same digit into every chosen position. Do this once with the digit 0, once with 1, once with 2, and so on up to 9. Each time, all the chosen positions get the same digit.</p>
+<p>This generates up to 10 numbers. The original problem marks the chosen positions with a star. For example, 56**3 means: a 5-digit number with 5, 6 and 3 fixed, where the 3rd and 4th positions are the chosen ones.</p>
+<p>Every generated number must have the same number of digits as the starting number. So when the 1st position is one of the chosen positions, the digit 0 cannot be used, and only 9 numbers are generated.</p>
+<p><b>A family</b></p>
+<p>Among the generated numbers, the ones that are prime form a family. A family with six primes is a "six prime value family". A family with seven primes is a "seven prime value family", and so on.</p>
+<p>Every member of a family has the same digit in all of the chosen positions.</p>
+
+<p><b>Example</b></p>
+<p><b>First example: *3</b></p>
+<p>This is a 2-digit number. The 1st position is chosen and the 2nd digit is fixed at 3. The digit 0 cannot go in the 1st position, so there are 9 generated numbers: 13, 23, 33, 43, 53, 63, 73, 83 and 93.</p>
+<p>Six of them are prime: 13, 23, 43, 53, 73 and 83. The other three (33, 63 and 93) are not prime. So this is a six prime value family.</p>
+<p><b>Second example: 56**3</b></p>
+<p>The 3rd and 4th positions are chosen. Both always get the same digit. There are 10 generated numbers: 56003, 56113, 56223, 56333, 56443, 56553, 56663, 56773, 56883 and 56993.</p>
+<p>Seven of them are prime: 56003, 56113, 56333, 56443, 56663, 56773 and 56993. The other three (56223, 56553 and 56883) are not prime. So this is a seven prime value family.</p>
+<p>The smallest member of this family is 56003. No prime smaller than 56003 is a member of any seven prime value family. So 56003 is the smallest prime that is part of a seven prime value family.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every family that has exactly eight primes. The starting number can have any number of digits. Any choice of positions is allowed.</li>
+<li>Find the smallest prime that is a member of such a family. That prime is the answer.</li>
+</ol>
+<p>This is the same question that the second example answers for seven primes, where the result is 56003.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Digit</b>: one of the single symbols 0 to 9 used to write a number.</li>
+<li><b>Digit position</b>: the place of a digit in a number, counted from the left. In 56003 the 1st digit is 5 and the 5th digit is 3.</li>
+<li><b>*</b>: a chosen position. Every star in one pattern is filled with the same digit.</li>
+<li><b>Family</b>: the primes among the numbers generated from one pattern.</li>
+<li><b>Eight prime value family</b>: a family that contains eight primes.</li>
+<li><b>"Not necessarily adjacent digits"</b>: the chosen positions do not have to be next to each other.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=51">Project Euler problem 51</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the example: 56**3 gives seven primes, and the smallest of them is 56003.
+2. The replaced positions all get the same digit, and the first digit of the number may not become 0.
+3. Look at one prime of a family, such as 56333. What do the digits in the replaced positions have in common?

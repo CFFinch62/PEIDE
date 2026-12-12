@@ -1,0 +1,40 @@
+Problem 172: Few Repeated Digits
+
+<p><b>The setup</b></p>
+<p>This problem is about whole numbers that have exactly 18 digits, written in the usual decimal way. The original problem calls such a number $n$.</p>
+<ul>
+<li>The first digit is not 0. A number is not written with leading zeros.</li>
+<li>Each of the other 17 digits can be any digit from 0 to 9.</li>
+</ul>
+<p>The problem puts one rule on the digits:</p>
+<ul>
+<li>No digit occurs more than three times in the number.</li>
+</ul>
+<p>The rule applies to each of the ten digits 0, 1, 2, 3, 4, 5, 6, 7, 8 and 9 separately. Count how many times that digit appears anywhere in the number. The count must be 0, 1, 2 or 3. The positions do not matter. The appearances do not have to be next to each other.</p>
+<p>The original problem gives no example. Here is the rule shown on two shorter numbers, only to make the rule clear:</p>
+<ul>
+<li>1213145 follows the rule. The digit 1 appears 3 times. The digits 2, 3, 4 and 5 appear 1 time each.</li>
+<li>1213141 breaks the rule. The digit 1 appears 4 times.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every 18-digit number. The first digit is 1 to 9.</li>
+<li>Keep the numbers in which no digit appears more than 3 times.</li>
+<li>Count the numbers you kept. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Digit</b>: one of the symbols 0 to 9 that a number is written with.</li>
+<li><b>Leading zeros</b>: zeros written in front of a number, as in 0123. The numbers in this problem have none, so the first of the 18 digits is 1 to 9.</li>
+<li><b>Occurs</b>: appears. "No digit occurs more than three times" means that each digit appears 3 times or fewer.</li>
+<li>$n$: the name the original problem gives to the 18-digit number.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=172">Project Euler problem 172</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

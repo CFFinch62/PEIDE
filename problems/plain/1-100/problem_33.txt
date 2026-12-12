@@ -1,0 +1,50 @@
+Problem 33: Digit Cancelling Fractions
+
+<p><b>The setup</b></p>
+<p>This problem is about fractions where both the numerator (top number) and the denominator (bottom number) have 2 digits. Each of them is a whole number from 10 to 99.</p>
+<p><b>Digit cancelling</b></p>
+<p>Digit cancelling is a wrong way to simplify such a fraction:</p>
+<ol>
+<li>Find a digit that appears in both the numerator and the denominator.</li>
+<li>Cross that digit out once in the numerator and once in the denominator.</li>
+<li>One digit is left on top and one digit is left on the bottom. Read them as a new fraction.</li>
+</ol>
+<p>This is not valid arithmetic. For most fractions the new fraction has a different value from the original fraction. For a few fractions the new fraction happens to have the same value. The problem is about those few.</p>
+<p><b>Trivial and non-trivial examples</b></p>
+<p>The original problem calls fractions like $30/50 = 3/5$ <b>trivial</b> examples. In these, both numbers end in 0 and the digit crossed out is the 0. Trivial examples do not count.</p>
+<p>A <b>non-trivial</b> example is a fraction that meets all of these conditions:</p>
+<ul>
+<li>The numerator and the denominator each have 2 digits.</li>
+<li>The fraction is less than 1 in value. This means the numerator is smaller than the denominator.</li>
+<li>Digit cancelling gives a new fraction with the same value as the original fraction.</li>
+<li>It is not a trivial example.</li>
+</ul>
+<p>The original problem states that there are exactly four non-trivial examples.</p>
+
+<p><b>Example</b></p>
+<p>Take $49/98$. The digit 9 appears in both numbers. Cross out the 9 in 49, which leaves 4. Cross out the 9 in 98, which leaves 8. The new fraction is $4/8$.</p>
+<p>$49/98$ is equal to $1/2$, and $4/8$ is also equal to $1/2$. So $49/98 = 4/8$ is correct, even though the method is wrong. The original calls $49/98$ a curious fraction. It is one of the four non-trivial examples.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find all four non-trivial examples. $49/98$ is one of them.</li>
+<li>Multiply the four fractions together. Use the original 2-digit fractions. To multiply fractions, multiply the numerators to get the new numerator, and multiply the denominators to get the new denominator.</li>
+<li>Reduce the result to its lowest terms.</li>
+<li>The denominator of that reduced fraction is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Numerator</b>: the top number of a fraction. <b>Denominator</b>: the bottom number. In $49/98$ the numerator is 49 and the denominator is 98.</li>
+<li><b>Lowest terms</b> (the original says "lowest common terms"): a fraction is in lowest terms when no whole number larger than 1 divides evenly into both its numerator and its denominator. $6/8$ in lowest terms is $3/4$. In Python, <code>fractions.Fraction(6, 8)</code> gives <code>Fraction(3, 4)</code>.</li>
+<li><b>Product</b>: the result of multiplying.</li>
+<li><b>Less than one in value</b>: the fraction is smaller than 1.</li>
+<li><b>Cancelling</b>: crossing out the same thing on the top and the bottom of a fraction.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=33">Project Euler problem 33</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check that your test accepts 49/98: crossing out the 9s leaves 4/8, and both equal 1/2.
+2. There are only 90 two-digit numbers, so every pair of numerator and denominator can be tried.
+3. How can you test whether two fractions are equal using only whole numbers, with no division?

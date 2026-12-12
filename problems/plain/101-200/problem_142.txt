@@ -1,0 +1,44 @@
+Problem 142: Perfect Square Collection
+
+<p><b>The setup</b></p>
+<p>This problem uses three whole numbers, $x$, $y$ and $z$. None of them is given. You must search for them.</p>
+<p>The three numbers must be in this order of size:</p>
+<ul>
+<li>$x$ is larger than $y$.</li>
+<li>$y$ is larger than $z$.</li>
+<li>$z$ is larger than 0.</li>
+</ul>
+<p>So all three numbers are positive, and no two of them are equal.</p>
+<p>From the three numbers, make these 6 results:</p>
+<ol>
+<li>$x + y$</li>
+<li>$x - y$</li>
+<li>$x + z$</li>
+<li>$x - z$</li>
+<li>$y + z$</li>
+<li>$y - z$</li>
+</ol>
+<p>All 6 results must be perfect squares at the same time. A perfect square is a whole number multiplied by itself, such as 1, 4, 9, 16 or 25.</p>
+<p>The original problem does not require the 6 results to be different from each other.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every choice of $x$, $y$ and $z$ that obeys the size order and makes all 6 results perfect squares.</li>
+<li>For each such choice, add the three numbers: $x + y + z$.</li>
+<li>Find the smallest total that any such choice gives. That total is the answer.</li>
+</ol>
+<p>The answer is the single number $x + y + z$. It is not the three numbers listed separately.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Integer</b>: a whole number. The original problem says "integers" for $x$, $y$ and $z$.</li>
+<li>$\gt$: "is greater than". The original problem writes the size order as $x \gt y \gt z \gt 0$. Read it as three statements joined together: $x \gt y$, and $y \gt z$, and $z \gt 0$.</li>
+<li><b>Perfect square</b>: the result of multiplying a whole number by itself. $36$ is a perfect square because $6 \times 6 = 36$. $35$ is not a perfect square. In Python, <code>math.isqrt(36)</code> gives 6, the whole-number square root.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=142">Project Euler problem 142</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

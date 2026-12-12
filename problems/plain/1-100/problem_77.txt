@@ -1,0 +1,47 @@
+Problem 77: Prime Summations
+
+<p><b>The setup</b></p>
+<p>This problem counts the ways to write a whole number as a sum of primes. These rules decide what counts as a "way":</p>
+<ul>
+<li>Every number in the sum is a prime.</li>
+<li>The same prime may be used more than once in a sum. For example, $5 + 5$ is allowed.</li>
+<li>The order of the primes does not matter. $7 + 3$ and $3 + 7$ are the same way and are counted once.</li>
+</ul>
+
+<p><b>A point the original leaves open</b></p>
+<p>The original does not say whether a prime written alone counts as a way to write itself. For example, it does not say whether $7$ alone counts as one of the ways to write 7. The example below cannot settle this, because 10 is not a prime. The answer to this problem is the same under both readings.</p>
+
+<p><b>Example</b></p>
+<p>The number 10 can be written as a sum of primes in exactly 5 different ways:</p>
+$$\begin{align}
+&amp;7 + 3\\
+&amp;5 + 5\\
+&amp;5 + 3 + 2\\
+&amp;3 + 3 + 2 + 2\\
+&amp;2 + 2 + 2 + 2 + 2
+\end{align}$$
+<p>Each line adds up to 10 and uses only primes. Each way is written with its largest prime first.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For each whole number, starting from the smallest and going up, count the different ways to write it as a sum of primes.</li>
+<li>Find the first number whose count is more than 5000. "More than 5000" means 5001 or higher.</li>
+<li>That number is the answer. The answer is the number itself, not its count of ways.</li>
+</ol>
+<p>"First" means smallest: every smaller whole number has a count of 5000 or less.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11. The number 1 is not a prime.</li>
+<li><b>Sum</b>: the result of adding numbers together. Here it also means the written addition itself, such as $7 + 3$.</li>
+<li><b>Different ways</b>: two sums are different when they do not use the same collection of primes. Changing only the order does not make a different way.</li>
+<li><b>First value</b>: the smallest whole number that meets the condition.</li>
+<li><b>Over five thousand</b>: more than 5000.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=77">Project Euler problem 77</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: 10 can be written in exactly 5 ways.
+2. Order does not matter: 3 + 7 and 7 + 3 are the same way.
+3. This is the same kind of counting as Problems 31 and 76, with the primes as the only pieces allowed.

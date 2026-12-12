@@ -6,7 +6,6 @@ If $d(a) = b$ and $d(b) = a$, where $a \ne b$, then $a$ and $b$ are an amicable 
 <p>Evaluate the sum of all the amicable numbers under $10000$.</p>
 
 Hint:
-1. Create a function to calculate the sum of proper divisors
-2. For each number, check if it forms an amicable pair
-3. Sum all amicable numbers found
-4. Be careful not to count numbers twice
+1. Check on the example: d(220) = 284 and d(284) = 220.
+2. Write the 'add up the proper divisors' step as its own function, and test it on 220 and 284 first.
+3. A number whose proper divisors add up to itself, such as 6, is not amicable, because a and b must be different.

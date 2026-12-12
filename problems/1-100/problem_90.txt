@@ -23,21 +23,6 @@ Problem 90: Cube Digit Pairs
 <p>How many distinct arrangements of the two cubes allow for all of the square numbers to be displayed?</p>
 
 Hint:
-1. We need to count distinct cube arrangements that can show all square numbers
-2. Strategy:
-   - Generate possible cube combinations
-   - Check if all squares can be formed
-   - Count valid arrangements
-3. Implementation:
-   - Handle 6/9 equivalence
-   - Check all square combinations
-   - Track unique arrangements
-4. Optimization:
-   - Consider symmetry
-   - Use efficient checking
-   - Store valid combinations
-5. Key points:
-   - Handle 6/9 rotation
-   - Consider cube combinations
-   - Check all square numbers
-   - Count unique arrangements
+1. List the nine square numbers as pairs of digits first: 01, 04, 09, 16, 25, 36, 49, 64, 81.
+2. A cube has 6 different digits chosen from 10. How many such choices are there? Few enough to try every pair of cubes.
+3. A 6 can be turned to show a 9, and a 9 to show a 6. Decide how your program treats those two digits.

@@ -1,0 +1,50 @@
+Problem 95: Amicable Chains
+
+<p><b>The setup</b></p>
+<p><b>Proper divisors</b></p>
+<p>A divisor of a number is a whole number that divides it evenly, with no remainder. The proper divisors of a number are all of its divisors except the number itself. The divisor 1 is included.</p>
+<p>For example, the proper divisors of 28 are 1, 2, 4, 7 and 14.</p>
+
+<p><b>Chains</b></p>
+<p>Start with a number. Add up its proper divisors. The total is the next number. Do the same to that number, and so on. The numbers produced form a chain.</p>
+<ul>
+<li><b>Perfect number</b>: $1 + 2 + 4 + 7 + 14 = 28$. The sum of the proper divisors of 28 is 28 itself. A number like this is called a perfect number.</li>
+<li><b>Amicable pair</b>: the sum of the proper divisors of 220 is 284, and the sum of the proper divisors of 284 is 220. This is a chain of 2 numbers. For this reason 220 and 284 are called an amicable pair.</li>
+<li><b>Amicable chain</b>: a chain that returns to its starting point. It can have more than 2 numbers.</li>
+</ul>
+<p>The members of an amicable chain are the numbers in it. The length of an amicable chain is the number of members.</p>
+<p>A chain that never returns to the number it started from is not an amicable chain.</p>
+
+<p><b>Example</b></p>
+<p>The amicable pair, written out:</p>
+<ul>
+<li>The proper divisors of 220 are 1, 2, 4, 5, 10, 11, 20, 22, 44, 55 and 110. Their sum is 284.</li>
+<li>The proper divisors of 284 are 1, 2, 4, 71 and 142. Their sum is 220.</li>
+</ul>
+<p>A longer chain starts with 12496:</p>
+$$12496 \to 14288 \to 15472 \to 14536 \to 14264 (\to 12496 \to \cdots)$$
+<p>The sum of the proper divisors of 12496 is 14288. The sum of the proper divisors of 14288 is 15472. The chain goes on to 14536, then to 14264, and then back to 12496. The part in brackets shows that the chain then repeats.</p>
+<p>This chain returns to its starting point, so it is an amicable chain. It has 5 members: 12496, 14288, 15472, 14536 and 14264. Its smallest member is 12496.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Look at every amicable chain in which no member is more than 1,000,000 (one million). A member equal to 1,000,000 is allowed. A chain with any member above 1,000,000 is left out.</li>
+<li>Among these chains, find the longest one. That is the chain with the most members.</li>
+<li>Find the smallest member of that chain. That number is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Divisor</b>: a whole number that divides another whole number evenly. 7 is a divisor of 28 because $28 = 7 \times 4$. In Python, <code>28 % 7</code> gives 0.</li>
+<li><b>Proper divisors</b>: all the divisors of a number except the number itself.</li>
+<li>$\to$: "leads to". $12496 \to 14288$ means that the sum of the proper divisors of 12496 is 14288.</li>
+<li><b>Element</b>: the original's word for a member of a chain.</li>
+<li><b>Exceeding</b>: being more than.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=95">Project Euler problem 95</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the example: starting at 12496 the chain has five members and returns to 12496.
+2. A chain only counts if it returns to its own starting number, and no member may be above one million.
+3. You need the sum of proper divisors for every number up to one million. Working them out one number at a time is slow. Could every number hand itself to all of its multiples instead?

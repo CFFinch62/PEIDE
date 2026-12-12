@@ -1,0 +1,75 @@
+Problem 144: Laser Beam Reflections 
+
+<p><b>The setup</b></p>
+<p>A laser beam enters a closed mirror through a small hole. It bounces around inside. At some point it reaches the hole again and leaves. The problem asks how many times it bounces.</p>
+<p>The original problem calls this mirror system a "white cell". In laser physics, a white cell delays a laser beam by making it bounce between mirrors before it comes back out.</p>
+
+<p><b>The mirror</b></p>
+<p>Everything happens on a flat surface with the usual $x$ and $y$ coordinates. A point is written $(x, y)$.</p>
+<p>The mirror is an ellipse (an oval curve). It is made of every point $(x, y)$ for which this equation is true:</p>
+$$4x^2 + y^2 = 100$$
+<p>In words: 4 times $x$ times $x$, plus $y$ times $y$, equals exactly 100.</p>
+<p>This ellipse is taller than it is wide. It reaches from $x = -5$ to $x = +5$ and from $y = -10$ to $y = +10$. Its center is at $(0, 0)$.</p>
+<p>The inside surface of the ellipse is a mirror.</p>
+
+<p><b>The hole</b></p>
+<p>A small piece of the ellipse is missing at the top. The missing piece is the part of the top of the curve where $x$ is between $-0.01$ and $+0.01$. In the original's notation: $-0.01 \le x \le +0.01$.</p>
+<p>Light passes through this hole. The beam enters through it and leaves through it.</p>
+
+<p><b>The path of the beam</b></p>
+<ul>
+<li>The beam starts at the point $(0.0, 10.1)$. This point is just outside the ellipse, above the hole.</li>
+<li>The beam travels in a straight line through the hole. It first hits the mirror at the point $(1.4, -9.6)$.</li>
+<li>At every hit, the beam reflects off the mirror. It then travels in a straight line to the next place where it meets the ellipse.</li>
+<li>If that place is on the mirror, the beam hits the mirror and reflects again.</li>
+<li>If that place is in the hole, the beam leaves the white cell. Nothing more happens.</li>
+</ul>
+<p>The point $(1.4, -9.6)$ is on the ellipse, because $4 \times 1.4 \times 1.4 + 9.6 \times 9.6 = 7.84 + 92.16 = 100$.</p>
+
+<p><b>How the beam reflects</b></p>
+<p>The beam follows the usual law of reflection: "angle of incidence equals angle of reflection". To use it, you need two lines at the point where the beam hits the mirror:</p>
+<ul>
+<li>The <b>tangent line</b> is the straight line that touches the ellipse at that point and runs along the curve there.</li>
+<li>The <b>normal line</b> passes through the same point and is perpendicular to the tangent line. It makes a 90 degree angle with the tangent line.</li>
+</ul>
+<p>The law of reflection says: the beam that arrives and the beam that leaves make the same angle with the normal line. They lie on opposite sides of the normal line.</p>
+<p>The original problem gives the slope of the tangent line. At any point $(x, y)$ of this ellipse, the slope $m$ of the tangent line is:</p>
+$$m = -4x/y$$
+<p>For example, at the first hit point $(1.4, -9.6)$ the slope of the tangent line is $-4 \times 1.4 / (-9.6)$, which is about $0.583$.</p>
+
+<p><b>The pictures</b></p>
+<div class="center"><img src="resources/images/0144_1.png" class="dark_img" style="margin:10px 20px;" alt=""><img src="resources/images/0144_2.gif" class="dark_img" style="margin:10px 20px;" alt=""></div>
+<p>The picture on the left shows the ellipse with an $x$ axis marked from $-5$ to $+5$ and a $y$ axis marked from $-10$ to $+10$. Two points are labeled: $(0, 10.1)$ at the top and $(1.4, -9.6)$ near the bottom, a little to the right of the lowest point.</p>
+<p>A red line shows the start of the beam's path. It goes from $(0, 10.1)$ down to $(1.4, -9.6)$, the first point of contact. From there it goes up and to the left to the second point of contact, on the lower left part of the ellipse.</p>
+<p>A short blue line passes through $(1.4, -9.6)$. It is the tangent line to the ellipse at the first bounce.</p>
+<p>The picture on the right is an animation. It shows the ellipse and draws the beam's path in red through the first $10$ reflections.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Follow the beam from $(0.0, 10.1)$ to its first hit at $(1.4, -9.6)$, and then from hit to hit.</li>
+<li>Count every time the beam hits the mirror on the inside of the ellipse. The first hit at $(1.4, -9.6)$ counts as hit number 1.</li>
+<li>Stop when the beam reaches the hole and leaves. Reaching the hole is not a hit.</li>
+<li>The number of hits you counted is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Ellipse</b>: an oval curve, like a circle that is stretched in one direction.</li>
+<li>$x^2$: $x$ multiplied by itself. $4x^2$ means $4 \times x \times x$. In Python, <code>4 * x**2</code>.</li>
+<li>$\le$: "is less than or equal to". $-0.01 \le x \le +0.01$ means $x$ is at least $-0.01$ and at most $+0.01$.</li>
+<li><b>Slope</b>: how steep a straight line is. It is the change in $y$ divided by the change in $x$ between any two points on the line. The line through $(0, 0)$ and $(2, 6)$ has slope $6 / 2 = 3$.</li>
+<li><b>Tangent line</b>: the straight line that touches a curve at one point and has the same direction as the curve at that point.</li>
+<li><b>Normal line</b>: the straight line through the same point that is perpendicular to the tangent line.</li>
+<li><b>Perpendicular</b>: at a right angle (90 degrees).</li>
+<li><b>Point of incidence</b>: the point where the beam hits the mirror.</li>
+<li><b>Incident beam</b>: the beam that arrives at the mirror. <b>Reflected beam</b>: the beam that leaves the mirror.</li>
+<li><b>Angle of incidence</b>: the angle between the incident beam and the normal line. <b>Angle of reflection</b>: the angle between the reflected beam and the normal line.</li>
+<li><b>Internal surface</b>: the inside of the ellipse, which is the mirror.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=144">Project Euler problem 144</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

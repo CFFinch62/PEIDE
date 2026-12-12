@@ -1,0 +1,50 @@
+Problem 53: Combinatoric Selections
+
+<p><b>The setup</b></p>
+<p><b>Selecting items</b></p>
+<p>Suppose you have $n$ different items and you select $r$ of them. Each item can be selected at most once. The order in which you select them does not matter. Only which items end up selected matters.</p>
+<p>The number of different selections is written $\displaystyle \binom n r$. The top number is how many items there are. The bottom number is how many you select.</p>
+<p><b>The formula</b></p>
+<p>The original problem gives this formula:</p>
+$$\binom n r = \dfrac{n!}{r!(n-r)!}$$
+<p>In it:</p>
+<ul>
+<li>$r \le n$. You cannot select more items than there are.</li>
+<li>$n!$ is $n \times (n-1) \times ... \times 3 \times 2 \times 1$. It is the product of every whole number from $n$ down to 1.</li>
+<li>$0! = 1$. This is a definition.</li>
+</ul>
+
+<p><b>Example</b></p>
+<p>Take 5 items, labeled 1, 2, 3, 4 and 5. The original problem writes them as 12345. There are exactly ten ways of selecting three of them:</p>
+<p class="center">123, 124, 125, 134, 135, 145, 234, 235, 245, and 345</p>
+<p>Here 123 means "items 1, 2 and 3". It is not the number one hundred and twenty-three.</p>
+<p>So $\displaystyle \binom 5 3 = 10$. The formula gives the same value: $5! = 120$, $3! = 6$ and $(5 - 3)! = 2! = 2$, so $\dfrac{120}{6 \times 2} = 10$.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>For every $n$ from 1 to 22, no value of $\displaystyle \binom n r$ is greater than 1000000. The first $n$ that gives a value greater than 1000000 is $n = 23$. One such value is $\displaystyle \binom {23} {10} = 1144066$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For every whole number $n$ from 1 to 100 (both 1 and 100 are included), and for every whole number $r$ from 0 to $n$ (both included), work out $\displaystyle \binom n r$.</li>
+<li>Count how many of those values are greater than 1000000. That count is the answer.</li>
+</ol>
+<p>Count every pair of $n$ and $r$ separately, even when two pairs give the same value. This is what "not necessarily distinct" means in the original problem. For example, $\displaystyle \binom {23} {10}$ and $\displaystyle \binom {23} {13}$ are both 1144066, and they count as 2.</p>
+<p>The original problem gives the range of $n$ and says only that $r \le n$. Starting $r$ at 0 or at 1 gives the same count, because $\displaystyle \binom n 0$ is always 1.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$\displaystyle \binom n r$: the number of ways of selecting $r$ items from $n$ different items. It is not a fraction. In Python, <code>math.comb(n, r)</code>.</li>
+<li>$n!$: "$n$ factorial". $5! = 5 \times 4 \times 3 \times 2 \times 1 = 120$. In Python, <code>math.factorial(n)</code>.</li>
+<li>$r!(n-r)!$: $r!$ multiplied by $(n-r)!$. Symbols written side by side are multiplied.</li>
+<li>$r \le n$: $r$ is less than or equal to $n$. $1 \le n \le 100$: $n$ is at least 1 and at most 100.</li>
+<li><b>Combinatorics</b>: the part of mathematics that deals with counting selections and arrangements.</li>
+<li><b>Distinct</b>: different from each other.</li>
+<li><b>Greater than</b>: a value of exactly 1000000 would not count.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=53">Project Euler problem 53</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the examples: selecting 3 items from 5 gives 10 ways, and selecting 10 from 23 gives 1144066.
+2. Each pair of n and r counts separately, even when two pairs give the same value.
+3. Python whole numbers have no size limit, and Python has a ready-made function for this count. Look in the math module.

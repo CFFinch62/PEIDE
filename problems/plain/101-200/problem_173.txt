@@ -1,0 +1,48 @@
+Problem 173: Hollow Square Laminae I
+
+<p><b>The setup</b></p>
+<p>This problem uses square tiles. All tiles have the same size. Tiles are laid flat, side by side, and are never cut.</p>
+<p>A <b>square lamina</b> is a square made of tiles with a square hole in it. The rules for the shape are:</p>
+<ul>
+<li>The outside is a square.</li>
+<li>The hole is a square. It is at least 1 tile wide.</li>
+<li>The hole sits exactly in the middle. So the band of tiles around the hole is equally thick on all four sides. This is what the original problem means by "vertical and horizontal symmetry".</li>
+<li>The band is at least 1 tile thick.</li>
+</ul>
+<p>Two square laminae are different when their outer squares have different sizes, or their holes have different sizes, or both.</p>
+
+<p><b>Example</b></p>
+<p>Using exactly 32 tiles, 2 different square laminae can be formed:</p>
+<p class="center"><img src="resources/images/0173_square_laminas.gif" alt=""></p>
+<p>The image shows both.</p>
+<ul>
+<li>Left: an outer square of 6 by 6 tiles with a hole of 2 by 2 tiles. The band is 2 tiles thick. It uses $36 - 4 = 32$ tiles.</li>
+<li>Right: an outer square of 9 by 9 tiles with a hole of 7 by 7 tiles. The band is 1 tile thick. It uses $81 - 49 = 32$ tiles.</li>
+</ul>
+
+<p><b>A known result you can test against</b></p>
+<p>Suppose you have 100 tiles. You build one square lamina at a time, and you do not have to use all of the tiles. Then 41 different square laminae are possible.</p>
+<p>In other words: there are exactly 41 different square laminae that need 100 tiles or fewer.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every different square lamina.</li>
+<li>Keep each one that needs 1000000 (one million) tiles or fewer. A lamina that needs exactly 1000000 tiles is included.</li>
+<li>Count the square laminae you kept. Each different lamina is counted once. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Lamina</b>: a thin flat shape. The plural is <b>laminae</b>.</li>
+<li><b>Square lamina</b>: the name this problem gives to a square of tiles with a centered square hole, as described above.</li>
+<li><b>Symmetry</b>: a shape has vertical and horizontal symmetry when its left half mirrors its right half and its top half mirrors its bottom half.</li>
+<li><b>Up to one million tiles</b>: 1000000 tiles or fewer.</li>
+<li><b>Not necessarily using all of the tiles at one time</b>: a lamina counts if it needs no more tiles than you have. Tiles may be left over.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=173">Project Euler problem 173</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

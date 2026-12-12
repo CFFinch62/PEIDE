@@ -1,0 +1,52 @@
+Problem 125: Palindromic Sums
+
+<p><b>The setup</b></p>
+<p>This problem looks for whole numbers that have two properties at the same time.</p>
+<p><b>Property 1: the number is palindromic</b></p>
+<p>A palindromic number reads the same from left to right as from right to left. 595 is palindromic. So are 77 and 1234321. The number 596 is not.</p>
+<p><b>Property 2: the number is a sum of consecutive squares</b></p>
+<p>A number has this property when you can build it like this:</p>
+<ol>
+<li>Pick a run of consecutive positive whole numbers, such as 6, 7, 8, 9, 10, 11, 12. Consecutive means each number is 1 more than the one before, with none skipped.</li>
+<li>Square each number in the run.</li>
+<li>Add the squares together.</li>
+</ol>
+<p>Two rules apply to the run:</p>
+<ul>
+<li>The run starts at 1 or higher. The number 0 is not allowed in the run. The original problem says this in a note: $1 = 0^2 + 1^2$ is not included, because this problem only uses squares of positive whole numbers.</li>
+<li>The run contains at least 2 numbers. A single square by itself is not a sum. For example, $121 = 11^2$ is palindromic, but it is not counted on that basis.</li>
+</ul>
+<p>You are free to choose where the run starts and how long it is.</p>
+
+<p><b>Example</b></p>
+<p>595 has both properties. It is palindromic. It is also a sum of consecutive squares, using the run 6 to 12:</p>
+<p>$6^2 + 7^2 + 8^2 + 9^2 + 10^2 + 11^2 + 12^2 = 36 + 49 + 64 + 81 + 100 + 121 + 144 = 595$</p>
+
+<p><b>A known result you can test against</b></p>
+<p>Exactly 11 numbers below 1000 have both properties. They are 5, 55, 77, 181, 313, 434, 505, 545, 595, 636 and 818. Their total is 4164.</p>
+<p>The smallest of them is $5 = 1^2 + 2^2$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find every positive whole number less than $10^8$ (which is 100000000) that has both properties. The largest number allowed is 99999999.</li>
+<li>Count each number once, even if more than one run produces it.</li>
+<li>Add up all the numbers you found. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Palindromic number</b>, <b>palindrome</b>: a number whose digits read the same forward and backward.</li>
+<li><b>Square</b>: a number multiplied by itself. $6^2 = 6 \times 6 = 36$. In Python, <code>6 ** 2</code> gives 36.</li>
+<li><b>Consecutive</b>: following one after another with none skipped, such as 6, 7, 8.</li>
+<li><b>Consecutive squares</b>: the squares of consecutive whole numbers, such as $6^2, 7^2, 8^2$.</li>
+<li><b>Positive integer</b>: a whole number that is 1 or larger.</li>
+<li>$10^8$: a 1 followed by 8 zeros.</li>
+<li><b>Sum</b>: the result of adding.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=125">Project Euler problem 125</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

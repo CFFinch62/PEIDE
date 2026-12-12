@@ -1,0 +1,83 @@
+Problem 185: Number Mind
+
+<p><b>The setup</b></p>
+<p>Number Mind is a guessing game. The original problem says it is a variant of the game Master Mind. You do not need to know Master Mind.</p>
+<ul>
+<li>There is a secret sequence of digits. Its length is fixed and known.</li>
+<li>Each position in the sequence holds one digit from 0 to 9. The same digit can appear in more than one position.</li>
+<li>A guess is another sequence of digits of the same length.</li>
+</ul>
+<p>After each guess you are told one number. To get that number, compare the guess with the secret sequence position by position: 1st digit with 1st digit, 2nd digit with 2nd digit, and so on. Count the positions where the two digits are equal. The game reports that count as "correct".</p>
+<p>You are told only the count. You are not told which positions are correct. A digit of the guess that appears in the secret sequence at a different position does not count, and you are told nothing about it.</p>
+
+<p><b>Example</b></p>
+<p>Suppose the secret sequence is 1234 and you guess 2036.</p>
+<ul>
+<li>Position 1: 2 against 1. Not equal.</li>
+<li>Position 2: 0 against 2. Not equal.</li>
+<li>Position 3: 3 against 3. Equal.</li>
+<li>Position 4: 6 against 4. Not equal.</li>
+</ul>
+<p>You are told "1 correct". The guess also contains the digit 2, which is in the secret sequence at a different position. You are not told that.</p>
+<p>Here is a complete small game. The secret sequence has 5 digits. Each line shows one guess, then a semicolon, then the count that was reported for that guess.</p>
+<p class="margin_left">90342 ;2 correct<br>
+70794 ;0 correct<br>
+39458 ;2 correct<br>
+34109 ;1 correct<br>
+51545 ;2 correct<br>
+12531 ;1 correct</p>
+<p>Exactly one 5-digit sequence agrees with all 6 lines. It is 39542. Checking 39542 against each guess:</p>
+<ul>
+<li>90342: positions 4 and 5 are equal. That is 2 correct.</li>
+<li>70794: no position is equal. That is 0 correct.</li>
+<li>39458: positions 1 and 2 are equal. That is 2 correct.</li>
+<li>34109: position 1 is equal. That is 1 correct.</li>
+<li>51545: positions 3 and 4 are equal. That is 2 correct.</li>
+<li>12531: position 3 is equal. That is 1 correct.</li>
+</ul>
+<p>Every other 5-digit sequence gives a different count on at least one of the 6 lines.</p>
+
+<p><b>What to find</b></p>
+<p>Now the secret sequence has 16 digits. You are given these 22 guesses. The layout is the same as in the example: the guess, a semicolon, then the count of correct positions.</p>
+<p class="margin_left">5616185650518293 ;2 correct<br>
+3847439647293047 ;1 correct<br>
+5855462940810587 ;3 correct<br>
+9742855507068353 ;3 correct<br>
+4296849643607543 ;3 correct<br>
+3174248439465858 ;1 correct<br>
+4513559094146117 ;2 correct<br>
+7890971548908067 ;3 correct<br>
+8157356344118483 ;1 correct<br>
+2615250744386899 ;2 correct<br>
+8690095851526254 ;3 correct<br>
+6375711915077050 ;1 correct<br>
+6913859173121360 ;1 correct<br>
+6442889055042768 ;2 correct<br>
+2321386104303845 ;0 correct<br>
+2326509471271448 ;2 correct<br>
+5251583379644322 ;2 correct<br>
+1748270476758276 ;3 correct<br>
+4895722652190306 ;1 correct<br>
+3041631117224635 ;3 correct<br>
+1841236454324589 ;3 correct<br>
+2659862637316867 ;2 correct</p>
+<ol>
+<li>Find the 16-digit sequence that agrees with all 22 lines. For each line, the number of positions where your sequence equals the guess must be exactly the count shown.</li>
+<li>Exactly one 16-digit sequence does this.</li>
+<li>That sequence, written as 16 digits, is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Sequence of digits</b>: digits in a fixed order, such as 39542. Position 1 is the leftmost digit.</li>
+<li><b>Correct</b>: in this game, a position where the guess and the secret sequence hold the same digit. "2 correct" means 2 such positions.</li>
+<li><b>Unique</b>: there is exactly one.</li>
+<li><b>Master Mind</b>: a board game in which one player guesses a hidden row of colored pegs. The original mentions it only to introduce Number Mind.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=185">Project Euler problem 185</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

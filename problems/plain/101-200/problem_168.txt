@@ -1,0 +1,43 @@
+Problem 168: Number Rotations
+
+<p><b>The setup</b></p>
+<p>This problem uses one operation on a whole number, called a right-rotation.</p>
+<p>To right-rotate a number, take its last digit and move it to the front. The other digits keep their order.</p>
+<p>The problem is about numbers $n$ that are a divisor of their own right-rotation. That means: the right-rotation of $n$ is equal to $n$ multiplied by a whole number. In other words, dividing the right-rotation by $n$ leaves remainder 0.</p>
+<ul>
+<li>Every number is a divisor of itself. So if the right-rotation of $n$ is equal to $n$ itself, then $n$ has the property.</li>
+<li>If the last digit of $n$ is 0, the rotated digits start with 0. Read the result as an ordinary number. For example, right-rotating 120 gives 012, which is the number 12.</li>
+</ul>
+
+<p><b>Example</b></p>
+<p>Take $142857$.</p>
+<ol>
+<li>Its last digit is $7$. Move the 7 to the front. The result is $714285$.</li>
+<li>$714285 = 5 \times 142857$.</li>
+</ol>
+<p>So $142857$ is a divisor of its right-rotation. It has the property.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every whole number $n$ that is greater than 10 and less than $10^{100}$. The number $10^{100}$ is 1 followed by 100 zeros. So $n$ starts at 11, and the largest $n$ is the 100-digit number made of 100 nines. Neither 10 nor $10^{100}$ is included.</li>
+<li>Keep every $n$ that is a divisor of its own right-rotation.</li>
+<li>Add up all the numbers you kept.</li>
+<li>Take the last $5$ digits of that total. Those 5 digits are the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Integer</b>: a whole number.</li>
+<li><b>Right-rotation</b>: the number you get by moving the last digit to the front. The right-rotation of 142857 is 714285.</li>
+<li><b>Divisor</b>: $n$ is a divisor of $m$ when $m$ divided by $n$ leaves no remainder. 5 is a divisor of 15, because $15 = 3 \times 5$. In Python, <code>m % n == 0</code>.</li>
+<li>$10 \lt n \lt 10^{100}$: $n$ is greater than 10 and less than $10^{100}$.</li>
+<li>$10^{100}$: 100 tens multiplied together. It is written as 1 followed by 100 zeros. In Python, <code>10 ** 100</code>.</li>
+<li><b>Last 5 digits</b>: the 5 digits at the right end of a number. The last 5 digits of 714285 are 14285. In Python, <code>714285 % 100000</code> gives 14285.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=168">Project Euler problem 168</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

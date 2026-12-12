@@ -1,0 +1,100 @@
+Problem 107: Minimal Network
+
+<p><b>The setup</b></p>
+<p>This problem is about a network. A network is made of points and of lines that join pairs of points.</p>
+<ul>
+<li>Each point is called a <b>vertex</b>. The plural is vertices.</li>
+<li>Each line that joins 2 vertices is called an <b>edge</b>.</li>
+<li>Each edge has a number attached to it, called its <b>weight</b>. You can think of the weight as the cost of that edge.</li>
+<li>The network is <b>undirected</b>. An edge has no direction. The edge from A to B and the edge from B to A are the same edge.</li>
+<li>The <b>total weight</b> of a network is the sum of the weights of all its edges. Each edge is counted once.</li>
+<li>A network is <b>connected</b> when you can get from any vertex to any other vertex by following edges.</li>
+</ul>
+<p>The network is given to you. You are free to choose which edges to remove. You may not remove vertices, add edges or change weights.</p>
+
+<p><b>Example</b></p>
+<p>The network in this picture has 7 vertices, named A to G, and 12 edges. Its total weight is 243.</p>
+<div class="center">
+<img src="resources/images/0107_1.png" class="dark_img" alt=""><br></div>
+<p>The picture shows these 12 edges and weights:</p>
+<ul>
+<li>A to B: 16</li>
+<li>A to C: 12</li>
+<li>A to D: 21</li>
+<li>B to D: 17</li>
+<li>B to E: 20</li>
+<li>C to D: 28</li>
+<li>C to F: 31</li>
+<li>D to E: 18</li>
+<li>D to F: 19</li>
+<li>D to G: 23</li>
+<li>E to G: 11</li>
+<li>F to G: 27</li>
+</ul>
+<p>The same network can be written as a table. The original problem calls this table a matrix.</p>
+<table cellpadding="5" cellspacing="0" border="1" align="center"><tr><td>    </td><td><b>A</b></td><td><b>B</b></td><td><b>C</b></td><td><b>D</b></td><td><b>E</b></td><td><b>F</b></td><td><b>G</b></td>
+</tr><tr><td><b>A</b></td><td>-</td><td>16</td><td>12</td><td>21</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td><b>B</b></td><td>16</td><td>-</td><td>-</td><td>17</td><td>20</td><td>-</td><td>-</td>
+</tr><tr><td><b>C</b></td><td>12</td><td>-</td><td>-</td><td>28</td><td>-</td><td>31</td><td>-</td>
+</tr><tr><td><b>D</b></td><td>21</td><td>17</td><td>28</td><td>-</td><td>18</td><td>19</td><td>23</td>
+</tr><tr><td><b>E</b></td><td>-</td><td>20</td><td>-</td><td>18</td><td>-</td><td>-</td><td>11</td>
+</tr><tr><td><b>F</b></td><td>-</td><td>-</td><td>31</td><td>19</td><td>-</td><td>-</td><td>27</td>
+</tr><tr><td><b>G</b></td><td>-</td><td>-</td><td>-</td><td>23</td><td>11</td><td>27</td><td>-</td>
+</tr></table>
+<p>How to read the table:</p>
+<ul>
+<li>Each vertex has 1 row and 1 column.</li>
+<li>The number where a row and a column cross is the weight of the edge between those 2 vertices. Row A, column B holds 16. So the edge from A to B has weight 16.</li>
+<li>A dash (-) means there is no edge between those 2 vertices.</li>
+<li>Every edge appears twice in the table. The edge from A to B appears in row A, column B and again in row B, column A. It is still 1 edge, and its weight counts once in the total weight.</li>
+</ul>
+<p>Some edges can be removed while the network stays connected. The original problem calls these redundant edges. Removing an edge lowers the total weight by the weight of that edge. The amount by which the total weight goes down is called the <b>saving</b>.</p>
+<p>The picture below shows the network that gives the largest possible saving. All 7 vertices are still connected.</p>
+<div class="center">
+<img src="resources/images/0107_2.png" class="dark_img" alt=""><br></div>
+<p>This network keeps these 6 edges:</p>
+<ul>
+<li>A to B: 16</li>
+<li>A to C: 12</li>
+<li>B to D: 17</li>
+<li>D to E: 18</li>
+<li>D to F: 19</li>
+<li>E to G: 11</li>
+</ul>
+<p>Its total weight is $16 + 12 + 17 + 18 + 19 + 11 = 93$. The original network has a total weight of 243. So the saving is 243 − 93 = 150. No other choice of edges to remove keeps the network connected and saves more than 150.</p>
+
+<p><b>The data file</b></p>
+<p>The file <a href="https://projecteuler.net/resources/documents/0107_network.txt">network.txt</a> is a text file of about 6K. To download it, right click the link and choose 'Save Link/Target As...'. It holds a network with 40 vertices.</p>
+<ul>
+<li>The network is given as a table of the same kind as the one above, without the row and column of letters.</li>
+<li>The file has 40 lines. Each line has 40 entries separated by commas.</li>
+<li>Each entry is a weight, or a dash (-) where there is no edge.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Read the network from the file. Work out its total weight, counting each edge once.</li>
+<li>Remove edges so that all 40 vertices are still connected and the total weight of the edges that remain is as small as possible.</li>
+<li>Subtract that smallest total weight from the total weight in step 1. The result is the largest possible saving. That saving is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Network</b>: a group of points with lines joining some pairs of them.</li>
+<li><b>Vertex</b> (plural <b>vertices</b>): one of the points of a network.</li>
+<li><b>Edge</b>: a line joining 2 vertices.</li>
+<li><b>Weight</b>: the number attached to an edge.</li>
+<li><b>Undirected</b>: edges have no direction. An edge can be followed either way.</li>
+<li><b>Connected</b>: every vertex can be reached from every other vertex by following edges.</li>
+<li><b>Matrix</b>: a table of numbers arranged in rows and columns.</li>
+<li><b>Redundant edge</b>: an edge that can be removed while the network stays connected.</li>
+<li><b>Optimise</b>: make as good as possible. Here it means making the total weight as small as possible.</li>
+<li><b>Saving</b>: the total weight of the original network minus the total weight of the network that remains.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=107">Project Euler problem 107</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

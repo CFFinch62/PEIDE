@@ -5,22 +5,6 @@ Problem 97: Large Non-Mersenne Prime
 <p>Find the last ten digits of this prime number.</p>
 
 Hint:
-1. We need to find last 10 digits of a large number
-2. Strategy:
-   - Calculate 2^7830457
-   - Multiply by 28433
-   - Add 1
-   - Extract last 10 digits
-3. Implementation:
-   - Use modular arithmetic
-   - Implement efficient exponentiation
-   - Handle large numbers
-4. Optimization:
-   - Use binary exponentiation
-   - Work modulo 10^10
-   - Avoid full number calculation
-5. Key points:
-   - Last 10 digits only
-   - Non-Mersenne prime
-   - Large exponent
-   - Modular arithmetic
+1. Only the last ten digits are asked for. The number itself has 2,357,207 digits.
+2. When you multiply two numbers, which of their digits can affect the last ten digits of the result?
+3. What does that let you throw away after each step?

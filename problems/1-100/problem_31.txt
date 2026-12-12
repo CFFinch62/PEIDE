@@ -7,7 +7,6 @@ Problem 31: Coin Sums
 <p>How many different ways can £2 be made using any number of coins?</p>
 
 Hint:
-1. Use dynamic programming to count combinations
-2. Create a table where each cell represents the number of ways to make a certain amount
-3. For each coin, update the table by considering how many ways we can make the amount using that coin
-4. The final answer will be in the cell representing £2 (200p)
+1. Try a smaller case by hand first: list the ways to make 10p.
+2. 5p + 2p and 2p + 5p are the same way. How can you list the ways so that each one appears only once?
+3. Suppose you know the number of ways to make every amount using only the smaller coins. How does allowing one more kind of coin change those numbers?

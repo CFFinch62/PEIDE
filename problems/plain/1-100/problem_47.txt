@@ -1,0 +1,50 @@
+Problem 47: Distinct Primes Factors
+
+<p><b>The setup</b></p>
+<p><b>Distinct prime factors</b></p>
+<p>Every whole number larger than 1 can be broken down into primes that multiply together to make it. These are its prime factors. The distinct prime factors are the different primes in that list. Each different prime is counted once, no matter how many times it appears.</p>
+<p>For example, $644 = 2^2 \times 7 \times 23 = 2 \times 2 \times 7 \times 23$. The prime 2 appears twice, but it is counted once. So 644 has 3 distinct prime factors: 2, 7 and 23.</p>
+<p><b>Consecutive numbers</b></p>
+<p>Consecutive numbers are whole numbers that follow one another with no gaps, such as 14, 15 or 644, 645, 646.</p>
+<p><b>What the problem looks at</b></p>
+<p>The problem looks for a run of consecutive numbers in which every number has the same count of distinct prime factors. Read the count as exact: "three distinct prime factors" means exactly three. The original problem does not use the word "exactly". Reading it as "at least" gives the same answer.</p>
+<p>Each number in the run is counted on its own. The primes themselves do not have to be different from one number to the next. Only the count matters.</p>
+
+<p><b>Example</b></p>
+<p>The first two consecutive numbers that each have exactly two distinct prime factors are 14 and 15:</p>
+$$\begin{align}
+14 &amp;= 2 \times 7\\
+15 &amp;= 3 \times 5.
+\end{align}$$
+<p>"First" means that no pair of consecutive numbers smaller than 14 and 15 does this.</p>
+<p>The first three consecutive numbers that each have exactly three distinct prime factors are 644, 645 and 646:</p>
+$$\begin{align}
+644 &amp;= 2^2 \times 7 \times 23\\
+645 &amp;= 3 \times 5 \times 43\\
+646 &amp;= 2 \times 17 \times 19.
+\end{align}$$
+<p>644 has the distinct prime factors 2, 7 and 23. 645 has 3, 5 and 43. 646 has 2, 17 and 19. That is three each. The prime 2 belongs to both 644 and 646, and that is allowed.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Look for four consecutive whole numbers in which every one of the four has exactly four distinct prime factors.</li>
+<li>Find the first such group of four. That is the group that starts at the smallest number.</li>
+<li>Take the first (smallest) of those four numbers. That number is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Prime factors</b>: the primes that multiply together to make a number. $644 = 2 \times 2 \times 7 \times 23$.</li>
+<li><b>Distinct</b>: different from each other. 644 has four prime factors in total (2, 2, 7, 23) but only three distinct prime factors (2, 7, 23).</li>
+<li><b>Consecutive</b>: following one another with no gaps. 14 and 15 are consecutive.</li>
+<li><b>Integer</b>: a whole number.</li>
+<li>$2^2$: 2 squared, which is $2 \times 2 = 4$.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=47">Project Euler problem 47</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small cases: 14 and 15 for two factors, and 644, 645, 646 for three.
+2. Count each different prime once: 644 = 2^2 x 7 x 23 has 3 distinct prime factors, not 4.
+3. You need this count for a long run of numbers in a row. Time your counting step, and think about whether counting them one number at a time is fast enough.

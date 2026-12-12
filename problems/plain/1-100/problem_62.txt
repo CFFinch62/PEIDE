@@ -1,0 +1,43 @@
+Problem 62: Cubic Permutations
+
+<p><b>The setup</b></p>
+<p>This problem is about cubes and about rearranging the digits of a number.</p>
+<ul>
+<li>A cube is a positive whole number multiplied by itself, and then by itself again. For example, $345^3 = 345 \times 345 \times 345 = 41063625$, so $41063625$ is a cube.</li>
+<li>A permutation of the digits of a number is a rearrangement of its digits. It uses every digit of the number, each digit exactly as many times as it appears in the number.</li>
+<li>The number itself counts as one of its own permutations.</li>
+<li>A rearrangement that starts with 0 does not count. So every permutation has the same number of digits as the number you started with.</li>
+</ul>
+<p>For one cube, look at all the permutations of its digits and count how many of them are cubes. The cube you started with is included in that count.</p>
+
+<p><b>Example</b></p>
+<p>Start with the cube $41063625$, which is $345^3$. Its digits are 4, 1, 0, 6, 3, 6, 2, 5.</p>
+<p>Two other cubes use exactly the same digits in a different order:</p>
+<ul>
+<li>$56623104$, which is $384^3$</li>
+<li>$66430125$, which is $405^3$</li>
+</ul>
+<p>No other rearrangement of these 8 digits is a cube. So exactly 3 permutations of the digits of $41063625$ are cubes: $41063625$ itself, $56623104$ and $66430125$.</p>
+<p>$41063625$ is the smallest cube for which this count is exactly 3.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find the smallest cube for which exactly 5 permutations of its digits are cubes. The cube itself is one of the 5.</li>
+<li>"Exactly 5" means 5, not 4 or fewer and not 6 or more.</li>
+<li>That cube is the answer. The answer is the cube itself, not the number that was cubed. In the example above, the matching value is $41063625$, not 345.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Cube</b>: a number of the form $b \times b \times b$, where $b$ is a positive whole number. The first few cubes are 1, 8, 27, 64, 125.</li>
+<li>$345^3$: 345 raised to the power 3, which is $345 \times 345 \times 345$. In Python, <code>345 ** 3</code> gives 41063625.</li>
+<li><b>Permutation</b>: a rearrangement. The original says a number "can be permuted" to mean that its digits can be put in a different order.</li>
+<li><b>"Which are also cube"</b>: the original's wording for "which are also cubes".</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=62">Project Euler problem 62</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the example: 41063625, 56623104 and 66430125 are cubes that use the same digits.
+2. Exactly five means five cubes in the group, counting the cube itself. A group with six does not qualify.
+3. Trying every rearrangement of a cube's digits is far too slow. Is there something that is the same for all numbers made from the same digits?

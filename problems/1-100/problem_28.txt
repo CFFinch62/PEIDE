@@ -9,7 +9,6 @@ Problem 28: Number Spiral Diagonals
 <p>What is the sum of the numbers on the diagonals in a $1001$ by $1001$ spiral formed in the same way?</p>
 
 Hint:
-1. Observe the pattern in the diagonal numbers
-2. For each layer of the spiral, calculate the four corner numbers
-3. Sum the diagonal numbers for each layer
-4. Add up the sums for all layers
+1. Check on the small case: the 5 by 5 spiral gives 101.
+2. Write down the numbers at the four corners of each ring of the 5 by 5 spiral. How far apart are they within one ring?
+3. The center 1 lies on both diagonals. Count it only once.

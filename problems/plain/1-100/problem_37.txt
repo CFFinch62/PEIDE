@@ -1,0 +1,44 @@
+Problem 37: Truncatable Primes
+
+<p><b>The setup</b></p>
+<p>To truncate a number is to cut digits off one end of it.</p>
+<ul>
+<li><b>From left to right</b>: remove the leftmost digit. Then remove the leftmost digit of what remains. Continue until 1 digit is left.</li>
+<li><b>From right to left</b>: remove the rightmost digit. Then remove the rightmost digit of what remains. Continue until 1 digit is left.</li>
+</ul>
+<p>A prime is <b>truncatable from left to right</b> when the prime itself and every shorter number made on the way are all primes. This includes the final single digit.</p>
+<p>A prime is <b>truncatable from right to left</b> in the same way, removing digits from the right.</p>
+<p>This problem is about primes that are truncatable in both directions.</p>
+
+<p><b>Example</b></p>
+<p>Take 3797. It is a prime.</p>
+<ul>
+<li>Removing digits from the left gives 3797, 797, 97 and 7. All four are primes.</li>
+<li>Removing digits from the right gives 3797, 379, 37 and 3. All four are primes.</li>
+</ul>
+<p>So 3797 is truncatable in both directions.</p>
+<p><b>Note from the original problem</b></p>
+<p>2, 3, 5 and 7 are not considered to be truncatable primes. They have only 1 digit.</p>
+
+<p><b>What to find</b></p>
+<p>The original problem states that there are only eleven primes that are truncatable both from left to right and from right to left. 3797 is one of the 11.</p>
+<ol>
+<li>Find all 11 of these primes.</li>
+<li>Add them up. That total is the answer.</li>
+</ol>
+<p>The original problem gives no upper limit for the search.</p>
+<p>Removing a digit from the left can leave digits that start with 0. For example, 307 becomes 07. The original problem does not say how to read this. It does not affect the answer: reading 07 as 7, or rejecting it, gives the same 11 primes.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11. The number 1 is not a prime.</li>
+<li><b>Truncate</b>: cut short by removing digits from one end.</li>
+<li><b>At each stage</b>: after each digit is removed.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=37">Project Euler problem 37</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the example: 3797 gives 797, 97, 7 from the left and 379, 37, 3 from the right, and all of them are prime.
+2. The problem says there are exactly eleven. So you can keep searching upward and stop when you have found eleven.
+3. 2, 3, 5 and 7 are not counted.

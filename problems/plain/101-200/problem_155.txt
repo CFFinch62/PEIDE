@@ -1,0 +1,75 @@
+Problem 155: Counting Capacitor Circuits
+
+<p><b>The setup</b></p>
+<p>An electric circuit is built from capacitors. All the capacitors are identical. Each one has the same capacitance, called $C$. The problem does not fix a value for $C$.</p>
+
+<p><b>Two ways to connect</b></p>
+<p>Capacitors can be connected in two ways. Each way gives a different total capacitance, called $C_T$. The parts being connected have capacitances $C_1$, $C_2$ and so on.</p>
+<ul>
+<li><b>In parallel</b>: the total capacitance is the sum of the parts. $C_T = C_1 + C_2 + \cdots$</li>
+<li><b>In series</b>: take the reciprocal of each part, add those reciprocals, and the result is the reciprocal of the total. $\dfrac{1}{C_T} = \dfrac{1}{C_1} + \dfrac{1}{C_2} + \cdots$</li>
+</ul>
+<p>The original problem gives these two formulas as a reminder.</p>
+
+<p><b>Building a circuit</b></p>
+<p>A circuit is built up in steps from <b>sub-units</b>:</p>
+<ul>
+<li>A single capacitor is the simplest building block.</li>
+<li>Capacitors can be connected in series or in parallel to form a sub-unit.</li>
+<li>A sub-unit can then be connected in series or in parallel with other capacitors or other sub-units. This forms a larger sub-unit.</li>
+<li>This can be repeated as often as you like. The last sub-unit you form is the final circuit.</li>
+</ul>
+<p>Every connection is either a series connection or a parallel connection. No other kind of connection is used.</p>
+
+<p><b>The count $D(n)$</b></p>
+<p>Suppose you have $n$ identical capacitors. You may use <b>up to</b> $n$ of them. That means a circuit can use 1 capacitor, or 2, or any number up to and including $n$. It does not have to use all $n$.</p>
+<p>Different circuits can have different total capacitances. $D(n)$ is the number of distinct total capacitance values that can be made this way. If two different circuits have the same total capacitance, that value is counted only once.</p>
+
+<p><b>Example</b></p>
+<p>Take $n=3$ and capacitors of $\pu{60 \mu F}$ each. With up to 3 capacitors, $7$ distinct total capacitance values can be made. The picture shows one circuit for each value.</p>
+<div class="center"><img src="resources/images/0155_capacitors1.gif" class="dark_img" alt=""></div>
+<p>From top to bottom, the picture shows these 7 circuits. All values are in μF.</p>
+<ul>
+<li>3 capacitors in parallel: $60 + 60 + 60 = 180$.</li>
+<li>2 capacitors in parallel: $60 + 60 = 120$.</li>
+<li>2 capacitors in series, and that pair in parallel with a third capacitor: the series pair is 30, and $30 + 60 = 90$.</li>
+<li>1 capacitor alone: 60.</li>
+<li>1 capacitor in series with a parallel pair: the parallel pair is 120, and 60 in series with 120 gives 40, because $\dfrac{1}{60} + \dfrac{1}{120} = \dfrac{1}{40}$.</li>
+<li>2 capacitors in series: 30, because $\dfrac{1}{60} + \dfrac{1}{60} = \dfrac{1}{30}$.</li>
+<li>3 capacitors in series: 20, because $\dfrac{1}{60} + \dfrac{1}{60} + \dfrac{1}{60} = \dfrac{1}{20}$.</li>
+</ul>
+<p>So $D(3)=7$. The values 120, 60 and 30 use fewer than 3 capacitors. They are counted because "up to 3" includes circuits with 1 or 2 capacitors.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>The original problem gives $D(1)=1$, $D(2)=3$ and $D(3)=7$.</p>
+<ul>
+<li>$D(1)=1$: one capacitor gives one value, 60 in the example.</li>
+<li>$D(2)=3$: up to 2 capacitors give three values, 120, 60 and 30 in the example.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every circuit that can be built with the rules above from up to 18 identical capacitors. That means from 1 capacitor up to and including 18 capacitors.</li>
+<li>Count the distinct total capacitance values of those circuits. That count is $D(18)$, and it is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Capacitor</b>: an electronic part that stores electric charge. <b>Capacitance</b>: the number that says how much charge it stores. It is measured in farads (F).</li>
+<li>$\pu{60 \mu F}$: 60 microfarads. One microfarad is one millionth of a farad.</li>
+<li><b>In parallel</b>: connected side by side, so that both parts are joined to the same two points.</li>
+<li><b>In series</b>: connected end to end, one after the other.</li>
+<li><b>Sub-unit</b>: a group of connected capacitors that is used as one part of a larger circuit.</li>
+<li>$C_T$: the total capacitance of the connected parts. $C_1$ and $C_2$: the capacitances of the first part and the second part. The small lowered letters and digits are labels, not multiplications.</li>
+<li><b>Reciprocal</b>: 1 divided by a number. The reciprocal of 60 is $\dfrac{1}{60}$.</li>
+<li>$\cdots$: "and so on", for as many parts as are connected.</li>
+<li><b>Distinct</b>: different from each other.</li>
+<li>$D(n)$: the number of distinct total capacitance values that can be made with up to $n$ identical capacitors.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=155">Project Euler problem 155</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

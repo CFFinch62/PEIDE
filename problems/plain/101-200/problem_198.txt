@@ -1,0 +1,56 @@
+Problem 198: Ambiguous Numbers
+
+<p><b>The setup</b></p>
+<p>This problem is about fractions that approximate a number $x$, when the bottom number of the fraction is not allowed to be too large.</p>
+<p><b>Best approximation</b></p>
+<ul>
+<li>$x$ is the number being approximated.</li>
+<li>$d$ is a positive whole number called the <b>denominator bound</b>.</li>
+<li>A fraction $\frac r s$ has a top number $r$ (the numerator) and a bottom number $s$ (the denominator). Both are whole numbers and $s$ is at least 1. The fraction is in reduced form when $r$ and $s$ share no common factor larger than 1.</li>
+<li>The distance between a fraction and $x$ is the size of their difference, ignoring whether the fraction is above or below $x$.</li>
+</ul>
+<p>A fraction $\frac r s$ in reduced form with $s \le d$ is a <b>best approximation</b> to $x$ for the denominator bound $d$ when no fraction with a denominator of $d$ or less is closer to $x$. The original says the same thing the other way around: every fraction $\frac p q$ that is closer to $x$ than $\frac r s$ has $q \gt d$.</p>
+<p><b>Ambiguous numbers</b></p>
+<p>For most numbers $x$, every denominator bound has exactly one best approximation. There are exceptions. For some $x$ and some $d$, two different fractions are both best approximations. This happens when the two fractions are at exactly the same distance from $x$ and no fraction with a denominator of $d$ or less is closer.</p>
+<p>A number $x$ is called <b>ambiguous</b> when there is at least one denominator bound $d$ for which $x$ has two best approximations. The bound $d$ is not given. It can be any positive whole number. One such $d$ is enough to make $x$ ambiguous.</p>
+<p>The original states one fact about ambiguous numbers: every ambiguous number is rational. That means it can be written as a fraction of two whole numbers.</p>
+
+<p><b>Example</b></p>
+<p>Take $x = \frac 9 {40} = 0.225$ and the denominator bound 6.</p>
+<ul>
+<li>$\frac 1 4 = 0.25$. Its distance from $x$ is $0.25 - 0.225 = 0.025$.</li>
+<li>$\frac 1 5 = 0.2$. Its distance from $x$ is $0.225 - 0.2 = 0.025$.</li>
+</ul>
+<p>Both fractions are at the same distance from $x$. That distance is $\frac 1 {40}$. No fraction with a denominator from 1 to 6 is closer to $\frac 9 {40}$. So $\frac 1 4$ and $\frac 1 5$ are both best approximations to $\frac 9 {40}$ for the denominator bound 6. Therefore $\frac 9 {40}$ is an ambiguous number.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every number $x$ that follows both of these rules:
+<ul>
+<li>$x$ is larger than 0 and smaller than $\frac 1 {100}$. The values 0 and $\frac 1 {100}$ themselves are not included.</li>
+<li>$x$ is a fraction $\frac p q$ whose denominator $q$ is at most $10^8$, which is 100000000. Here $\frac p q$ is the reduced form of $x$.</li>
+</ul></li>
+<li>Count the numbers $x$ among them that are ambiguous. Each number is counted once, even when more than one denominator bound gives it two best approximations.</li>
+<li>That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Real number</b>: any number on the number line, including numbers that are not whole.</li>
+<li><b>Rational number</b>: a number that can be written as a fraction of two whole numbers.</li>
+<li><b>Numerator</b> and <b>denominator</b>: the top number and the bottom number of a fraction. In $\frac 9 {40}$ the numerator is 9 and the denominator is 40.</li>
+<li><b>Reduced form</b>: the fraction written with the smallest possible numbers. $\frac{18}{80}$ in reduced form is $\frac 9 {40}$.</li>
+<li><b>Denominator bound</b>: the largest denominator that is allowed.</li>
+<li><b>Uniquely determined</b>: there is exactly one.</li>
+<li>$s \le d$: $s$ is less than or equal to $d$. $q \gt d$: $q$ is larger than $d$.</li>
+<li>$0 \lt x \lt \frac 1 {100}$: $x$ is larger than 0 and smaller than $\frac 1 {100}$.</li>
+<li><b>Does not exceed</b>: is not larger than. "$q$ does not exceed $10^8$" means $q \le 10^8$.</li>
+<li>$10^8$: 1 followed by 8 zeros. In Python, <code>10**8</code>.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=198">Project Euler problem 198</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

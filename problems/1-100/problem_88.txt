@@ -13,21 +13,6 @@ Problem 88: Product-sum Numbers
 <p>What is the sum of all the minimal product-sum numbers for $2 \le k \le 12000$?</p>
 
 Hint:
-1. We need to find minimal product-sum numbers for k up to 12000
-2. Strategy:
-   - Generate factorizations
-   - Calculate product-sum numbers
-   - Track minimal values
-3. Implementation:
-   - Use recursive factorization
-   - Calculate sums and products
-   - Store minimal values
-4. Optimization:
-   - Use mathematical bounds
-   - Consider factorization patterns
-   - Store intermediate results
-5. Key points:
-   - Need to handle large k
-   - Consider all factorizations
-   - Track minimal values
-   - Use efficient factorization
+1. Check on the small cases: for k from 2 to 6 the total is 30, and for k from 2 to 12 it is 61.
+2. Any set of factors can be padded with 1s. The 1s change the sum but not the product. How many 1s does a set of factors need before its sum reaches its product?
+3. So it may be easier to start from products of numbers and work out which k each one serves, than to start from k.

@@ -104,7 +104,6 @@ Problem 13: Large Sum
 53503534226472524250874054075591789781264330331690<br></div>
 
 Hint:
-1. Read the numbers into a list
-2. Sum all the numbers
-3. Take the first 10 digits of the sum
-4. Consider using arbitrary-precision arithmetic
+1. Python whole numbers have no size limit, so 50-digit numbers can be added directly.
+2. The numbers are given as text, one per line. How do you turn each line into a number?
+3. The answer is the first 10 digits of the total, counted from the left. Do not round.

@@ -1,0 +1,43 @@
+Problem 29: Distinct Powers
+
+<p><b>The setup</b></p>
+<p>This problem uses two whole numbers, $a$ and $b$. Each one runs over a range of values.</p>
+<p>For every possible pair of $a$ and $b$, work out $a^b$. That is $a$ raised to the power $b$.</p>
+<p>Different pairs can give the same value. The problem asks how many different values there are.</p>
+
+<p><b>Example</b></p>
+<p>Let $a$ be 2, 3, 4 or 5, and let $b$ be 2, 3, 4 or 5. The original writes this as $2 \le a \le 5$ and $2 \le b \le 5$. There are 16 pairs:</p>
+$$\begin{array}{rrrr}
+2^2=4, &amp;2^3=8, &amp;2^4=16, &amp;2^5=32\\
+3^2=9, &amp;3^3=27, &amp;3^4=81, &amp;3^5=243\\
+4^2=16, &amp;4^3=64, &amp;4^4=256, &amp;4^5=1024\\
+5^2=25, &amp;5^3=125, &amp;5^4=625, &amp;5^5=3125
+\end{array}$$
+<p>The value 16 appears twice: $2^4 = 16$ and $4^2 = 16$. Every other value appears once.</p>
+<p>Sort the values from smallest to largest and keep each value only once. This leaves 15 different values:</p>
+$$4, 8, 9, 16, 25, 27, 32, 64, 81, 125, 243, 256, 625, 1024, 3125.$$
+<p>So for this small case the count is 15.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Let $a$ be every whole number from 2 to 100. Both 2 and 100 are included.</li>
+<li>Let $b$ be every whole number from 2 to 100. Both 2 and 100 are included.</li>
+<li>Work out $a^b$ for every pair of $a$ and $b$. There are 9801 pairs.</li>
+<li>Count how many different values there are. A value that appears more than once is counted once. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$a^b$: $a$ multiplied by itself, using $a$ a total of $b$ times. $2^4 = 2 \times 2 \times 2 \times 2 = 16$. In Python, <code>2**4</code> gives 16.</li>
+<li>$2 \le a \le 100$: $a$ is at least 2 and at most 100.</li>
+<li><b>Integer</b>: a whole number.</li>
+<li><b>Distinct</b>: different from each other. "15 distinct terms" means 15 different values.</li>
+<li><b>Sequence</b>: a list of numbers in a fixed order. <b>Term</b>: one number in the list.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=29">Project Euler problem 29</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: for 2 to 5 there are 15 different values.
+2. Different pairs can give the same value, for example 2^4 and 4^2. Each value is counted once.
+3. Python can work out even the largest of these powers exactly. How can you keep a collection that holds each value only once?

@@ -1,0 +1,42 @@
+Problem 35: Circular Primes
+
+<p><b>The setup</b></p>
+<p><b>Rotations of a number</b></p>
+<p>To rotate a number, move its first digit to the end. Rotating 197 gives 971. Rotating 971 gives 719. Rotating 719 gives 197 again.</p>
+<p>The rotations of a number are all the numbers you get this way, including the number you started with. A number with 3 digits has 3 rotations. A number with 1 digit has 1 rotation, which is the number itself.</p>
+<p><b>Circular primes</b></p>
+<p>A number is a <b>circular prime</b> when every one of its rotations is a prime. Because the number is one of its own rotations, it must be a prime itself.</p>
+
+<p><b>Example</b></p>
+<p>The rotations of 197 are 197, 971 and 719. All three are primes. So 197 is a circular prime.</p>
+<p>971 and 719 have the same three rotations, so they are circular primes too. Each one is a separate circular prime.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>There are exactly 13 circular primes below 100:</p>
+<p>$2, 3, 5, 7, 11, 13, 17, 31, 37, 71, 73, 79$, and $97$.</p>
+<ul>
+<li>The 1-digit primes 2, 3, 5 and 7 are included.</li>
+<li>11 is included. Both of its rotations are 11.</li>
+<li>13 and 31 are rotations of each other. Both are on the list, and each is counted.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find every circular prime that is less than 1000000 (one million). The largest number to test is 999999.</li>
+<li>Count them. The 13 circular primes below 100 are part of the count. That count is the answer.</li>
+</ol>
+<p>A rotation can start with the digit 0. For example, rotating 101 gives 011. The original problem does not say how to read such a rotation. This does not affect the answer: reading 011 as 11, or rejecting it, gives the same count.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11. The number 1 is not a prime.</li>
+<li><b>Rotation</b>: the result of moving digits from the front of a number to the back, keeping their order.</li>
+<li><b>Below one million</b>: less than 1000000.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=35">Project Euler problem 35</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: there are 13 circular primes below 100.
+2. How do you produce every rotation of a number's digits? Treating the number as text may help.
+3. You will ask 'is this prime?' a very large number of times. Is there a way to answer that question for every number below one million once, before you start?

@@ -1,0 +1,30 @@
+Problem 20: Factorial Digit Sum
+
+<p><b>The setup</b></p>
+<p>The symbol $n!$ is read "$n$ factorial". It means: multiply together all the whole numbers from $n$ down to 1. The original writes this as $n! = n \times (n - 1) \times \cdots \times 3 \times 2 \times 1$.</p>
+<p>The problem takes a factorial, writes out the result as an ordinary whole number, and adds up the digits of that number.</p>
+
+<p><b>Example</b></p>
+<p>$10! = 10 \times 9 \times \cdots \times 3 \times 2 \times 1 = 3628800$.</p>
+<p>The digits of 3628800 are 3, 6, 2, 8, 8, 0 and 0. The sum of the digits is $3 + 6 + 2 + 8 + 8 + 0 + 0 = 27$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Work out the number $100!$. That is all the whole numbers from 100 down to 1 multiplied together.</li>
+<li>Add up all the digits of that number. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$n!$: $n$ factorial. $5! = 5 \times 4 \times 3 \times 2 \times 1 = 120$. In Python, <code>math.factorial(5)</code> gives 120.</li>
+<li>$\cdots$: the pattern continues through all the numbers in between.</li>
+<li><b>Digit</b>: one of the single characters 0 to 9 that a number is written with.</li>
+<li><b>Sum</b>: the result of adding numbers together.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=20">Project Euler problem 20</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: 10! = 3628800, and its digits add up to 27.
+2. Python whole numbers have no size limit, so 100! can be calculated directly.
+3. How can a program look at the digits of a number one at a time?

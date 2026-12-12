@@ -1,0 +1,58 @@
+Problem 192: Best Approximations
+
+<p><b>The setup</b></p>
+<p>This problem is about finding the fraction that is closest to a given number, when the bottom number of the fraction is not allowed to be too large.</p>
+<ul>
+<li>$x$ is the number you want to approximate. It is given. It can be any number, not only a whole number.</li>
+<li>$d$ is a positive whole number called the <b>denominator bound</b>. It is given.</li>
+</ul>
+<p><b>The fractions that are allowed</b></p>
+<p>A fraction $\frac r s$ has a top number $r$ (the numerator) and a bottom number $s$ (the denominator). Both are whole numbers and $s$ is at least 1. A fraction is allowed when:</p>
+<ul>
+<li>It is in <b>reduced form</b>. This means $r$ and $s$ share no common factor larger than 1. For example, $\frac{18}{5}$ is in reduced form and $\frac{36}{10}$ is not.</li>
+<li>Its denominator is not larger than the bound: $s \le d$.</li>
+</ul>
+<p><b>Best approximation</b></p>
+<p>The distance between a fraction and $x$ is the size of their difference, ignoring whether the fraction is above or below $x$. It is written $|\frac r s - x|$.</p>
+<p>An allowed fraction $\frac r s$ is a <b>best approximation</b> to $x$ for the denominator bound $d$ when no fraction with a denominator of $d$ or less is closer to $x$. The original says the same thing the other way around: every fraction that is closer to $x$ than $\frac r s$ has a denominator larger than $d$.</p>
+<p>In this problem, $x$ is always the square root of a whole number that is not a perfect square. The original speaks of "the" best approximation to such an $x$ for a bound, as in the example below. There is exactly one for each bound, so each $n$ in the question gives one denominator.</p>
+
+<p><b>Example</b></p>
+<p>Take $x = \sqrt{13} = 3.605551\dots$</p>
+<ul>
+<li>For the denominator bound 20, the best approximation is $\frac{18}{5} = 3.6$. Its distance from $\sqrt{13}$ is $0.005551\dots$ No fraction with a denominator from 1 to 20 is closer.</li>
+<li>For the denominator bound 30, the best approximation is $\frac{101}{28} = 3.607142\dots$ Its distance from $\sqrt{13}$ is $0.001591\dots$ No fraction with a denominator from 1 to 30 is closer.</li>
+</ul>
+<p>The fraction $\frac{101}{28}$ is closer to $\sqrt{13}$ than $\frac{18}{5}$ is. It is not the answer for the bound 20, because its denominator 28 is larger than 20.</p>
+
+<p><b>What to find</b></p>
+<p>The denominator bound is fixed at $d = 10^{12}$, which is 1000000000000.</p>
+<ol>
+<li>Go through every whole number $n$ from 2 to 100000 (both 2 and 100000 are included). Skip every $n$ that is a perfect square, such as 4, 9 and 16. This leaves 99684 values of $n$.</li>
+<li>For each remaining $n$, find the best approximation to $\sqrt n$ for the denominator bound $10^{12}$.</li>
+<li>Take the denominator of that fraction. Use the fraction in reduced form.</li>
+<li>Add up all 99684 denominators. That total is the answer.</li>
+</ol>
+<p>Only the denominators are added. The numerators are not part of the answer.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Real number</b>: any number on the number line, including numbers that are not whole and numbers that cannot be written as a fraction, such as $\sqrt{13}$.</li>
+<li><b>Rational number</b>: a number that can be written as a fraction of two whole numbers.</li>
+<li><b>Numerator</b> and <b>denominator</b>: the top number and the bottom number of a fraction. In $\frac{18}{5}$ the numerator is 18 and the denominator is 5.</li>
+<li><b>Reduced form</b>: the fraction written with the smallest possible numbers. $\frac{36}{10}$ in reduced form is $\frac{18}{5}$.</li>
+<li>$\sqrt n$: the square root of $n$. It is the positive number that gives $n$ when multiplied by itself. In Python, <code>math.sqrt(n)</code>.</li>
+<li><b>Perfect square</b>: a whole number that is another whole number multiplied by itself. 4, 9, 16 and 25 are perfect squares. Their square roots are whole numbers.</li>
+<li>$|y|$: the absolute value of $y$. It is $y$ with any minus sign removed. $|-0.5| = 0.5$. In Python, <code>abs(y)</code>.</li>
+<li>$s \le d$: $s$ is less than or equal to $d$.</li>
+<li>$|\frac p q -x | \lt |\frac r s -x| \Rightarrow q \gt d$: the original's formula for the definition. Read it as: "if a fraction $\frac p q$ is closer to $x$ than $\frac r s$ is, then its denominator $q$ is larger than $d$". The arrow $\Rightarrow$ means "if the left side is true, then the right side is true".</li>
+<li>$10^{12}$: 1 followed by 12 zeros. In Python, <code>10**12</code>.</li>
+<li>$1 \lt n \le 100000$: $n$ is larger than 1 and at most 100000.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=192">Project Euler problem 192</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

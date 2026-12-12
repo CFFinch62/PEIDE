@@ -1,0 +1,47 @@
+Problem 22: Names Scores
+
+<p><b>The setup</b></p>
+<p>The data file <a href="https://projecteuler.net/resources/documents/0022_names.txt">names.txt</a> is a 46K text file. It contains over 5000 first names. To save it, right click the link and choose 'Save Link/Target As...'.</p>
+<p>The file is laid out like this:</p>
+<ul>
+<li>All the names are on one line.</li>
+<li>Each name is written in capital letters, A to Z only, inside double quotes.</li>
+<li>A comma separates each name from the next. The file contains no spaces and no line breaks.</li>
+<li>The file starts <code>"MARY","PATRICIA","LINDA"</code> and holds 5163 names. No name appears twice. The names are not in alphabetical order in the file.</li>
+</ul>
+<p>The problem defines three things for each name.</p>
+<ul>
+<li><b>Alphabetical value</b>: give each letter a number. A is 1, B is 2, C is 3, and so on up to Z, which is 26. Add up the numbers of all the letters in the name.</li>
+<li><b>Alphabetical position</b>: sort all the names into alphabetical order. The first name in the sorted list has position 1, the second has position 2, and so on.</li>
+<li><b>Name score</b>: the alphabetical value of the name multiplied by its alphabetical position.</li>
+</ul>
+
+<p><b>Example</b></p>
+<p>Take the name COLIN.</p>
+<ol>
+<li>The letters are C = 3, O = 15, L = 12, I = 9, N = 14. The alphabetical value is $3 + 15 + 12 + 9 + 14 = 53$.</li>
+<li>After sorting, COLIN is the 938th name in the list. Its alphabetical position is 938.</li>
+<li>The name score is $938 \times 53 = 49714$.</li>
+</ol>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Read all the names from the file.</li>
+<li>Sort them into alphabetical order.</li>
+<li>For every name, work out its name score: its alphabetical value multiplied by its position in the sorted list.</li>
+<li>Add up the name scores of all the names. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Alphabetical order</b>: the order used in a dictionary. Compare the first letters. The name with the earlier letter comes first. If the first letters are the same, compare the second letters, and so on. If one name is the start of another, the shorter name comes first: ANN comes before ANNA. In Python, <code>sorted(names)</code> puts a list of these names into this order.</li>
+<li>$\times$: multiplied by.</li>
+<li><b>938th</b>: at position 938, counting the first name as position 1.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=22">Project Euler problem 22</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the example: once the list is sorted, COLIN should be in position 938 and score 49714.
+2. The names in the file have quote marks around them. Remove these before sorting or scoring.
+3. How do you turn a letter into its place in the alphabet (A = 1, B = 2, and so on)?

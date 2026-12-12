@@ -7,21 +7,6 @@ $$\frac 1 8, \frac 1 7, \frac 1 6, \frac 1 5, \frac 1 4, \frac 2 7, \frac 1 3, \
 <p>By listing the set of reduced proper fractions for $d \le 1\,000\,000$ in ascending order of size, find the numerator of the fraction immediately to the left of $\dfrac 3 7$.</p>
 
 Hint:
-1. We need to find the largest fraction less than 3/7 with denominator ≤ 1,000,000
-2. Strategy:
-   - Don't need to generate all fractions
-   - Use properties of Farey sequences
-   - Focus on fractions close to 3/7
-3. Implementation:
-   - Consider fractions of form n/d where d ≤ 1,000,000
-   - Compare each fraction to 3/7
-   - Keep track of largest fraction less than 3/7
-4. Optimization:
-   - Use binary search approach
-   - Consider only denominators that could give close results
-   - Use properties of continued fractions
-5. Key points:
-   - Need reduced proper fractions
-   - Must be less than 3/7
-   - Want largest such fraction
-   - Consider mathematical properties of neighboring fractions
+1. Check on the small case: for d up to 8 the fraction just to the left of 3/7 is 2/5.
+2. You do not need to list all the fractions. For one denominator d, which numerator gives the fraction closest to 3/7 from below?
+3. Compare fractions using whole numbers: a/b is less than c/d exactly when a x d is less than c x b.

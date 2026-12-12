@@ -1,0 +1,25 @@
+Problem 7: 10 001st Prime
+
+<p><b>The setup</b></p>
+<p>Write the prime numbers in order, from smallest to largest. Number their positions 1, 2, 3, and so on. The smallest prime is 2, so 2 is the 1st prime.</p>
+
+<p><b>Example</b></p>
+<p>The first 6 primes are 2, 3, 5, 7, 11 and 13. The prime at position 6 is 13. So the 6th prime is 13.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find the prime at position 10001 in this list. That prime is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime number</b>, or <b>prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The number 1 is not a prime.</li>
+<li>$10\,001$st: the original writes the number 10001 (ten thousand and one) with a small gap after the thousands. The gap only makes the number easier to read. "$10\,001$st prime" means the prime at position 10001.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=7">Project Euler problem 7</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: the 6th prime should be 13.
+2. How can you decide whether one number is prime? Which possible divisors do you really need to try?
+3. You do not know in advance how large the answer is, so plan a method that can keep going until the count is reached.

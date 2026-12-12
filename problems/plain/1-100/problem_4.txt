@@ -1,0 +1,32 @@
+Problem 4: Largest Palindrome Product
+
+<p><b>The setup</b></p>
+<p>A palindromic number is a whole number whose digits read the same from left to right and from right to left. The original also calls it a palindrome. 9009 is a palindrome. 9019 is not.</p>
+<p>A 2-digit number is a whole number from 10 to 99. A 3-digit number is a whole number from 100 to 999.</p>
+<p>Choose two 3-digit numbers and multiply them together. The result is called their product. The product may or may not be a palindrome.</p>
+<p>Both numbers are free for you to choose. They may be two different numbers, or the same number used twice. Either reading gives the same answer.</p>
+
+<p><b>Example</b></p>
+<p>The original gives the result for 2-digit numbers. Of all the products of two 2-digit numbers, the largest one that is a palindrome is 9009. It comes from $91 \times 99 = 9009$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Look at every product of two 3-digit numbers. Each of the two numbers can be any whole number from 100 to 999 (both 100 and 999 are included).</li>
+<li>Keep only the products that are palindromes.</li>
+<li>Find the largest product you kept. That number is the answer.</li>
+</ol>
+<p>The answer is the palindrome itself. It is not the two numbers that were multiplied.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Product</b>: the result of multiplying numbers together.</li>
+<li>$\times$: multiplied by. In Python, <code>91 * 99</code> gives 9009.</li>
+<li><b>Palindrome made from the product</b>: the original's wording for a product that is a palindromic number.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=4">Project Euler problem 4</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: two 2-digit numbers should give 9009.
+2. How can a program test whether a number reads the same in both directions?
+3. There are fewer than a million pairs of 3-digit numbers. Is that too many to check them all?

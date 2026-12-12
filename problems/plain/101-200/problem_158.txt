@@ -1,0 +1,53 @@
+Problem 158: Lexicographical Neighbours
+
+<p><b>The setup</b></p>
+<p>The problem is about character strings made from the $26$ letters of the alphabet, a to z. In every string, all the letters are different. No letter is used twice.</p>
+<p>A letter "comes lexicographically after" another letter when it comes later in the alphabet. So b comes after a, and z comes after every other letter.</p>
+<p>For one string, do this:</p>
+<ol>
+<li>Go through the characters from left to right, starting with the second character. The first character has no neighbor to its left, so it is skipped.</li>
+<li>Compare each character with its neighbor to the left, the character just before it.</li>
+<li>Count the characters that come later in the alphabet than their neighbor to the left.</li>
+</ol>
+<p>The problem is interested in the strings for which this count is exactly 1.</p>
+
+<p><b>Example</b></p>
+<p>Three strings of length three:</p>
+<ul>
+<li>'abc': b comes after a, and c comes after b. The count is 2.</li>
+<li>'hat': a does not come after h. t comes after a. The count is 1.</li>
+<li>'zyx': y does not come after z, and x does not come after y. The count is 0.</li>
+</ul>
+<p>Of these three, only 'hat' has a count of exactly 1.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>Consider all strings of length $3$ made of three different letters. For exactly $10400$ of them the count is exactly 1.</p>
+
+<p><b>The function $p(n)$</b></p>
+<p>Let $n$ be the length of the strings. Because all letters in a string are different, $n$ is at most 26.</p>
+<p>$p(n)$ is the number of strings of $n$ different letters for which the count is exactly 1. From the known result above, $p(3) = 10400$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find $p(n)$ for every length $n$ from 1 to 26.</li>
+<li>Find the largest of those values. That largest value of $p(n)$ is the answer.</li>
+</ol>
+<p>The answer is the value of $p(n)$. It is not the length $n$.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Character string</b>: letters written one after another, such as 'hat'. The order matters: 'hat' and 'tah' are different strings.</li>
+<li><b>Length</b>: the number of characters in a string.</li>
+<li><b>Lexicographically after</b>: later in alphabetical order. In Python, <code>"t" &gt; "a"</code> gives <code>True</code>.</li>
+<li><b>Neighbor to the left</b>: the character just before a character in the string. In 'hat', the neighbor to the left of t is a. The original problem spells it "neighbour".</li>
+<li>$n \le 26$: $n$ is less than or equal to 26.</li>
+<li>$p(n)$: the number of strings of $n$ different letters in which exactly one character comes later in the alphabet than its neighbor to the left.</li>
+<li><b>Maximum</b>: the largest value.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=158">Project Euler problem 158</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

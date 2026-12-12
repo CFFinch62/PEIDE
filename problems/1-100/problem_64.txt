@@ -42,22 +42,6 @@ $\quad \quad \sqrt{13}=[3;(1,1,1,1,6)]$, period=$5$
 <p>How many continued fractions for $N \le 10\,000$ have an odd period?</p>
 
 Hint:
-1. We need to count how many square roots have odd period continued fractions
-2. Strategy:
-   - For each non-square number up to 10000:
-     - Calculate its continued fraction representation
-     - Find the period length
-     - Count those with odd periods
-3. Implementation:
-   - Implement the algorithm to find continued fraction expansion
-   - Detect when the sequence repeats to find the period
-   - Keep track of states to detect repetition
-4. Optimization:
-   - Skip perfect squares
-   - Use efficient method to detect repetition
-   - Store intermediate results to avoid recalculation
-5. Key points:
-   - Only consider irrational square roots
-   - Need to detect repeating sequences
-   - Period is the length of the repeating part
-   - Count only odd periods
+1. Reproduce the worked example for the square root of 23 by hand before you write code.
+2. Work with whole numbers only. Decimal numbers lose accuracy long before a long period is finished.
+3. In the worked example, each step is described by a few whole numbers. The pattern repeats when those numbers come back. Which numbers are they?

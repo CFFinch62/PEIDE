@@ -5,21 +5,6 @@ Problem 79: Passcode Derivation
 <p>Given that the three characters are always asked for in order, analyse the file so as to determine the shortest possible secret passcode of unknown length.</p>
 
 Hint:
-1. We need to find the shortest passcode that satisfies all login attempts
-2. Strategy:
-   - Analyze order of digits in each attempt
-   - Build dependency graph
-   - Find valid ordering of digits
-3. Implementation:
-   - Read and parse login attempts
-   - Create directed graph of digit order
-   - Find topological sort
-4. Optimization:
-   - Remove duplicate attempts
-   - Consider only used digits
-   - Use efficient graph representation
-5. Key points:
-   - Digits must appear in correct order
-   - Some digits may be unused
-   - Consider relative positions
-   - Need shortest valid solution
+1. Look at the file by eye first. It has only 50 short lines.
+2. Each line tells you which digits come before which. Collect those facts.
+3. Is there a digit that never has anything in front of it? What does that tell you?

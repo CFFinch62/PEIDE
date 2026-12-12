@@ -1,0 +1,119 @@
+Problem 109: Darts
+
+<p><b>The setup</b></p>
+<p>This problem is about the game of darts. A player throws darts at a round board. Each dart scores points that depend on where it lands. The problem asks in how many different ways a player can finish a game.</p>
+
+<p><b>The board</b></p>
+<div class="center">
+<img src="resources/images/0109.png" class="dark_img" alt=""><br></div>
+<p>The picture shows a round dart board.</p>
+<ul>
+<li>The board is cut into 20 equal sections, like 20 slices of a pie. Each section has a number from 1 to 20. The numbers are printed around the rim. Starting at the top and going clockwise they are 20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5.</li>
+<li>A thin red and green ring runs around the outer edge of the sections. This is the double ring.</li>
+<li>A second thin red and green ring runs around the board about halfway between the center and the double ring. This is the treble ring.</li>
+<li>The rest of each section is black or cream.</li>
+<li>At the center of the board are 2 circles, one inside the other. Together they are called the bull region, or bulls-eye. The outer one is a green ring, called the outer bull. The inner one is a red disc, called the inner bull.</li>
+</ul>
+
+<p><b>The score of one dart</b></p>
+<p>This text writes each scoring region as a letter followed by a number, as the original problem does.</p>
+<ul>
+<li><b>Single</b>, written S. A dart in the black or cream part of a section scores the number of that section. S1 to S20 score 1 to 20 points.</li>
+<li><b>Double</b>, written D. A dart in the double ring scores 2 times the number of that section. D1 to D20 score 2, 4, 6, and so on up to 40 points.</li>
+<li><b>Treble</b>, written T. A dart in the treble ring scores 3 times the number of that section. T1 to T20 score 3, 6, 9, and so on up to 60 points.</li>
+<li><b>Outer bull</b>. It scores 25 points. It counts as a single. This text writes it as S25.</li>
+<li><b>Inner bull</b>. It scores 50 points. It counts as a double, the double of 25. It is written D25.</li>
+<li>There is no treble of 25.</li>
+<li><b>Miss</b>. A dart that lands outside the double ring scores 0.</li>
+</ul>
+<p>That makes 62 scoring regions: 21 singles, 21 doubles and 20 trebles.</p>
+
+<p><b>The game</b></p>
+<p>There are many variations of the rules. The original problem describes the most popular game:</p>
+<ul>
+<li>Each player starts with a score of 301 or 501.</li>
+<li>A player throws 3 darts in a turn. The score of each dart is subtracted from that player's running total.</li>
+<li>The first player to bring their running total down to exactly 0 wins.</li>
+<li>The game is played "doubles out". The dart that brings the running total to 0 must be a double. The inner bull, D25, counts as a double.</li>
+<li>Any other dart that would bring the running total down to 1 or lower makes that set of 3 darts "bust".</li>
+</ul>
+
+<p><b>What a checkout is</b></p>
+<p>A <b>checkout</b> is a way to finish the game from the player's current score within one turn. It is made of 1, 2 or 3 darts, where:</p>
+<ul>
+<li>the scores of the darts add up to exactly the current score, and</li>
+<li>the last dart is a double.</li>
+</ul>
+<p>The highest score that has a checkout is 170. Its checkout is T20 T20 D25: two treble 20s and the inner bull, which is $60 + 60 + 50 = 170$.</p>
+
+<p><b>When two checkouts count as the same</b></p>
+<p>The problem counts distinct checkouts. These rules decide whether two checkouts are the same or different:</p>
+<ol>
+<li>The last dart matters. Two checkouts that finish on different doubles are <b>different</b>. D1 D2 is different from D2 D1.</li>
+<li>The order of the darts before the last dart does not matter. S1 T1 D1 is the <b>same</b> checkout as T1 S1 D1. It is counted once.</li>
+<li>Misses are not counted. D3 is the <b>same</b> checkout as 0 D3 and as 0 0 D3. It is counted once. So a checkout is written with only its scoring darts.</li>
+<li>The region matters, not only the points. S2 and D1 both score 2 points, but they are different regions. S2 S2 D1 is different from D1 S2 D1. In the same way, S3 and T1 both score 3 points, and S1 S3 D1 is different from S1 T1 D1.</li>
+</ol>
+
+<p><b>Example</b></p>
+<p>There are exactly 11 distinct ways to checkout on a score of 6. Each row of this table is one checkout. The last entry in each row is the final dart.</p>
+<div class="center monospace">
+<table class="center">
+<tr>
+<td>     </td>
+<td>     </td>
+<td>     </td>
+</tr>
+<tr><td>D3</td><td></td><td></td></tr>
+<tr><td>D1</td><td>D2</td><td></td></tr>
+<tr><td>S2</td><td>D2</td><td></td></tr>
+<tr><td>D2</td><td>D1</td><td></td></tr>
+<tr><td>S4</td><td>D1</td><td></td></tr>
+<tr><td>S1</td><td>S1</td><td>D2</td></tr>
+<tr><td>S1</td><td>T1</td><td>D1</td></tr>
+<tr><td>S1</td><td>S3</td><td>D1</td></tr>
+<tr><td>D1</td><td>D1</td><td>D1</td></tr>
+<tr><td>D1</td><td>S2</td><td>D1</td></tr>
+<tr><td>S2</td><td>S2</td><td>D1</td></tr>
+</table>
+</div>
+<p>In words, the 11 checkouts are:</p>
+<ul>
+<li>1 dart: D3.</li>
+<li>2 darts finishing on D2: D1 D2 and S2 D2.</li>
+<li>2 darts finishing on D1: D2 D1 and S4 D1.</li>
+<li>3 darts finishing on D2: S1 S1 D2.</li>
+<li>3 darts finishing on D1: S1 T1 D1, S1 S3 D1, D1 D1 D1, D1 S2 D1 and S2 S2 D1.</li>
+</ul>
+
+<p><b>A known result you can test against</b></p>
+<p>Counting every score that has a checkout, there are exactly 42336 distinct checkouts in total. The smallest score with a checkout is 2, and the largest is 170.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take every score less than 100. The largest score included is 99. The score 100 is not included.</li>
+<li>For each of those scores, count the distinct checkouts, using the 4 rules above.</li>
+<li>Add up those counts. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>S, D, T</b>: single, double and treble. S7 scores 7, D7 scores 14 and T7 scores 21.</li>
+<li><b>Treble</b>: triple, 3 times.</li>
+<li><b>D25</b>: the inner bull, worth 50 points. The original problem also calls it the double bull or the double bulls-eye.</li>
+<li><b>S25</b>: the outer bull, worth 25 points. The original problem does not use this label. This text uses it to match the other labels.</li>
+<li><b>Concentric circles</b>: circles that share the same center, one inside the other.</li>
+<li><b>Running total</b>: the player's current score, after subtracting every dart thrown so far.</li>
+<li><b>Doubles out</b>: the rule that the final dart must land on a double.</li>
+<li><b>Bust</b>: the original problem's word for a set of 3 darts that breaks the doubles out rule.</li>
+<li><b>Checkout</b>: a way to finish the game from the current score.</li>
+<li><b>Distinct</b>: different from each other, under the 4 rules above.</li>
+<li><b>0</b>: in "0 D3", the 0 stands for a dart that missed.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=109">Project Euler problem 109</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

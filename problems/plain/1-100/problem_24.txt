@@ -1,0 +1,37 @@
+Problem 24: Lexicographic Permutations
+
+<p><b>The setup</b></p>
+<p>A <b>permutation</b> is one way of putting a group of objects in a row. Every object is used exactly once. Here the objects are digits. For example, 3124 is one permutation of the digits 1, 2, 3 and 4.</p>
+<p><b>Lexicographic order</b> is a fixed way of listing all the permutations of the same digits. To decide which of two permutations comes first:</p>
+<ol>
+<li>Compare their first digits. The permutation with the smaller first digit comes first.</li>
+<li>If the first digits are the same, compare the second digits in the same way.</li>
+<li>Keep moving one digit to the right until the two permutations differ.</li>
+</ol>
+<p>This is the same order you get by reading each permutation as a number and sorting from smallest to largest. It is also the order a dictionary uses for words. The original problem says "numerically or alphabetically" for this reason.</p>
+
+<p><b>Example</b></p>
+<p>The digits 0, 1 and 2 have 6 permutations. In lexicographic order they are:</p>
+<p class="center">012   021   102   120   201   210</p>
+<p>So 012 is the 1st permutation, 021 is the 2nd, and 210 is the 6th.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take the 10 digits 0, 1, 2, 3, 4, 5, 6, 7, 8 and 9. Each permutation uses every one of these digits exactly once, so each permutation is 10 digits long.</li>
+<li>Put all the permutations in lexicographic order. The 1st permutation in this order is 0123456789.</li>
+<li>Find the permutation at position 1000000 (the millionth), counting the 1st permutation as position 1. That permutation, written as its 10 digits in order, is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Permutation</b>: an arrangement of objects in a row, where the order matters. 012 and 021 are different permutations of the same digits.</li>
+<li><b>Lexicographic</b>: in dictionary order.</li>
+<li><b>Millionth</b>: at position 1000000, when the first position is number 1.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=24">Project Euler problem 24</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: the permutations of 0, 1, 2 in order are 012, 021, 102, 120, 201, 210.
+2. Counting starts at 1: the 1st permutation is 0123456789.
+3. How many permutations start with 0? What does that tell you about the first digit of the millionth one?

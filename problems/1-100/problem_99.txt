@@ -6,22 +6,6 @@ Problem 99: Largest Exponential
 <p class="smaller">NOTE: The first two lines in the file represent the numbers in the example given above.</p>
 
 Hint:
-1. We need to compare very large numbers
-2. Strategy:
-   - Use logarithms for comparison
-   - Compare exponents * log(base)
-   - Find maximum value
-3. Implementation:
-   - Read base/exp pairs
-   - Calculate logarithms
-   - Compare values
-   - Track maximum
-4. Optimization:
-   - Use natural logarithms
-   - Avoid direct computation
-   - Process line by line
-5. Key points:
-   - Large number comparison
-   - Logarithmic transformation
-   - Line number tracking
-   - Precision handling
+1. Check on the example: 632382^518061 is larger than 519432^525806.
+2. Each of these numbers has over three million digits. Working them all out exactly is slow. You only need to know which is largest.
+3. Is there a function that turns a power into a multiplication and still keeps larger numbers larger?

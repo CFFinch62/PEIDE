@@ -1,0 +1,88 @@
+Problem 159: Digital Root Sums of Factorisations
+
+<p><b>The setup</b></p>
+<p>This problem defines four things, one after the other: a factorisation, a digital root, a Digital Root Sum, and the function $\operatorname{mdrs}(n)$.</p>
+
+<p><b>Factorisations of a number</b></p>
+<p>A <b>factorisation</b> of a whole number $n$ is a way of writing $n$ as whole numbers multiplied together. The numbers that are multiplied are called <b>factors</b>. These rules apply:</p>
+<ul>
+<li>Every factor is 2 or larger. Multiplication by one is not included.</li>
+<li>The same factor may be used more than once, as in $2 \times 2 \times 6$.</li>
+<li>The order of the factors does not matter. $3 \times 8$ and $8 \times 3$ are the same factorisation.</li>
+<li>The number $n$ on its own counts as a factorisation with one factor.</li>
+</ul>
+<p>For instance, $24$ can be factored in $7$ distinct ways:</p>
+$$\begin{align}
+24 &amp;= 2 \times 2 \times 2 \times 3\\
+24 &amp;= 2 \times 3 \times 4\\
+24 &amp;= 2 \times 2 \times 6\\
+24 &amp;= 4 \times 6\\
+24 &amp;= 3 \times 8\\
+24 &amp;= 2 \times 12\\
+24 &amp;= 24
+\end{align}$$
+<p>A prime number has only one factorisation, which is the number on its own. A composite number has more than one.</p>
+
+<p><b>The digital root of a number</b></p>
+<p>To find the <b>digital root</b> of a number written in base $10$:</p>
+<ol>
+<li>Add together the digits of the number.</li>
+<li>If the result is $10$ or more, add together the digits of the result.</li>
+<li>Repeat until the result is less than $10$. That last result is the digital root.</li>
+</ol>
+<p>For example, the digital root of $467$ is $8$: the digits give $4 + 6 + 7 = 17$, and then $1 + 7 = 8$.</p>
+<p>A number that is already less than $10$ is its own digital root.</p>
+
+<p><b>The Digital Root Sum of a factorisation</b></p>
+<p>Take one factorisation. Find the digital root of each of its factors. Add those digital roots together. The total is the <b>Digital Root Sum</b>, or DRS, of that factorisation.</p>
+
+<p><b>The function $\operatorname{mdrs}(n)$</b></p>
+<p>Different factorisations of the same number can have different Digital Root Sums. $\operatorname{mdrs}(n)$ is the maximum Digital Root Sum of $n$. That is the largest DRS among all the factorisations of $n$.</p>
+
+<p><b>Example</b></p>
+<p>This chart from the original problem shows the DRS of every factorisation of $24$:</p>
+<table class="grid center">
+<tr><th>Factorisation</th><th>Digital Root Sum</th></tr>
+<tr><td>$2 \times 2 \times 2 \times 3$</td><td>$9$</td></tr>
+<tr><td>$2 \times 3 \times 4$</td><td>$9$</td></tr>
+<tr><td>$2 \times 2 \times 6$</td><td>$10$</td></tr>
+<tr><td>$4 \times 6$</td><td>$10$</td></tr>
+<tr><td>$3 \times 8$</td><td>$11$</td></tr>
+<tr><td>$2 \times 12$</td><td>$5$</td></tr>
+<tr><td>$24$</td><td>$6$</td></tr>
+</table>
+<p>Three of the rows worked out:</p>
+<ul>
+<li>$3 \times 8$: the digital roots are 3 and 8, and $3 + 8 = 11$.</li>
+<li>$2 \times 12$: the digital root of 2 is 2. The digital root of 12 is $1 + 2 = 3$. And $2 + 3 = 5$.</li>
+<li>$24$ on its own: the digital root of 24 is $2 + 4 = 6$.</li>
+</ul>
+<p>The largest value in the chart is $11$. So the maximum Digital Root Sum of $24$ is $11$, and $\operatorname{mdrs}(24)=11$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For every whole number $n$ from 2 to 999,999, find $\operatorname{mdrs}(n)$. Both 2 and 999,999 are included. The numbers 1 and 1,000,000 are not included.</li>
+<li>Add up all those values of $\operatorname{mdrs}(n)$. That total is the answer.</li>
+</ol>
+<p>The range contains prime numbers as well as composite numbers. For a prime number $n$, the only factorisation is $n$ on its own, so $\operatorname{mdrs}(n)$ is the digital root of $n$.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime number</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. <b>Composite number</b>: a whole number larger than 1 that is not prime.</li>
+<li><b>Factor</b>: one of the numbers that are multiplied together in a factorisation.</li>
+<li><b>Factored</b>: written as a factorisation.</li>
+<li><b>Distinct</b>: different from each other.</li>
+<li><b>Base 10</b>: the usual way of writing numbers, with the digits 0 to 9.</li>
+<li><b>Digital root</b>: the single digit that is left after adding the digits of a number again and again.</li>
+<li><b>DRS</b>: Digital Root Sum. The sum of the digital roots of the factors of one factorisation.</li>
+<li>$\operatorname{mdrs}(n)$: the maximum (largest) Digital Root Sum over all factorisations of $n$.</li>
+<li>$\sum \operatorname{mdrs}(n)$: "add up the values of $\operatorname{mdrs}(n)$", one for each $n$ in the range.</li>
+<li>$1 \lt n \lt 1\,000\,000$: $n$ is greater than 1 and less than 1,000,000. Neither end is included.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=159">Project Euler problem 159</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

@@ -1,0 +1,30 @@
+Problem 5: Smallest Multiple
+
+<p><b>The setup</b></p>
+<p>One whole number "can be divided by" another when the division leaves remainder 0. The original also calls this "evenly divisible".</p>
+<p>The problem gives a range of whole numbers. It asks about positive whole numbers that can be divided by every number in that range, with remainder 0 each time. More than one number passes this test. The problem asks for the smallest one.</p>
+
+<p><b>Example</b></p>
+<p>The range is 1 to 10. The number 2520 can be divided by each of 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10 with remainder 0. Two of those divisions are $2520 \div 7 = 360$ and $2520 \div 8 = 315$, each with nothing left over.</p>
+<p>No positive whole number smaller than 2520 passes all 10 of these divisions. So for the range 1 to 10, the smallest number is 2520.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>The range is now 1 to 20 (both 1 and 20 are included). That is 20 numbers.</li>
+<li>Find the smallest positive whole number that can be divided by every one of those 20 numbers with remainder 0. That number is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Remainder</b>: what is left over when one whole number is divided by another. 17 divided by 5 is 3 with remainder 2. In Python, <code>17 % 5</code> gives 2.</li>
+<li><b>Evenly divisible</b>: divisible with no remainder. It does not mean that the result is an even number.</li>
+<li><b>Positive</b>: larger than 0. The number 0 is not a candidate for the answer.</li>
+<li><b>Multiple</b>: the title calls the answer the "smallest multiple". A number that can be divided by 7 with remainder 0 is called a multiple of 7.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=5">Project Euler problem 5</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: for 1 to 10 the answer is 2520.
+2. Multiplying all the numbers from 1 to 20 together gives a number that works, but it is far from the smallest. Why is it larger than it needs to be?
+3. If a number can be divided by 16, which smaller numbers does that already take care of?

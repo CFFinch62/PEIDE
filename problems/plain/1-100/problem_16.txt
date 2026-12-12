@@ -1,0 +1,28 @@
+Problem 16: Power Digit Sum
+
+<p><b>The setup</b></p>
+<p>Take a power of 2 and write out the result as an ordinary whole number. Then add up the digits of that number. This total is called the sum of the digits.</p>
+
+<p><b>Example</b></p>
+<p>$2^{15} = 32768$. Its digits are 3, 2, 7, 6 and 8. The sum of its digits is $3 + 2 + 7 + 6 + 8 = 26$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Work out the number $2^{1000}$.</li>
+<li>Add up all the digits of that number. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$2^{15}$: 2 raised to the power 15. It is 2 multiplied by itself, using 2 a total of 15 times. In Python, <code>2 ** 15</code> gives 32768.</li>
+<li>$2^{1000}$: the same, using 2 a total of 1000 times.</li>
+<li><b>Digit</b>: one of the single characters 0 to 9 that a number is written with.</li>
+<li><b>Sum</b>: the result of adding numbers together.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=16">Project Euler problem 16</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: 2^15 = 32768, and its digits add up to 26.
+2. Python whole numbers have no size limit, so 2^1000 can be calculated directly.
+3. How can a program look at the digits of a number one at a time?

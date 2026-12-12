@@ -5,21 +5,6 @@ Problem 94: Almost Equilateral Triangles
 <p>Find the sum of the perimeters of all <dfn>almost equilateral triangles</dfn> with integral side lengths and area and whose perimeters do not exceed one billion ($1\,000\,000\,000$).</p>
 
 Hint:
-1. We need to find almost equilateral triangles
-2. Strategy:
-   - Generate Heronian triangles
-   - Check almost equilateral condition
-   - Sum perimeters under limit
-3. Implementation:
-   - Triangle generator
-   - Area calculator
-   - Perimeter checker
-4. Optimization:
-   - Use parametric formulas
-   - Skip non-integral areas
-   - Efficient perimeter calculation
-5. Key points:
-   - Two sides equal
-   - Third side differs by 1
-   - Integral area required
-   - Perimeter limit: 1 billion
+1. Check on the example: the triangle 5, 5, 6 has area 12.
+2. Decimal numbers are not exact enough to decide whether a large area is a whole number. Use a test that stays with whole numbers.
+3. List the first few triangles that qualify and look at how fast they grow.

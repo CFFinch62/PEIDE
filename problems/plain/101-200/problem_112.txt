@@ -1,0 +1,49 @@
+Problem 112: Bouncy Numbers
+
+<p><b>The setup</b></p>
+<p>This problem sorts positive whole numbers into three kinds by looking at their digits from left to right.</p>
+<ul>
+<li>A number is <b>increasing</b> when no digit is smaller than the digit to its left. The digits never go down. Equal neighbors are allowed. Example: 134468.</li>
+<li>A number is <b>decreasing</b> when no digit is larger than the digit to its left. The digits never go up. Equal neighbors are allowed. Example: 66420.</li>
+<li>A number is <b>bouncy</b> when it is neither increasing nor decreasing. Somewhere its digits go up, and somewhere they go down. Example: 155349.</li>
+</ul>
+<p>A number can be both increasing and decreasing. This happens when all its digits are the same, as in 7777, or when it has only 1 digit. Such a number is not bouncy.</p>
+
+<p><b>The proportion of bouncy numbers</b></p>
+<p>Pick a positive whole number $n$. Count the bouncy numbers from 1 to $n$ (both 1 and $n$ are included). Divide that count by $n$. The result is the proportion of bouncy numbers for $n$. It is usually given as a percentage.</p>
+<p>The number $n$ is not given. You search for it.</p>
+
+<p><b>Example</b></p>
+<p>The number 155349 is bouncy. Reading from left to right, the digits go up from 1 to 5, stay at 5, go down to 3, then go up to 4 and to 9. They go both up and down.</p>
+<p><b>A known result you can test against</b></p>
+<ul>
+<li>There are no bouncy numbers below 100. The smallest bouncy number is 101.</li>
+<li>There are 525 bouncy numbers below 1000. That is just over half of them.</li>
+<li>The smallest $n$ for which the proportion of bouncy numbers reaches 50% is 538. There are 269 bouncy numbers from 1 to 538, and 269 is exactly half of 538.</li>
+<li>Bouncy numbers become more common as numbers get larger. For $n = 21780$ the proportion of bouncy numbers is exactly 90%. There are 19602 bouncy numbers from 1 to 21780. No smaller $n$ gives exactly 90%.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For each positive whole number $n$, count the bouncy numbers from 1 to $n$ (both included).</li>
+<li>Find the smallest $n$ for which that count is exactly 99% of $n$. This means the count divided by $n$ equals exactly $\dfrac{99}{100}$.</li>
+<li>That value of $n$ is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Positive integer</b>: a whole number that is 1 or larger.</li>
+<li><b>Digit</b>: one of the characters 0 to 9 that a number is written with.</li>
+<li><b>"No digit is exceeded by the digit to its left"</b>: the original problem's wording for increasing. It means every digit is at least as large as the digit before it.</li>
+<li><b>"No digit is exceeded by the digit to its right"</b>: the original problem's wording for decreasing. It means every digit is at least as large as the digit after it.</li>
+<li><b>Proportion</b>: a part divided by the whole. 269 out of 538 is a proportion of 0.5, which is 50%.</li>
+<li><b>%</b>: percent, meaning "out of 100". 99% is $\dfrac{99}{100}$.</li>
+<li><b>Least number</b>: the smallest number.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=112">Project Euler problem 112</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

@@ -1,0 +1,47 @@
+Problem 145: Reversible Numbers
+
+<p><b>The setup</b></p>
+<p>Take a positive whole number $n$. Do this calculation:</p>
+<ol>
+<li>Write the digits of $n$ in the opposite order. This new number is called $\operatorname{reverse}(n)$.</li>
+<li>Add the two numbers: $n + \operatorname{reverse}(n)$.</li>
+<li>Look at every digit of that sum.</li>
+</ol>
+<p>If every digit of the sum is odd (1, 3, 5, 7 or 9), then $n$ is called <b>reversible</b>. If at least one digit of the sum is even (0, 2, 4, 6 or 8), then $n$ is not reversible.</p>
+<p>There is one more rule. Neither $n$ nor $\operatorname{reverse}(n)$ may start with the digit 0. A number that ends in 0 would have a reverse that starts with 0. So a number that ends in 0 is never reversible.</p>
+
+<p><b>Example</b></p>
+<ul>
+<li>$n = 36$: $\operatorname{reverse}(36) = 63$, and $36 + 63 = 99$. The digits of the sum are 9 and 9. Both are odd. So 36 is reversible.</li>
+<li>$n = 409$: $\operatorname{reverse}(409) = 904$, and $409 + 904 = 1313$. The digits of the sum are 1, 3, 1 and 3. All are odd. So 409 is reversible.</li>
+<li>$n = 63$ gives the same sum as 36, and $n = 904$ gives the same sum as 409. So 63 and 904 are reversible too.</li>
+<li>$n = 15$: $15 + 51 = 66$. The digit 6 is even. So 15 is not reversible.</li>
+</ul>
+<p>The numbers 36, 63, 409 and 904 are four separate reversible numbers. A number and its reverse are each counted.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>There are exactly $120$ reversible numbers below one-thousand. That means among the numbers from 1 to 999.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Check every whole number $n$ from 1 up to 999,999,999. This is every positive whole number below one-billion ($10^9$). One-billion itself is not included.</li>
+<li>Count how many of them are reversible. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$\operatorname{reverse}(n)$: the number made by writing the digits of $n$ backward. $\operatorname{reverse}(409) = 904$. In Python, <code>int(str(409)[::-1])</code> gives 904.</li>
+<li>$[n + \operatorname{reverse}(n)]$: the square brackets in the original problem only group the sum. They mean the same as ordinary brackets.</li>
+<li><b>Odd digit</b>: one of 1, 3, 5, 7, 9. <b>Even digit</b>: one of 0, 2, 4, 6, 8.</li>
+<li><b>Decimal digits</b>: the digits of a number written the usual way, in base 10.</li>
+<li><b>Leading zero</b>: a 0 at the front of a number, as in 063. The problem does not allow leading zeroes.</li>
+<li>$10^9$: 10 multiplied by itself 9 times, which is 1,000,000,000. In Python, <code>10**9</code>.</li>
+<li><b>Below</b>: less than. "Below one-thousand" means 999 or less.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=145">Project Euler problem 145</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

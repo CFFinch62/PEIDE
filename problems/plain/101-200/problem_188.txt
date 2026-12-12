@@ -1,0 +1,53 @@
+Problem 188: Hyperexponentiation
+
+<p><b>The setup</b></p>
+<p>This problem defines an operation on two numbers $a$ and $b$. It is called <b>hyperexponentiation</b> or <b>tetration</b>. It is written $a\mathbin{\uparrow \uparrow}b$. Another way to write the same thing is $^b a$. The number $b$ must be a positive whole number.</p>
+<p>The operation is defined by two rules:</p>
+<ul>
+<li>$a \mathbin{\uparrow \uparrow} 1 = a$</li>
+<li>$a \mathbin{\uparrow \uparrow} (k+1) = a^{(a \mathbin{\uparrow \uparrow} k)}$</li>
+</ul>
+<p>The second rule says: to get the next value, raise $a$ to the power of the value you already have. The value you already have goes in the exponent. The base is always $a$.</p>
+<p>Applying the rules one step at a time gives:</p>
+<ul>
+<li>$a \mathbin{\uparrow \uparrow} 1 = a$</li>
+<li>$a \mathbin{\uparrow \uparrow} 2 = a^a$</li>
+<li>$a \mathbin{\uparrow \uparrow} 3 = a^{(a^a)}$</li>
+<li>$a \mathbin{\uparrow \uparrow} 4 = a^{(a^{(a^a)})}$</li>
+</ul>
+<p>So $a \mathbin{\uparrow \uparrow} b$ is a tower of powers that contains $b$ copies of $a$. The tower is worked out from the top down.</p>
+
+<p><b>Example</b></p>
+<p>Take $a = 3$.</p>
+<ul>
+<li>$3 \mathbin{\uparrow \uparrow} 1 = 3$</li>
+<li>$3 \mathbin{\uparrow \uparrow} 2 = 3^3 = 27$</li>
+<li>$3 \mathbin{\uparrow \uparrow} 3 = 3^{27} = 7625597484987$</li>
+<li>$3 \mathbin{\uparrow \uparrow} 4 = 3^{7625597484987}$. This is roughly $10^{3.6383346400240996 \cdot 10^{12}}$. Written out, it has 3638334640025 digits.</li>
+</ul>
+<p>Note the order in the third line. It is 3 raised to the power 27. It is not 27 raised to the power 3, which would be 19683.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Use $a = 1777$ and $b = 1855$. The number $1777 \mathbin{\uparrow \uparrow} 1855$ is a tower of powers that contains 1855 copies of 1777.</li>
+<li>Find the last 8 digits of that number. These are the 8 digits at the right-hand end when the number is written out in full.</li>
+<li>Those 8 digits are the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$x^y$: $x$ raised to the power $y$. $x$ is the base and $y$ is the exponent. $3^3 = 3 \times 3 \times 3 = 27$. In Python, <code>3**3</code>.</li>
+<li>$a\mathbin{\uparrow \uparrow}b$: the hyperexponentiation of $a$ by $b$, as defined above. The two arrows are one symbol.</li>
+<li>$^b a$: a second way to write $a\mathbin{\uparrow \uparrow}b$. The small raised $b$ is in front of the $a$.</li>
+<li><b>Recursively defined</b>: each value is defined by using the value before it. Here, $a \mathbin{\uparrow \uparrow} (k+1)$ is defined by using $a \mathbin{\uparrow \uparrow} k$.</li>
+<li><b>Positive integer</b>: a whole number that is 1 or larger.</li>
+<li>$3.6383346400240996 \cdot 10^{12}$: the raised dot means multiply. $10^{12}$ is 1 followed by 12 zeros.</li>
+<li><b>Last 8 digits</b>: the same as the remainder when the number is divided by 100000000. For example, the last 8 digits of 7625597484987 are 97484987. In Python, <code>7625597484987 % 10**8</code> gives 97484987.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=188">Project Euler problem 188</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

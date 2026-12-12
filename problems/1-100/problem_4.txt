@@ -4,6 +4,6 @@ Problem 4: Largest Palindrome Product
 <p>Find the largest palindrome made from the product of two $3$-digit numbers.</p>
 
 Hint:
-1. Consider all possible products of two 3-digit numbers
-2. Check if each product is a palindrome
-3. Keep track of the largest palindrome found
+1. Check on the small case: two 2-digit numbers should give 9009.
+2. How can a program test whether a number reads the same in both directions?
+3. There are fewer than a million pairs of 3-digit numbers. Is that too many to check them all?

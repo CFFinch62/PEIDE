@@ -1,0 +1,142 @@
+Problem 148: Exploring Pascal's Triangle
+
+<p><b>The setup</b></p>
+<p>Pascal's triangle is a triangle of whole numbers. It is built row by row:</p>
+<ul>
+<li>The first row has 1 entry, and that entry is 1.</li>
+<li>Each new row has one more entry than the row above it.</li>
+<li>The first entry and the last entry of every row are 1.</li>
+<li>Every other entry is the sum of the two entries just above it: the one above to the left and the one above to the right.</li>
+</ul>
+<p>Rows are counted from the top, starting at 1. So the first row has 1 entry, the second row has 2 entries, and row number $k$ has $k$ entries.</p>
+<p>These are the first seven rows:</p>
+
+<table align="center"><tr>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$1$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+</tr><tr>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$1$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$1$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+</tr><tr>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$1$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$2$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$1$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+</tr><tr>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$1$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$3$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$3$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$1$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+</tr><tr>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$1$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$4$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$6$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$4$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$1$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15"></td>
+</tr><tr>
+<td align="center" width="15"></td>
+<td align="center" width="15">$1$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$5$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$10$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$10$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$5$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$1$</td>
+<td align="center" width="15"></td>
+</tr><tr>
+<td align="center" width="15">$1$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$6$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$15$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$20$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$15$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$6$</td>
+<td align="center" width="15"></td>
+<td align="center" width="15">$1$</td>
+</tr></table>
+
+<p>For example, in the seventh row the entry 15 is the sum of 5 and 10 from the sixth row.</p>
+<p>The problem asks about entries that are not divisible by $7$. Every entry of the triangle is looked at separately. If the same value appears in several places, each place counts.</p>
+
+<p><b>Example</b></p>
+<p>The first seven rows have $1 + 2 + 3 + 4 + 5 + 6 + 7 = 28$ entries. None of them is divisible by $7$. So all 28 entries are "not divisible by $7$".</p>
+<p>The eighth row is 1, 7, 21, 35, 35, 21, 7, 1. Its 6 middle entries are divisible by $7$. Its two 1s are not. So the eighth row adds 2 to the count of entries that are not divisible by $7$.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>The first one hundred rows have $5050$ entries in total. Of those, $2361$ are not divisible by $7$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take the first one billion ($10^9$) rows of Pascal's triangle. These are the rows with 1 entry, 2 entries, 3 entries, and so on, up to the row with 1,000,000,000 entries.</li>
+<li>Count the entries in those rows that are <i>not</i> divisible by $7$. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Entry</b>: one number in the triangle.</li>
+<li><b>Divisible by 7</b>: can be divided by 7 with nothing left over. 21 is divisible by 7, because 3 times 7 is 21. 20 is not. In Python, <code>20 % 7</code> gives 6, which is not 0, so 20 is not divisible by 7.</li>
+<li>$10^9$: 10 multiplied by itself 9 times, which is 1,000,000,000 (one billion). In Python, <code>10**9</code>.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=148">Project Euler problem 148</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

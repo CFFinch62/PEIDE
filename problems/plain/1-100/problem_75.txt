@@ -1,0 +1,58 @@
+Problem 75: Singular Integer Right Triangles
+
+<p><b>The setup</b></p>
+<p>You have a piece of wire. Its length is $L$ centimeters, where $L$ is a positive whole number. You bend the wire into a triangle, using all of the wire. So the 3 sides of the triangle add up to exactly $L$.</p>
+<p>The triangle must be an <b>integer sided right angle triangle</b>. That means both of these are true:</p>
+<ul>
+<li>Each of the 3 sides is a whole number of centimeters.</li>
+<li>One corner of the triangle is a right angle (90 degrees). For side lengths $a$, $b$ and $c$, where $c$ is the longest side, this is the same as saying $a \times a + b \times b = c \times c$.</li>
+</ul>
+<p>The original writes a triangle as its 3 side lengths in brackets, for example $(3,4,5)$. This one is a right angle triangle because $3 \times 3 + 4 \times 4 = 25$ and $5 \times 5 = 25$. It uses a wire of length $3 + 4 + 5 = 12$.</p>
+<p>Two triangles are the same triangle when they have the same 3 side lengths. The order in which the sides are written does not matter. $(3,4,5)$ and $(4,3,5)$ are one triangle, not two.</p>
+<p>For one wire length $L$, the question is: how many different integer sided right angle triangles can this wire form? The count can be 0, 1, or more than 1.</p>
+
+<p><b>Example</b></p>
+<p>12 cm is the smallest wire length that can be bent into an integer sided right angle triangle in exactly one way. Here are the 6 smallest lengths that can be bent in exactly one way, each with its one triangle:</p>
+<table border="1">
+<tr><th>Wire length</th><th>The only triangle</th></tr>
+<tr><td><b>12</b> cm</td><td>$(3,4,5)$</td></tr>
+<tr><td><b>24</b> cm</td><td>$(6,8,10)$</td></tr>
+<tr><td><b>30</b> cm</td><td>$(5,12,13)$</td></tr>
+<tr><td><b>36</b> cm</td><td>$(9,12,15)$</td></tr>
+<tr><td><b>40</b> cm</td><td>$(8,15,17)$</td></tr>
+<tr><td><b>48</b> cm</td><td>$(12,16,20)$</td></tr>
+</table>
+<p>The original says there are many more lengths like these.</p>
+<p>Other lengths do not have exactly one triangle:</p>
+<ul>
+<li>A wire of 20 cm cannot be bent into any integer sided right angle triangle. Its count is 0.</li>
+<li>A wire of <b>120</b> cm can be bent into exactly 3 different integer sided right angle triangles: $(30,40,50)$, $(20,48,52)$ and $(24,45,51)$. Its count is 3.</li>
+</ul>
+<p>Lengths like 20 and 120 are not counted in this problem. Only lengths whose count is exactly 1 are counted.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Go through every whole number $L$ from 1 to 1,500,000 (both 1 and 1,500,000 are included).</li>
+<li>For each $L$, work out how many different integer sided right angle triangles a wire of length $L$ can form.</li>
+<li>Count the values of $L$ for which that number is exactly 1. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Integer</b>: a whole number.</li>
+<li><b>Integer sided</b>: every side length is a whole number.</li>
+<li><b>Right angle</b>: a 90 degree corner, like the corner of a square.</li>
+<li><b>Right angle triangle</b>: a triangle with one right angle. Its longest side is the one opposite the right angle.</li>
+<li>$(3,4,5)$: a triangle with sides 3, 4 and 5.</li>
+<li>$L$: the length of the wire. It is also the sum of the 3 sides of the triangle.</li>
+<li>$L \le 1\,500\,000$: $L$ is at most 1,500,000 (one and a half million). The original writes this number with small gaps instead of commas.</li>
+<li><b>cm</b>: centimeters. The unit does not affect the answer.</li>
+<li><b>"In exactly one way"</b>: exactly one triangle is possible, not zero and not two or more.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=75">Project Euler problem 75</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small cases: 12 cm gives exactly one triangle, 20 cm gives none, and 120 cm gives three.
+2. Trying every pair of shorter sides for every length up to 1,500,000 is too slow. You need a way to produce the triangles directly.
+3. 6, 8, 10 is 3, 4, 5 doubled. Every right triangle with whole-number sides is a multiple of one that cannot be scaled down. There is a well-known way to produce those; it is worth looking up.

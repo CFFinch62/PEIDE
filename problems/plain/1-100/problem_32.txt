@@ -1,0 +1,39 @@
+Problem 32: Pandigital Products
+
+<p><b>The setup</b></p>
+<p><b>Pandigital numbers</b></p>
+<p>A number with $n$ digits is <b>pandigital</b> when it uses every digit from 1 to $n$ exactly once. For example, 15234 has 5 digits and uses each of the digits 1, 2, 3, 4 and 5 exactly once. It is called "1 through 5 pandigital".</p>
+<p>"1 through 9 pandigital" means: 9 digits in total, and each of the digits 1, 2, 3, 4, 5, 6, 7, 8 and 9 is used exactly once. The digit 0 is never used.</p>
+<p><b>Pandigital multiplications</b></p>
+<p>A multiplication has three numbers: the multiplicand, the multiplier and the product.</p>
+<p class="center">multiplicand $\times$ multiplier $=$ product</p>
+<p>Write the digits of the multiplicand, then the digits of the multiplier, then the digits of the product, all in one row. The multiplication is 1 through 9 pandigital when that row of digits is 1 through 9 pandigital. The three numbers together have exactly 9 digits, and each digit from 1 to 9 appears exactly once.</p>
+
+<p><b>Example</b></p>
+<p>$39 \times 186 = 7254$</p>
+<p>The digits of the three numbers are 3, 9, then 1, 8, 6, then 7, 2, 5, 4. That is 9 digits. Each of the digits 1 to 9 appears exactly once. So this multiplication is 1 through 9 pandigital, and its product is 7254.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find every multiplication of two positive whole numbers that is 1 through 9 pandigital.</li>
+<li>Make a list of the products of those multiplications. If the same product comes from more than one multiplication, put it on the list only once.</li>
+<li>Add up the products on the list. That total is the answer.</li>
+</ol>
+<p><b>Note from the original problem</b></p>
+<p>Some products can be obtained in more than one way. Include each such product only once in the sum.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Multiplicand</b> and <b>multiplier</b>: the two numbers being multiplied. In $39 \times 186$ they are 39 and 186.</li>
+<li><b>Product</b>: the result of a multiplication. The product of 39 and 186 is 7254.</li>
+<li><b>Identity</b>: in the original problem this means the whole written multiplication, such as $39 \times 186 = 7254$.</li>
+<li>$n$-digit number: a number written with $n$ digits. 15234 is a 5-digit number.</li>
+<li><b>Sum</b>: the result of adding.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=32">Project Euler problem 32</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check that your test accepts 39 x 186 = 7254.
+2. The three numbers together have exactly 9 digits. How many digits can the two numbers being multiplied have? Not many splits are possible.
+3. The same product can come from more than one multiplication. Add each product only once.

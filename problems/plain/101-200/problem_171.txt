@@ -1,0 +1,50 @@
+Problem 171: Square Sum of the Digital Squares
+
+<p><b>The setup</b></p>
+<p>This problem defines one function, $f(n)$, for a positive whole number $n$. To find $f(n)$:</p>
+<ol>
+<li>Write $n$ in the usual decimal way and take its digits one at a time.</li>
+<li>Square each digit. That means: multiply the digit by itself.</li>
+<li>Add up all those squares.</li>
+</ol>
+<p>The total is $f(n)$.</p>
+<p>The problem is about the numbers $n$ for which $f(n)$ is a perfect square. A perfect square is a whole number that equals some whole number multiplied by itself: $1, 4, 9, 16, 25, 36, \dots$</p>
+
+<p><b>Example</b></p>
+$$\begin{align}
+f(3) &amp;= 3^2 = 9,\\
+f(25) &amp;= 2^2 + 5^2 = 4 + 25 = 29,\\
+f(442) &amp;= 4^2 + 4^2 + 2^2 = 16 + 16 + 4 = 36\\
+\end{align}$$
+<ul>
+<li>$f(3) = 9$, and $9 = 3 \times 3$ is a perfect square. So $n = 3$ is one of the numbers the problem is about.</li>
+<li>$f(25) = 29$, and 29 is not a perfect square: $5 \times 5 = 25$ is too small and $6 \times 6 = 36$ is too large. So $n = 25$ is not one of them.</li>
+<li>$f(442) = 36$, and $36 = 6 \times 6$ is a perfect square. So $n = 442$ is one of them.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every whole number $n$ that is greater than 0 and less than $10^{20}$. The number $10^{20}$ is 1 followed by 20 zeros. So $n$ runs from 1 up to the 20-digit number made of 20 nines. Neither 0 nor $10^{20}$ is included.</li>
+<li>For each $n$, work out $f(n)$. Keep $n$ if $f(n)$ is a perfect square.</li>
+<li>Add up all the $n$ values you kept. Add the numbers $n$ themselves, not their $f(n)$ values.</li>
+<li>Take the last nine digits of that total. Those 9 digits are the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Positive integer</b>: a whole number that is 1 or larger.</li>
+<li><b>Digits (in base $10$)</b>: the digits of the number when it is written in the usual decimal way. The digits of 442 are 4, 4 and 2.</li>
+<li>$4^2$: 4 squared, which is $4 \times 4 = 16$. In Python, <code>4 ** 2</code>.</li>
+<li><b>Perfect square</b>: a whole number that equals a whole number multiplied by itself. 36 is a perfect square because $36 = 6 \times 6$. 29 is not.</li>
+<li>$f(n)$: the sum of the squares of the digits of $n$.</li>
+<li>$0 \lt n \lt 10^{20}$: $n$ is greater than 0 and less than $10^{20}$.</li>
+<li>$10^{20}$: 20 tens multiplied together. It is written as 1 followed by 20 zeros. In Python, <code>10 ** 20</code>.</li>
+<li><b>Last nine digits</b>: the 9 digits at the right end of a number. In Python, <code>total % 10**9</code> gives them as a number.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=171">Project Euler problem 171</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

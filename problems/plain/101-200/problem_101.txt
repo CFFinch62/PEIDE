@@ -1,0 +1,77 @@
+Problem 101: Optimum Polynomial
+
+<p><b>The idea</b></p>
+<p>Suppose someone shows you only the first few numbers of a sequence and asks you to guess the next one. You cannot know the next number for certain, because many different formulas produce the same first few numbers.</p>
+<p>This problem uses one fixed rule for guessing: always use the simplest polynomial that matches the numbers you were shown. Sometimes that guess is wrong. The problem is about those wrong guesses.</p>
+
+<p><b>The guessing rule</b></p>
+<p>The true sequence is called $u$. Its terms are $u_1, u_2, u_3$ and so on. You are shown the first $k$ terms.</p>
+<p>The guessing formula is the polynomial of degree at most $k - 1$ that reproduces all $k$ of those terms exactly. There is always exactly one such polynomial.</p>
+<ul>
+<li>Shown 1 term: the formula is a constant. Every term equals the one you were shown.</li>
+<li>Shown 2 terms: the formula is linear. The terms go up or down by the same amount each step.</li>
+<li>Shown 3 terms: the formula is quadratic. Its highest power is $n^2$.</li>
+<li>Shown 4 terms: the formula is cubic. Its highest power is $n^3$.</li>
+<li>The pattern continues in the same way for larger $k$.</li>
+</ul>
+<p>This guessing formula is called the optimum polynomial, or OP. The value it gives at position $n$, after being built from the first $k$ terms, is written $\operatorname{OP}(k, n)$.</p>
+
+<p><b>When a guess goes wrong</b></p>
+<p>List the terms that an OP produces, and compare them with the true sequence, one position at a time.</p>
+<ul>
+<li>The first $k$ terms always match, because the OP was built to match them.</li>
+<li>After that, the OP may produce a term that is different from the true sequence. The first such term is called the <b>first incorrect term</b>, or FIT.</li>
+<li>The FIT is the wrong number that the OP produced. It is not the true number at that position.</li>
+<li>An OP that has a FIT is called a <b>bad OP</b>, or BOP.</li>
+<li>An OP that matches the true sequence at every position has no FIT and is not a BOP.</li>
+</ul>
+
+<p><b>Example</b></p>
+<p>Let the true sequence be the cube numbers: $u_n = n^3$, which gives $1, 8, 27, 64, 125, 216, \dots$</p>
+<table border="1">
+<tr><th>Terms shown</th><th>Guessing formula</th><th>Terms it produces</th><th>True sequence</th><th>FIT</th></tr>
+<tr><td>$k = 1$</td><td>$\operatorname{OP}(1, n) = 1$</td><td>$1, {\color{red}\mathbf 1}, 1, 1, \dots$</td><td>$1, 8, 27, 64, \dots$</td><td>1</td></tr>
+<tr><td>$k = 2$</td><td>$\operatorname{OP}(2, n) = 7n - 6$</td><td>$1, 8, {\color{red}\mathbf{15}}, \dots$</td><td>$1, 8, 27, 64, \dots$</td><td>15</td></tr>
+<tr><td>$k = 3$</td><td>$\operatorname{OP}(3, n) = 6n^2 - 11n + 6$</td><td>$1, 8, 27, {\color{red}\mathbf{58}}, \dots$</td><td>$1, 8, 27, 64, \dots$</td><td>58</td></tr>
+<tr><td>$k = 4$</td><td>$\operatorname{OP}(4, n) = n^3$</td><td>$1, 8, 27, 64, 125, \dots$</td><td>$1, 8, 27, 64, \dots$</td><td>none</td></tr>
+</table>
+<p>The FITs are shown in <span class="red"><b>red</b></span>.</p>
+<ul>
+<li>With 1 term shown, the guess for position 2 is 1. The true value is 8. So the FIT is 1.</li>
+<li>With 2 terms shown, the guess for position 3 is 15. The true value is 27. So the FIT is 15.</li>
+<li>With 3 terms shown, the guess for position 4 is 58. The true value is 64. So the FIT is 58.</li>
+<li>With 4 terms shown, the guessing formula is $n^3$, the true formula. It is never wrong, so there is no FIT. The same is true for every $k$ larger than 4.</li>
+</ul>
+<p>So the cube sequence has three BOPs. Adding their FITs gives $1 + 15 + 58 = 74$.</p>
+
+<p><b>What to find</b></p>
+<p>Now the true sequence is given by this formula:</p>
+$$u_n = 1 - n + n^2 - n^3 + n^4 - n^5 + n^6 - n^7 + n^8 - n^9 + n^{10}$$
+<p>Its first three terms are $u_1 = 1$, $u_2 = 683$ and $u_3 = 44287$. You can use these to test your code for the formula.</p>
+<ol>
+<li>For $k = 1$, then $k = 2$, then $k = 3$, and so on: build the OP from the first $k$ terms of this sequence.</li>
+<li>For each OP that is a BOP, find its FIT.</li>
+<li>Add up all the FITs. That total is the answer.</li>
+</ol>
+<p>The highest power in this formula is $n^{10}$. In the cube example the highest power was $n^3$, and the guesses stopped being wrong at $k = 4$. In the same way, here the guesses stop being wrong at $k = 11$.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Sequence</b>: a list of numbers in a fixed order.</li>
+<li><b>Term</b>: one number in a sequence. The 1st term is at position 1, the 2nd term is at position 2, and so on.</li>
+<li>$u_n$: the term at position $n$ of the sequence $u$. The small lowered $n$ is a position number, not a multiplication.</li>
+<li><b>Polynomial</b>: a formula made by adding together powers of $n$, each multiplied by a fixed number. $6n^2 - 11n + 6$ is a polynomial.</li>
+<li><b>Degree</b>: the highest power of $n$ in a polynomial. $6n^2 - 11n + 6$ has degree 2. A constant such as 1 has degree 0.</li>
+<li><b>Constant, linear, quadratic, cubic</b>: polynomials of degree 0, 1, 2 and 3.</li>
+<li><b>Generating function</b>: in the original problem this only means "the formula that produces the sequence".</li>
+<li>$\operatorname{OP}(k, n)$: the value at position $n$ of the guessing formula built from the first $k$ terms.</li>
+<li>$n \le k$: $n$ is less than or equal to $k$. $k \ge 4$: $k$ is 4 or more.</li>
+<li><b>FIT</b>: first incorrect term. <b>BOP</b>: bad OP, an OP that has a FIT.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=101">Project Euler problem 101</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

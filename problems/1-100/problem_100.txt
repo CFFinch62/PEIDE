@@ -5,23 +5,6 @@ Problem 100: Arranged Probability
 <p>By finding the first arrangement to contain over $10^{12} = 1\,000\,000\,000\,000$ discs in total, determine the number of blue discs that the box would contain.</p>
 
 Hint:
-1. We need to find integer solutions to a probability equation
-2. Strategy:
-   - Formulate the probability equation
-   - Convert to Diophantine equation
-   - Find solutions using Pell's equation
-   - Find first solution above threshold
-3. Implementation:
-   - Set up the probability equation
-   - Transform to quadratic form
-   - Use continued fractions
-   - Find minimal solution
-4. Optimization:
-   - Use recurrence relations
-   - Skip non-solutions
-   - Track minimal solutions
-5. Key points:
-   - Probability formulation
-   - Diophantine equations
-   - Pell's equation
-   - Large number handling
+1. Check on the examples: 15 blue discs out of 21, and 85 blue discs out of 120.
+2. The chance of two blue discs is (blue / total) x ((blue - 1) / (total - 1)). Check that this gives exactly 1/2 for both examples.
+3. Searching every total above 10^12 one at a time would run for hours. Find the next few arrangements after 21 and 120 with a small search, then look at how the numbers grow from one to the next.

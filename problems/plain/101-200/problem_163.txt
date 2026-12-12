@@ -1,0 +1,70 @@
+Problem 163: Cross-hatched Triangles
+
+<p><b>The setup</b></p>
+<p>This problem is about counting the triangles that can be seen in a drawing made of straight lines.</p>
+
+<p><b>The size 1 triangle</b></p>
+<p>Start with an equilateral triangle. Draw 3 straight lines inside it. Each line goes from one corner to the middle of the opposite side. The 3 lines cross each other at one point in the center of the triangle.</p>
+<p>The triangle together with its 3 inside lines is called the <i>size $1$</i> triangle. It is the building block for everything else in this problem.</p>
+<p class="center"><img src="resources/images/0163.gif" class="dark_img" alt=""></p>
+<p>The image shows the <i>size $1$</i> triangle on the left and the <i>size $2$</i> triangle on the right.</p>
+
+<p><b>Larger sizes</b></p>
+<p>Larger triangles are built by fitting <i>size $1$</i> building blocks together edge to edge, with no gaps. Some building blocks point up and some point down. Every building block keeps its 3 inside lines.</p>
+<ul>
+<li>The <i>size $2$</i> triangle has sides 2 times as long as the <i>size $1$</i> triangle. It contains $4$ building blocks. In the image, the bottom row has 3 of them: 2 pointing up with 1 pointing down between them. The 4th sits on top, pointing up.</li>
+<li>A <i>size $3$</i> triangle contains $9$ building blocks.</li>
+<li>A <i>size $n$</i> triangle has sides $n$ times as long as the <i>size $1$</i> triangle. It contains $n^2$ building blocks.</li>
+</ul>
+<p>Where building blocks touch, the inside lines of one building block continue straight into the inside lines of the next one. So the finished drawing contains long straight lines that run across several building blocks. The image of the <i>size $2$</i> triangle shows this.</p>
+
+<p><b>Which triangles count</b></p>
+<p>A triangle counts when each of its 3 sides lies along lines of the drawing. All lines of the drawing can be used: the outer edges, the edges between building blocks, and the inside lines.</p>
+<ul>
+<li>A side of a triangle may pass through points where other lines cross it.</li>
+<li>A triangle may have other lines running through its inside.</li>
+<li>A triangle may spread over more than one building block.</li>
+<li>Triangles may overlap. One triangle may lie inside another.</li>
+</ul>
+<p>Triangles of every shape, size, orientation and location count. Two triangles are different when they do not have the same 3 corner points. Each different triangle is counted once.</p>
+<p>$T(n)$ is the number of different triangles in the <i>size $n$</i> triangle.</p>
+
+<p><b>Example</b></p>
+<p>The <i>size $1$</i> triangle contains 16 triangles. Its 3 inside lines cut it into 6 small pieces. The 16 triangles are:</p>
+<ul>
+<li>6 triangles that are 1 small piece each.</li>
+<li>3 triangles that are made of 2 small pieces each. Each one has a whole side of the outer triangle as one side, and the center point as its third corner.</li>
+<li>6 triangles that are made of 3 small pieces each. Each one is half of the outer triangle, cut off by 1 inside line.</li>
+<li>1 triangle made of all 6 small pieces. It is the outer triangle itself.</li>
+</ul>
+<p>$6 + 3 + 6 + 1 = 16$.</p>
+<p>The <i>size $2$</i> triangle contains 104 triangles. That count includes triangles that spread over more than one building block.</p>
+<p>The original problem writes these two results as:</p>
+$$\begin{align}
+T(1) &amp;= 16\\
+T(2) &amp;= 104
+\end{align}$$
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take the <i>size $36$</i> triangle. It contains $36^2 = 1296$ building blocks, each with its 3 inside lines.</li>
+<li>Count every different triangle in that drawing. That count is $T(36)$, and it is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Equilateral triangle</b>: a triangle whose 3 sides all have the same length. Its 3 corner angles are all 60 degrees.</li>
+<li><b>Vertex</b>: a corner of a triangle. The original problem says "from each vertex to the middle of the opposite side".</li>
+<li><b>Opposite side</b>: the side of the triangle that does not touch the corner in question.</li>
+<li><b>Orientation</b>: which way a shape is turned. A triangle pointing up and the same triangle pointing down have different orientations.</li>
+<li><b>Cross-hatched</b>: covered with lines that cross each other. It is only the title's word for the drawing.</li>
+<li>$n^2$: $n \times n$. In Python, <code>n ** 2</code>.</li>
+<li>$T(n)$: the number of different triangles in the <i>size $n$</i> triangle. $T(36)$ is that number for size 36.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=163">Project Euler problem 163</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

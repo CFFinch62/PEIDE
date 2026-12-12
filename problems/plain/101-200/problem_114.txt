@@ -1,0 +1,57 @@
+Problem 114: Counting Block Combinations I
+
+<p><b>The setup</b></p>
+<p>Picture a row of grey squares in a straight line. Each square is 1 unit long. A row that is 7 units long has 7 squares.</p>
+<p>Red blocks are placed on the row. Each red block covers some squares that are next to each other. The rules are:</p>
+<ul>
+<li>Every red block is at least 3 units long. It can be 3, 4, 5 or more units long, up to the length of the whole row. Its length is a whole number of units.</li>
+<li>Every red block lies fully inside the row and covers whole squares.</li>
+<li>Any two red blocks have at least 1 grey square between them. Red blocks never touch each other and never overlap.</li>
+<li>The red blocks in a row can have different lengths.</li>
+<li>A row can hold any number of red blocks that fit. It can also hold no red blocks at all. The row that is all grey counts as 1 way.</li>
+</ul>
+<p>You are free to choose how many red blocks to place, how long each one is and where each one goes. Each different result is 1 way of filling the row. Two ways are different when at least 1 square is red in one of them and grey in the other.</p>
+
+<p><b>Example</b></p>
+<p>A row that is 7 units long can be filled in exactly 17 ways.</p>
+
+<div class="center">
+<img src="resources/images/0114.png" alt="0114.png">
+</div>
+
+<p>The picture shows all 17 ways. Each one is drawn as a row of 7 squares, with the red blocks in red and the uncovered squares in grey. They are:</p>
+<ul>
+<li>No red block: 1 way. All 7 squares are grey.</li>
+<li>One red block that is 3 units long: 5 ways. The block can start at square 1, 2, 3, 4 or 5.</li>
+<li>One red block that is 4 units long: 4 ways.</li>
+<li>One red block that is 5 units long: 3 ways.</li>
+<li>One red block that is 6 units long: 2 ways.</li>
+<li>One red block that is 7 units long: 1 way. It covers the whole row.</li>
+<li>Two red blocks that are each 3 units long, with 1 grey square between them: 1 way.</li>
+</ul>
+<p>That gives $1 + 5 + 4 + 3 + 2 + 1 + 1 = 17$ ways.</p>
+
+<p><b>Note from the original problem</b></p>
+<p>A row that is 7 units long is too short to hold two red blocks of different lengths. On longer rows, blocks of different lengths can be mixed. For example, a row that is 8 units long can hold a red block of 3 units, then 1 grey square, then a red block of 4 units.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take a row that is 50 units long.</li>
+<li>Count all the ways of filling it under the rules above. The way with no red blocks is included. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Unit</b>: the length of 1 square.</li>
+<li><b>Row measuring seven units in length</b>: a row of 7 squares.</li>
+<li><b>Block</b>: one red piece that covers 3 or more squares in a line.</li>
+<li><b>Minimum length</b>: the shortest length allowed.</li>
+<li><b>Red (3), grey (1), red (4)</b>: the original problem's way of writing a red block of 3 units, then 1 grey square, then a red block of 4 units.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=114">Project Euler problem 114</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

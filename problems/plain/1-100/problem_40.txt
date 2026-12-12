@@ -1,0 +1,40 @@
+Problem 40: Champernowne's Constant
+
+<p><b>The setup</b></p>
+<p>Build a decimal number like this. Write "0." and then write the positive whole numbers 1, 2, 3, 4 and so on, one after another, with nothing between them. The digits go on forever.</p>
+$$0.12345678910{\color{red}\mathbf 1}112131415161718192021\cdots$$
+<p>This number is called Champernowne's constant.</p>
+<p>$d_n$ is the digit at position $n$ after the decimal point. The first digit after the decimal point is position 1. The 0 in front of the decimal point is not counted.</p>
+
+<p><b>Example</b></p>
+<ul>
+<li>The numbers 1 to 9 fill positions 1 to 9. So $d_1 = 1$ and $d_9 = 9$.</li>
+<li>The number 10 fills positions 10 and 11 with the digits 1 and 0.</li>
+<li>The number 11 fills positions 12 and 13 with the digits 1 and 1.</li>
+</ul>
+<p>So the 12th digit after the decimal point is 1. That is, $d_{12} = 1$. It is the digit shown in <span class="red"><b>red</b></span> above.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find these 7 digits: $d_1$, $d_{10}$, $d_{100}$, $d_{1000}$, $d_{10000}$, $d_{100000}$ and $d_{1000000}$. They are the digits at positions 1, 10, 100, 1000, 10000, 100000 and 1000000 after the decimal point.</li>
+<li>Multiply the 7 digits together:</li>
+</ol>
+$$d_1 \times d_{10} \times d_{100} \times d_{1000} \times d_{10000} \times d_{100000} \times d_{1000000}$$
+<p>That product is the answer.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Concatenating</b>: joining end to end. Concatenating 9, 10 and 11 gives 91011.</li>
+<li><b>Fractional part</b>: the digits after the decimal point.</li>
+<li>$d_n$: the digit at position $n$. The small lowered $n$ is a position number, not a multiplication.</li>
+<li><b>Irrational</b>: a number whose decimal digits never end and never settle into a block that repeats forever. You do not need this fact to do the task.</li>
+<li>$\times$: multiplied by.</li>
+<li>$\cdots$: the digits continue without end.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=40">Project Euler problem 40</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: the 12th digit is 1.
+2. The positions asked for go up to one million. Building a piece of text that long is within reach of a program.
+3. If you would rather not build the whole text: how many digits do the 1-digit numbers use up? And the 2-digit numbers?

@@ -1,0 +1,50 @@
+Problem 17: Number Letter Counts
+
+<p><b>The setup</b></p>
+<p>Write a whole number out in English words. Then count the letters in those words. The problem does this for a range of numbers and asks for the total number of letters.</p>
+<p>Count every letter each time it appears. The word "three" has 5 letters.</p>
+
+<p><b>Note from the original problem</b></p>
+<ul>
+<li>Do not count spaces. Do not count hyphens. Count only letters.</li>
+<li>The numbers are written the British way, which uses the word "and". The word "and" comes after the word "hundred" whenever more of the number follows. For example, 115 is "one hundred and fifteen". The letters of "and" are counted.</li>
+</ul>
+
+<p><b>How the numbers are written</b></p>
+<ul>
+<li>1 to 19: one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen.</li>
+<li>The tens from 20 to 90: twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety.</li>
+<li>Other numbers from 21 to 99: the tens word, a hyphen, then the word for the last digit. 21 is "twenty-one". 99 is "ninety-nine".</li>
+<li>Exact hundreds: 100 is "one hundred". 200 is "two hundred". There is no "and".</li>
+<li>Other numbers from 101 to 999: the hundreds, then "and", then the rest. 101 is "one hundred and one". 342 is "three hundred and forty-two".</li>
+<li>1000 is "one thousand".</li>
+</ul>
+
+<p><b>Example</b></p>
+<p>The numbers 1 to 5 written out in words are: one, two, three, four, five. Their letter counts are 3, 3, 5, 4 and 4. In total, $3 + 3 + 5 + 4 + 4 = 19$ letters are used.</p>
+<p>The original gives two more examples:</p>
+<ul>
+<li>342 is "three hundred and forty-two". The words have 5, 7, 3, 5 and 3 letters. The spaces and the hyphen are not counted. So 342 contains 23 letters.</li>
+<li>115 is "one hundred and fifteen". The words have 3, 7, 3 and 7 letters. So 115 contains 20 letters.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Write out every whole number from 1 to 1000 in words (both 1 and 1000 are included).</li>
+<li>Count the letters in each one.</li>
+<li>Add up all 1000 counts. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Inclusive</b>: both ends of the range are included. "From 1 to 1000 inclusive" includes 1 and includes 1000.</li>
+<li><b>Hyphen</b>: the short dash in "forty-two".</li>
+<li><b>British usage</b>: the way numbers are said in Britain, with "and" after "hundred". American usage often leaves the "and" out. This problem keeps it in.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=17">Project Euler problem 17</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small cases: one to five uses 19 letters, 342 uses 23 letters, and 115 uses 20 letters.
+2. Look for the parts that repeat: the words for 1 to 9 appear again inside 21 to 29, 31 to 39 and so on, and inside every hundred.
+3. Check your spelling of every number word, and check where 'and' is used. Small spelling slips are the usual cause of a wrong answer here.

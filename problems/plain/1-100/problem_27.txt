@@ -1,0 +1,63 @@
+Problem 27: Quadratic Primes
+
+<p><b>The setup</b></p>
+<p>This problem uses formulas of this shape:</p>
+<p class="center">$n^2 + an + b$</p>
+<ul>
+<li>$a$ and $b$ are two fixed whole numbers. They are called the coefficients. Each one can be negative, zero or positive. Choosing $a$ and $b$ chooses one formula.</li>
+<li>$n$ is the input. It takes the values 0, 1, 2, 3 and so on, in that order.</li>
+</ul>
+<p>For one formula, do this:</p>
+<ol>
+<li>Start with $n = 0$. Work out the value of the formula.</li>
+<li>If the value is a prime, go on to the next $n$ and repeat.</li>
+<li>Stop at the first $n$ where the value is not a prime.</li>
+</ol>
+<p>Count the values of $n$ that gave a prime before the stop. The original problem calls this count the number of primes the formula produces "for consecutive values of $n$, starting with $n = 0$". Anything the formula does after the first non-prime does not matter.</p>
+<p>A value that is negative, 0 or 1 is not a prime.</p>
+
+<p><b>Example</b></p>
+<p>First formula: $n^2 + n + 41$. Here $a = 1$ and $b = 41$.</p>
+<ul>
+<li>$n = 0$ gives 41. $n = 1$ gives 43. $n = 2$ gives 47. All are primes.</li>
+<li>Every $n$ from 0 to 39 gives a prime. That is 40 values of $n$.</li>
+<li>$n = 40$ gives $40^2 + 40 + 41 = 1681$, and $1681 = 41 \times 41$. This is not a prime, so the count stops.</li>
+<li>The count for this formula is 40.</li>
+</ul>
+<p>The original problem also points out that $n = 41$ gives $41^2 + 41 + 41$, which can be divided by 41 and is not a prime. The count had already stopped at $n = 40$.</p>
+<p>Second formula: $n^2 - 79n + 1601$. Here $a = -79$ and $b = 1601$.</p>
+<ul>
+<li>Every $n$ from 0 to 79 gives a prime. That is 80 values of $n$. The count for this formula is 80.</li>
+<li>Some primes appear twice among those 80 results. Each value of $n$ is still counted. The count is the number of values of $n$, not the number of different primes.</li>
+<li>The product of the coefficients is $-79 \times 1601 = -126479$.</li>
+</ul>
+<p>This second formula is only an example. It is not one of the formulas to search below, because 1601 is greater than 1000.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Let $a$ be every whole number from $-999$ to 999. Both ends are included. The original writes this as $|a| \lt 1000$.</li>
+<li>Let $b$ be every whole number from $-1000$ to 1000. Both ends are included. The original writes this as $|b| \le 1000$.</li>
+<li>For every pair of $a$ and $b$, take the formula $n^2 + an + b$ and find its count, as described in the setup.</li>
+<li>Find the pair of $a$ and $b$ with the largest count. Exactly one pair has the largest count.</li>
+<li>Multiply that $a$ by that $b$. If the result is negative, keep the minus sign. That product is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Quadratic</b>: a formula whose highest power of $n$ is $n^2$.</li>
+<li>$n^2$: $n \times n$. In Python, <code>n**2</code>.</li>
+<li>$an$: $a \times n$. Two letters written side by side mean multiply.</li>
+<li><b>Coefficients</b>: the fixed numbers in a formula. In $n^2 + an + b$ the problem means $a$ and $b$.</li>
+<li><b>Consecutive</b>: one after another with none skipped: 0, 1, 2, 3 and so on.</li>
+<li>$0 \le n \le 39$: $n$ is at least 0 and at most 39.</li>
+<li>$|x|$: the absolute value of $x$. The original also calls it the modulus. It is the number without its sign: $|11| = 11$ and $|-4| = 4$. In Python, <code>abs(-4)</code> gives 4.</li>
+<li><b>Product</b>: the result of multiplying.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=27">Project Euler problem 27</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the example: n^2 + n + 41 gives 40 primes in a row, starting from n = 0.
+2. The formula can give negative numbers, 0 or 1. None of those is prime, so your prime test must reject them.
+3. Look at what the formula gives when n = 0. What does that tell you about b?

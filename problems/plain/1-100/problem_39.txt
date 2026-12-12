@@ -1,0 +1,46 @@
+Problem 39: Integer Right Triangles
+
+<p><b>The setup</b></p>
+<p>This problem is about right angle triangles whose three sides all have whole-number lengths. The three side lengths are called $a$, $b$ and $c$.</p>
+<p>The <b>perimeter</b> of a triangle is the total length of its three sides. It is called $p$. So $p = a + b + c$.</p>
+<p>For one value of $p$, a <b>solution</b> is a set of three positive whole numbers $\{a, b, c\}$ where both of these are true:</p>
+<ul>
+<li>The three numbers add up to $p$.</li>
+<li>A triangle with those three side lengths has a right angle. With $c$ as the longest side, this is true exactly when $a \times a + b \times b = c \times c$.</li>
+</ul>
+<p>The order of the three numbers does not matter. $\{20,48,52\}$ and $\{48,20,52\}$ are the same triangle and count as 1 solution.</p>
+<p>Some values of $p$ have no solutions. Some have 1. Some have more than 1.</p>
+
+<p><b>Example</b></p>
+<p>For $p = 120$ there are exactly three solutions:</p>
+<p>$\{20,48,52\}$, $\{24,45,51\}$, $\{30,40,50\}$</p>
+<ul>
+<li>$20 + 48 + 52 = 120$, and $400 + 2304 = 2704$, which is $52 \times 52$.</li>
+<li>$24 + 45 + 51 = 120$, and $576 + 2025 = 2601$, which is $51 \times 51$.</li>
+<li>$30 + 40 + 50 = 120$, and $900 + 1600 = 2500$, which is $50 \times 50$.</li>
+</ul>
+<p>So the number of solutions for $p = 120$ is 3.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For every whole number $p$ up to 1000, count the solutions for that $p$. The value 1000 itself is included.</li>
+<li>Find the $p$ that has the most solutions. Exactly one $p$ has the most.</li>
+<li>That value of $p$ is the answer. The answer is the perimeter. It is not the number of solutions.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Right angle triangle</b>: a triangle in which one corner is a right angle (90 degrees, a square corner). The longest side is the side opposite that corner.</li>
+<li><b>Integral length sides</b>: sides whose lengths are whole numbers. "Integral" here means "whole number".</li>
+<li><b>Perimeter</b>: the distance all the way around a shape.</li>
+<li>$\{a, b, c\}$: a set of three numbers. The curly brackets mean that the order does not matter.</li>
+<li>$p \le 1000$: $p$ is less than or equal to 1000.</li>
+<li><b>Maximised</b>: made as large as possible.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=39">Project Euler problem 39</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: p = 120 has exactly 3 solutions.
+2. If you choose the two shorter sides, the third side is fixed by the perimeter. Then only one check is left.
+3. {20, 48, 52} and {48, 20, 52} are the same triangle. Make sure each triangle is counted once.

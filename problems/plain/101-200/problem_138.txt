@@ -1,0 +1,56 @@
+Problem 138: Special Isosceles Triangles
+
+<p><b>The setup</b></p>
+<p>This problem is about isosceles triangles. An isosceles triangle has two sides of the same length. Three measurements describe it:</p>
+<ul>
+<li>$L$ is the length of each of the two equal sides. The original problem calls these sides the legs.</li>
+<li>$b$ is the length of the third side. It is called the base.</li>
+<li>$h$ is the height. It is the distance from the base straight up to the opposite corner, measured at a right angle to the base.</li>
+</ul>
+<div class="center">
+<img src="resources/images/0138.png" width="230" height="228" class="dark_img" alt=""></div>
+<p>The picture shows an isosceles triangle standing on its base. The two slanted sides are each labeled $L$. The bottom side is labeled $b$. A vertical line labeled $h$ runs from the top corner down to the middle of the base.</p>
+<p>The height line meets the base at its middle point. It splits the triangle into two right-angled triangles. Each one has sides $\tfrac{b}{2}$ (half the base), $h$ and $L$, with $L$ as its longest side. The original problem uses the Pythagorean theorem to get $h$ from $b$ and $L$: $h = \sqrt{L^2 - (\tfrac{b}{2})^2}$.</p>
+<p>A triangle is <b>special</b> in this problem when all of these are true:</p>
+<ul>
+<li>$b$ is a positive whole number.</li>
+<li>$L$ is a positive whole number.</li>
+<li>$h$ is exactly 1 less than $b$, or exactly 1 more than $b$. The original problem writes this as $h = b \pm 1$.</li>
+</ul>
+<p>$b$ and $L$ are not given. You search for the pairs of $b$ and $L$ that work.</p>
+
+<p><b>Example</b></p>
+<p>Take $b = 16$ and $L = 17$. Half the base is 8.</p>
+<p>$h = \sqrt{17^2 - 8^2} = \sqrt{289 - 64} = \sqrt{225} = 15$</p>
+<p>The height 15 is 1 less than the base 16. So this triangle is special. It is the smallest special triangle.</p>
+<p>Take $b = 272$ and $L = 305$. Half the base is 136.</p>
+<p>$h = \sqrt{305^2 - 136^2} = \sqrt{93025 - 18496} = \sqrt{74529} = 273$</p>
+<p>The height 273 is 1 more than the base 272. So this triangle is special too. It is the second smallest special triangle.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Put the special triangles in order of size, smallest first. Ordering them by $b$ and ordering them by $L$ give the same order. The first is $b = 16$, $L = 17$. The second is $b = 272$, $L = 305$.</li>
+<li>Take the first 12 triangles in that order. These are the 12 smallest.</li>
+<li>Add up their 12 values of $L$. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Isosceles triangle</b>: a triangle with two sides of equal length.</li>
+<li><b>Legs</b>: the two equal sides. <b>Base</b>: the third side.</li>
+<li><b>Height</b>: the shortest distance from the base to the opposite corner. It is measured along a line that meets the base at a right angle (90 degrees).</li>
+<li><b>Right-angled triangle</b>: a triangle with one corner of exactly 90 degrees.</li>
+<li><b>Pythagorean theorem</b>: in a right-angled triangle, the square of the longest side equals the sum of the squares of the other two sides. Here that is $L^2 = h^2 + (\tfrac{b}{2})^2$.</li>
+<li>$17^2$: 17 multiplied by itself, which is 289.</li>
+<li>$\sqrt{225}$: the square root of 225. It is the positive number that gives 225 when multiplied by itself, which is 15. In Python, <code>math.isqrt(225)</code> gives 15.</li>
+<li>$\pm$: "plus or minus". $h = b \pm 1$ means $h = b + 1$ or $h = b - 1$.</li>
+<li>$\sum L$: "add up the $L$ values", one for each of the 12 triangles.</li>
+<li><b>Positive integer</b>: a whole number that is 1 or larger.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=138">Project Euler problem 138</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

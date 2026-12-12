@@ -1,0 +1,108 @@
+Problem 54: Poker Hands
+
+<p><b>The setup</b></p>
+<p>Two players each hold 5 playing cards. A player's 5 cards are called a <b>hand</b>. The two hands are compared, and the better hand wins. This problem gives its own rules for deciding which hand is better. All of them are listed below.</p>
+
+<p><b>The cards</b></p>
+<p>Every card has a <b>value</b> and a <b>suit</b>.</p>
+<ul>
+<li>There are 13 values. From lowest to highest they are:<br>2, 3, 4, 5, 6, 7, 8, 9, 10, Jack, Queen, King, Ace.</li>
+<li>There are 4 suits: clubs, diamonds, hearts and spades. No rule in this problem puts one suit above another. The rules only ask whether cards have the same suit.</li>
+</ul>
+<p>In the examples and in the data file, each card is written as 2 characters. The first character is the value. The second character is the suit.</p>
+<ul>
+<li>Value characters: <code>2 3 4 5 6 7 8 9</code> for 2 to 9, then <code>T</code> for 10, <code>J</code> for Jack, <code>Q</code> for Queen, <code>K</code> for King and <code>A</code> for Ace.</li>
+<li>Suit characters: <code>C</code> for clubs, <code>D</code> for diamonds, <code>H</code> for hearts and <code>S</code> for spades. The examples and the data file use these four letters and no others. The original problem names only diamonds, in example 3. The other three names are the usual meanings of the letters. The names do not affect the answer, because the rules only ask whether suits are the same.</li>
+</ul>
+<p>So <code>TD</code> is the 10 of diamonds and <code>5H</code> is the 5 of hearts.</p>
+
+<p><b>The ten ranks</b></p>
+<p>Every hand has a <b>rank</b>. The ranks are listed here from lowest to highest.</p>
+<table border="1">
+<tr><th></th><th>Rank</th><th>What the hand contains</th></tr>
+<tr><td>1 (lowest)</td><td><b>High Card</b></td><td>Highest value card.</td></tr>
+<tr><td>2</td><td><b>One Pair</b></td><td>Two cards of the same value.</td></tr>
+<tr><td>3</td><td><b>Two Pairs</b></td><td>Two different pairs.</td></tr>
+<tr><td>4</td><td><b>Three of a Kind</b></td><td>Three cards of the same value.</td></tr>
+<tr><td>5</td><td><b>Straight</b></td><td>All cards are consecutive values.</td></tr>
+<tr><td>6</td><td><b>Flush</b></td><td>All cards of the same suit.</td></tr>
+<tr><td>7</td><td><b>Full House</b></td><td>Three of a kind and a pair.</td></tr>
+<tr><td>8</td><td><b>Four of a Kind</b></td><td>Four cards of the same value.</td></tr>
+<tr><td>9</td><td><b>Straight Flush</b></td><td>All cards are consecutive values of same suit.</td></tr>
+<tr><td>10 (highest)</td><td><b>Royal Flush</b></td><td>Ten, Jack, Queen, King, Ace, in same suit.</td></tr>
+</table>
+<p>Notes on the table:</p>
+<ul>
+<li>"All cards" means all 5 cards of the hand.</li>
+<li>"Consecutive values" means values that follow one another in the order of values given above, with none skipped. For example, 5, 6, 7, 8, 9. In that order 2 is the lowest value and Ace is the highest. The original problem does not say whether an Ace may also count as the value below 2, which would make Ace, 2, 3, 4, 5 a Straight. This does not affect the answer: no hand in the data file is made of those five values.</li>
+<li>A hand can fit more than one line of the table. Its rank is the highest line that it fits. Example 5 below shows this: a hand with three fours and two twos also contains a pair, but its rank is Full House.</li>
+<li>High Card is the rank of a hand that fits none of the other nine lines.</li>
+</ul>
+
+<p><b>Which hand wins</b></p>
+<p>Apply these rules in order. Stop at the first rule that gives a winner.</p>
+<ol>
+<li><b>The hand with the higher rank wins.</b> For example, a Flush beats Three of a Kind.</li>
+<li><b>If both hands have the same rank, the rank made up of the highest value wins.</b> For example, a pair of eights beats a pair of fives.</li>
+<li><b>If the two ranks tie as well, compare the highest cards in each hand.</b> For example, both players have a pair of queens. Then the highest of the other cards in each hand are compared, and the higher value wins.</li>
+<li><b>If the highest cards tie, compare the next highest cards, and so on.</b></li>
+</ol>
+<p>Rules 2 to 4 are stated here as the original problem states them. The original problem gives examples for One Pair, High Card and Full House (see below). It does not spell out separately how rules 2 to 4 apply to each of the other ranks. For example, it does not say how to compare two hands that are both Two Pairs, or two hands that are both a Flush.</p>
+<p>This does not affect the answer. In the data file, whenever the two hands on a line have the same rank, that rank is High Card or One Pair. Rules 2 to 4 and the examples cover those two ranks.</p>
+
+<p><b>Example</b></p>
+<p>The original problem shows five examples. In each one, 5 cards are dealt to Player 1 and 5 cards are dealt to Player 2.</p>
+<table border="1">
+<tr><th>Example</th><th>Player 1</th><th>Player 2</th><th>Winner</th></tr>
+<tr><td><b>1</b></td><td>5H 5C 6S 7S KD<br><span class="smaller">Pair of Fives</span></td><td>2C 3S 8S 8D TD<br><span class="smaller">Pair of Eights</span></td><td>Player 2</td></tr>
+<tr><td><b>2</b></td><td>5D 8C 9S JS AC<br><span class="smaller">Highest card Ace</span></td><td>2C 5C 7D 8S QH<br><span class="smaller">Highest card Queen</span></td><td>Player 1</td></tr>
+<tr><td><b>3</b></td><td>2D 9C AS AH AC<br><span class="smaller">Three Aces</span></td><td>3D 6D 7D TD QD<br><span class="smaller">Flush  with Diamonds</span></td><td>Player 2</td></tr>
+<tr><td><b>4</b></td><td>4D 6S 9H QH QC<br><span class="smaller">Pair of Queens<br>Highest card Nine</span></td><td>3D 6D 7H QD QS<br><span class="smaller">Pair of Queens<br>Highest card Seven</span></td><td>Player 1</td></tr>
+<tr><td><b>5</b></td><td>2H 2D 4C 4D 4S<br><span class="smaller">Full House<br>With Three Fours</span></td><td>3C 3D 3S 9S 9D<br><span class="smaller">Full House<br>with Three Threes</span></td><td>Player 1</td></tr>
+</table>
+<ul>
+<li><b>Example 1.</b> Both hands have the rank One Pair. Player 1's pair is fives. Player 2's pair is eights. Eight is the higher value, so Player 2 wins (rule 2).</li>
+<li><b>Example 2.</b> Both hands have the rank High Card. Player 1's highest card is an Ace. Player 2's highest card is a Queen. Ace is the higher value, so Player 1 wins (rule 2).</li>
+<li><b>Example 3.</b> Player 1 has Three of a Kind (three Aces). Player 2 has a Flush (all 5 cards are diamonds). Flush is the higher rank, so Player 2 wins (rule 1). The values of the cards do not matter here.</li>
+<li><b>Example 4.</b> Both hands have the rank One Pair, and both pairs are queens. The ranks tie. Now the other cards are compared. Player 1's highest other card is a nine. Player 2's highest other card is a seven. Nine is the higher value, so Player 1 wins (rule 3).</li>
+<li><b>Example 5.</b> Both hands have the rank Full House. Player 1 has three fours and a pair of twos. Player 2 has three threes and a pair of nines. The three-of-a-kind parts are compared: fours beat threes, so Player 1 wins. Player 2's pair of nines is higher than Player 1's pair of twos, and Player 1 still wins.</li>
+</ul>
+
+<p><b>The data file</b></p>
+<p>The file <a href="https://projecteuler.net/resources/documents/0054_poker.txt">poker.txt</a> contains 1000 lines. Each line is one deal to the two players.</p>
+<ul>
+<li>Each line contains 10 cards, separated by a single space. That makes 29 characters, followed by a line break.</li>
+<li>The first 5 cards on the line are Player 1's hand. The last 5 cards are Player 2's hand.</li>
+<li>The first line of the file is <code>8C TS KC 9H 4S 7D 2S 5D 3S AC</code>. Player 1's hand is <code>8C TS KC 9H 4S</code>. Player 2's hand is <code>7D 2S 5D 3S AC</code>.</li>
+<li>The cards were dealt at random.</li>
+</ul>
+<p>The original problem says you can assume the following:</p>
+<ul>
+<li>All hands are valid. There are no invalid characters and no repeated cards.</li>
+<li>Each player's hand is in no specific order.</li>
+<li>Every line has a clear winner. No line ends in a draw.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For each of the 1000 lines in the file, decide which player's hand wins.</li>
+<li>Count the lines that Player 1 wins. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Hand</b>: the 5 cards held by one player. The original problem also uses "hand" for one deal to both players, as in "one-thousand random hands" and "How many hands does Player 1 win?". There it means one line of the file. The first column of its example table is also headed "Hand"; it holds the example number.</li>
+<li><b>Value</b>: what is printed on the card: 2 to 10, Jack, Queen, King or Ace.</li>
+<li><b>Suit</b>: one of the 4 groups of cards: clubs, diamonds, hearts, spades.</li>
+<li><b>Rank</b>: the type of a hand, from High Card (lowest) to Royal Flush (highest).</li>
+<li><b>Pair</b>: two cards of the same value.</li>
+<li><b>Consecutive</b>: following one another with no gaps.</li>
+<li><b>T</b>: the character used for the value 10.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=54">Project Euler problem 54</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Test on the five example deals in the problem before you run the whole file.
+2. Split the work in two: first decide which rank a hand has, then decide how to compare two hands of the same rank.
+3. Give the card letters T, J, Q, K and A number values, so that cards can be compared.

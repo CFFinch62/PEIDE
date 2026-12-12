@@ -1,0 +1,86 @@
+Problem 149: Maximum-sum Subsequence
+
+<p><b>The setup</b></p>
+<p><b>Sums along a line of a table</b></p>
+<p>Take a square table of numbers. Some of the numbers can be negative. A <b>line</b> in the table runs in one of 4 directions:</p>
+<ul>
+<li><b>Horizontal</b>: along a row.</li>
+<li><b>Vertical</b>: along a column.</li>
+<li><b>Diagonal</b>: each step goes one row down and one column to the right.</li>
+<li><b>Anti-diagonal</b>: each step goes one row down and one column to the left.</li>
+</ul>
+<p>Diagonal and anti-diagonal lines of every length count. The two longest ones go from corner to corner. The others are shorter.</p>
+<p>On one line, pick entries that are next to each other, with no gaps. This is a group of <b>adjacent entries</b>. The group can have any length, from 1 entry up to the whole line. Add up the entries in the group.</p>
+<p>The problem asks for the greatest sum that any such group can have, over all lines in all 4 directions.</p>
+
+<p><b>Example</b></p>
+<p>The original problem gives this table with 4 rows and 4 columns:</p>
+<div class="center">
+<table border="1" cellpadding="6" cellspacing="0" style="margin:auto;"><tbody align="right"><tr><td width="25">$-2$</td><td width="25">$5$</td><td width="25">$3$</td><td width="25">$2$</td></tr><tr><td>$9$</td><td>$-6$</td><td>$5$</td><td>$1$</td></tr><tr><td>$3$</td><td>$2$</td><td>$7$</td><td>$3$</td></tr><tr><td>$-1$</td><td>$8$</td><td>$-4$</td><td>$8$</td></tr></tbody></table></div>
+<p>For this table, the greatest sum is $16$. It comes from the group $8 + 7 + 1$. These 3 entries lie on one anti-diagonal line:</p>
+<ul>
+<li>$8$ is in row 4, column 2.</li>
+<li>$7$ is in row 3, column 3.</li>
+<li>$1$ is in row 2, column 4.</li>
+</ul>
+<p>No group of adjacent entries on any line of this table has a sum greater than $16$.</p>
+
+<p><b>The large table</b></p>
+<p>The real task uses a much larger table. Its numbers come from a formula. The formula produces four million numbers, named $s_1, s_2, s_3$ and so on up to $s_{4000000}$. The small lowered number is the position, called $k$.</p>
+<p>The numbers look random, but the formula always produces the same ones. Numbers like this are called pseudo-random. The original problem calls this kind of formula a "Lagged Fibonacci Generator".</p>
+<p>There are two rules. The first rule gives the first 55 numbers. The second rule gives all the others:</p>
+<p>For $1 \le k \le 55$, $s_k = [100003 - 200003 k + 300007 k^3] \pmod{1000000} - 500000$.<br>
+For $56 \le k \le 4000000$, $s_k = [s_{k-24} + s_{k - 55} + 1000000] \pmod{1000000} - 500000$.</p>
+<p>Read the two rules like this:</p>
+<ul>
+<li><b>Positions 1 to 55.</b> Calculate $100003 - 200003 k + 300007 k^3$. Divide the result by 1000000 and keep only the remainder. Then subtract 500000.</li>
+<li><b>Positions 56 to 4000000.</b> Take the number 24 positions back, $s_{k-24}$, and the number 55 positions back, $s_{k-55}$. Add them, and add 1000000. Divide the result by 1000000 and keep only the remainder. Then subtract 500000.</li>
+</ul>
+<p>In both rules the subtraction of 500000 comes last, after the remainder is taken.</p>
+<p>Here is the first rule worked out for $k = 10$:</p>
+<ol>
+<li>$200003 \times 10 = 2000030$ and $300007 \times 10^3 = 300007000$.</li>
+<li>$100003 - 2000030 + 300007000 = 298106973$.</li>
+<li>Dividing 298106973 by 1000000 leaves remainder 106973.</li>
+<li>$106973 - 500000 = -393027$. So $s_{10} = -393027$.</li>
+</ol>
+
+<p><b>A known result you can test against</b></p>
+<p>The original problem gives two values: $s_{10} = -393027$ and $s_{100} = 86613$.</p>
+
+<p><b>Filling the table</b></p>
+<p>The four million numbers are placed in a table with $2000$ rows and $2000$ columns. The table is filled one row at a time, and each row is filled from left to right:</p>
+<ul>
+<li>Row 1 holds $s_1$ to $s_{2000}$.</li>
+<li>Row 2 holds $s_{2001}$ to $s_{4000}$.</li>
+<li>This continues in the same way. Row 2000 holds $s_{3998001}$ to $s_{4000000}$.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Produce the four million numbers $s_1$ to $s_{4000000}$ with the two rules.</li>
+<li>Place them in the $2000 \times 2000$ table as described.</li>
+<li>Look at every horizontal, vertical, diagonal and anti-diagonal line of the table. On each line, look at every group of adjacent entries.</li>
+<li>Find the greatest sum that any of these groups has. That sum is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Adjacent</b>: next to each other.</li>
+<li><b>Subsequence</b>: the title of the original problem uses this word for a group of adjacent entries on one line.</li>
+<li>$s_k$: the number at position $k$ in the list. The small lowered $k$ is a position number, not a multiplication. $s_{k-24}$ is the number 24 positions before position $k$.</li>
+<li>$1 \le k \le 55$: $k$ is at least 1 and at most 55.</li>
+<li>$200003 k$: a number written next to a letter means multiply. This is $200003 \times k$.</li>
+<li>$k^3$: $k \times k \times k$. In Python, <code>k**3</code>.</li>
+<li>$[\ \dots\ ]$: the square brackets in the two rules only group a calculation. They mean the same as ordinary brackets.</li>
+<li>$\pmod{1000000}$: divide by 1000000 and keep only the remainder. In Python, <code>298106973 % 1000000</code> gives 106973.</li>
+<li><b>Pseudo-random numbers</b>: numbers that look random but come from a fixed formula.</li>
+<li>$2000 \times 2000$ table: a table with 2000 rows and 2000 columns.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=149">Project Euler problem 149</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

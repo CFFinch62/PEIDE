@@ -14,20 +14,6 @@ $$\begin{align}
 <p class="smaller">NOTE: Wording was modified slightly on 24 April 2007 to emphasise the theoretical nature of Lychrel numbers.</p>
 
 Hint:
-1. We need to count how many numbers below 10000 are Lychrel numbers
-2. Strategy:
-   - For each number from 1 to 9999:
-     - Apply the reverse and add process
-     - Check if it becomes a palindrome within 50 iterations
-3. Implementation:
-   - Create a function to reverse a number
-   - Create a function to check if a number is a palindrome
-   - Apply the reverse and add process up to 50 times
-4. Optimization:
-   - Use string manipulation for reversing numbers
-   - Stop early if a palindrome is found
-   - Use arbitrary-precision arithmetic for large numbers
-5. Key points:
-   - A number is Lychrel if it doesn't produce a palindrome in 50 iterations
-   - Need to handle very large numbers
-   - Consider palindromic Lychrel numbers
+1. Check on the examples: 47 becomes a palindrome after 1 step, and 349 after 3 steps.
+2. Always do at least one reverse-and-add step before you test. 4994 is a palindrome itself, but it still counts as a Lychrel number.
+3. How do you reverse the digits of a number? Treating the number as text may help.

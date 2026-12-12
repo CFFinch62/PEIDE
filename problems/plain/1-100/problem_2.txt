@@ -1,0 +1,38 @@
+Problem 2: Even Fibonacci Numbers
+
+<p><b>The setup</b></p>
+<p>The Fibonacci sequence is a list of numbers built by one rule. In this problem the first 2 terms are 1 and 2. Every term after that is the previous 2 terms added together.</p>
+<p>The sequence goes on without end. Its first 10 terms are:
+$$1, 2, 3, 5, 8, 13, 21, 34, 55, 89, \dots$$</p>
+
+<p><b>Example</b></p>
+<ul>
+<li>The 3rd term is $1 + 2 = 3$.</li>
+<li>The 4th term is $2 + 3 = 5$.</li>
+<li>The 5th term is $3 + 5 = 8$.</li>
+</ul>
+<p>Among the first 10 terms, the even-valued terms are 2, 8 and 34. The other 7 terms are odd.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take every term of the sequence whose value is 4000000 (four million) or less. This limit is on the value of a term. It is not a limit on how many terms to use.</li>
+<li>From those terms, keep only the ones whose value is even.</li>
+<li>Add up the terms you kept. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Sequence</b>: a list of numbers in a fixed order.</li>
+<li><b>Term</b>: one number in a sequence.</li>
+<li><b>Even-valued term</b>: a term whose value is an even number. It is about the value of the term, not about its position in the sequence.</li>
+<li><b>Even</b>: can be divided by 2 with nothing left over. In Python, <code>34 % 2</code> gives 0, which shows that 34 is even.</li>
+<li><b>Do not exceed four million</b>: are 4000000 or less.</li>
+<li>$\dots$: the list continues in the same way.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=2">Project Euler problem 2</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check your method on the 10 terms listed in the problem: the even ones there add up to 44.
+2. Each new term needs only the two terms before it. You do not have to keep the whole sequence.
+3. Decide when to stop: the limit is on the value of a term, not on how many terms there are.

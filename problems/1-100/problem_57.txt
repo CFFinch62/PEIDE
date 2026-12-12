@@ -11,20 +11,6 @@ $1 + \frac 1 {2 + \frac 1 {2+\frac 1 {2+\frac 1 2}}} = \frac {41}{29} = 1.41379 
 <p>In the first one-thousand expansions, how many fractions contain a numerator with more digits than the denominator?</p>
 
 Hint:
-1. We need to count how many fractions in the first 1000 expansions have more digits in the numerator than denominator
-2. Strategy:
-   - Generate the sequence of fractions
-   - For each fraction, compare the number of digits in numerator and denominator
-   - Count fractions where numerator has more digits
-3. Implementation:
-   - Use arbitrary-precision arithmetic for large numbers
-   - Keep track of numerator and denominator separately
-   - Calculate next terms using the pattern of the sequence
-4. Optimization:
-   - Use recurrence relations to generate terms
-   - Compare digit counts without converting to strings
-   - Use logarithms to count digits
-5. Key points:
-   - Need to handle large numbers
-   - Need to maintain precision in calculations
-   - Look for patterns in the sequence of fractions
+1. Check on the list in the problem: the eighth expansion, 1393/985, is the first with more digits on top.
+2. Keep the top and the bottom of each fraction as two separate whole numbers. Decimal numbers lose the digits you need.
+3. Look at the fractions 3/2, 7/5, 17/12, 41/29. Can you see how to get the next top and bottom from the ones before?

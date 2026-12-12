@@ -1,0 +1,46 @@
+Problem 15: Lattice Paths
+
+<p><b>The setup</b></p>
+<p>Picture a square grid made of small squares, like a sheet of graph paper. A $2 \times 2$ grid is 2 small squares wide and 2 small squares tall.</p>
+<p>A route is a way of traveling through the grid under these rules:</p>
+<ul>
+<li>A route runs along the lines of the grid. It follows the sides of the small squares. It does not cut through the inside of a square.</li>
+<li>A route starts at the top left corner of the whole grid.</li>
+<li>A route ends at the bottom right corner of the whole grid.</li>
+<li>Each move goes along one side of one small square, either to the right or down. Moves to the left and moves up are not allowed.</li>
+</ul>
+<p>Two routes are different when their lists of moves are different.</p>
+
+<p><b>Example</b></p>
+<p>A $2 \times 2$ grid has exactly 6 routes. The picture from the original shows all 6. Each small drawing is the same $2 \times 2$ grid with one route drawn as a thick line that ends in an arrowhead.</p>
+<p class="center"><img src="resources/images/0015.png" class="dark_img" alt=""></p>
+<p>Written as lists of moves, the 6 routes in the picture are:</p>
+<ol>
+<li>right, right, down, down</li>
+<li>right, down, right, down</li>
+<li>right, down, down, right</li>
+<li>down, right, right, down</li>
+<li>down, right, down, right</li>
+<li>down, down, right, right</li>
+</ol>
+<p>Routes 1, 2 and 3 are the top row of the picture, from left to right. Routes 4, 5 and 6 are the bottom row.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Use a $20 \times 20$ grid. It is 20 small squares wide and 20 small squares tall.</li>
+<li>Count the different routes from the top left corner to the bottom right corner, moving only right or down along the lines. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$2 \times 2$ grid, $20 \times 20$ grid: the two numbers give the width and the height of the grid, counted in small squares.</li>
+<li><b>Lattice</b>: the title's word for the grid of lines and the points where the lines cross.</li>
+<li><b>Path</b>: the title's word for a route.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=15">Project Euler problem 15</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Count the routes for a 1 x 1 grid and for a 3 x 3 grid by hand, to go with the 6 routes given for 2 x 2.
+2. Every route is made of the same number of moves right and moves down. Only their order differs.
+3. The number of routes to any crossing point depends on the number of routes to the points you could have come from.

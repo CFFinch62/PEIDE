@@ -1,0 +1,64 @@
+Problem 175: Fractions and Sum of Powers of Two
+
+<p><b>The setup</b></p>
+<p>This problem defines a function $f(n)$, then looks at a fraction made from two neighboring values of it, then defines a short way to describe a number in binary.</p>
+
+<p><b>The function f</b></p>
+<p>The powers of 2 used here are the whole numbers $1, 2, 4, 8, 16, 32, \dots$ Each one is 2 times the one before it.</p>
+<p>$f(n)$ is the number of different ways to write the whole number $n$ as a sum of powers of 2, where no power occurs more than twice. So each power appears 0 times, 1 time or 2 times in a sum. The order in which the powers are written does not matter.</p>
+<p>The value for $n = 0$ is set by definition: $f(0) = 1$.</p>
+<p>For example, $f(10) = 5$, because there are exactly 5 ways to write 10:</p>
+<ul>
+<li>$8 + 2$</li>
+<li>$8 + 1 + 1$</li>
+<li>$4 + 4 + 2$</li>
+<li>$4 + 2 + 2 + 1 + 1$</li>
+<li>$4 + 4 + 1 + 1$</li>
+</ul>
+
+<p><b>The fraction f(n)/f(n-1)</b></p>
+<p>For a whole number $n$ that is 1 or larger, divide $f(n)$ by $f(n-1)$. Here $f(n-1)$ is the value of $f$ for the number just below $n$. The result is a fraction.</p>
+<p>The original problem states this as a fact: take any fraction $p/q$ where $p$ and $q$ are whole numbers greater than 0. Then there is at least one whole number $n$ for which $f(n)/f(n-1) = p/q$.</p>
+<p>Fractions are compared by their value. For example, $2/4$ and $1/2$ are equal.</p>
+
+<p><b>The Shortened Binary Expansion</b></p>
+<p>Write a whole number in binary. Read the binary digits from left to right. Split them into runs, where a run is a group of equal digits in a row. Write down the length of each run, in order. That list of lengths is the <b>Shortened Binary Expansion</b> of the number.</p>
+<p>A binary number starts with a 1. So the first length counts ones, the second counts zeros, the third counts ones, and so on, switching each time.</p>
+
+<p><b>Example</b></p>
+<p>The smallest $n$ for which $f(n)/f(n-1) = 13/17$ is $n = 241$. For this $n$, $f(241) = 13$ and $f(240) = 17$.</p>
+<p>The number 241 written in binary is $11110001$. Reading from left to right:</p>
+<ol>
+<li>a run of $4$ ones: 1111</li>
+<li>a run of $3$ zeros: 000</li>
+<li>a run of $1$ one: 1</li>
+</ol>
+<p>So the Shortened Binary Expansion of $241$ is $4,3,1$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find the smallest whole number $n$ for which $f(n)/f(n-1) = 123456789/987654321$.</li>
+<li>Write that $n$ in binary and find its Shortened Binary Expansion.</li>
+<li>Give the Shortened Binary Expansion as whole numbers separated by commas, with no spaces anywhere. That text is the answer.</li>
+</ol>
+<p>For $n = 241$ the answer in this format would be <code>4,3,1</code>.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Power of 2</b>: a number made by multiplying 2s together: 2, 4, 8, 16 and so on. The number 1 also counts as a power of 2. In Python, <code>2 ** 3</code> gives 8 and <code>2 ** 0</code> gives 1.</li>
+<li>$f(n)$: the number of ways to write $n$ as a sum of powers of 2 with no power used more than twice.</li>
+<li>$f(n)/f(n-1)$: the value $f(n)$ divided by the value $f(n-1)$. The slash means "divided by".</li>
+<li>$p/q$ ($p \gt 0$, $q \gt 0$): a fraction whose top number $p$ and bottom number $q$ are both greater than 0.</li>
+<li><b>Integer</b>: a whole number.</li>
+<li><b>Binary expansion</b>: the number written in binary, which uses only the digits 0 and 1. In Python, <code>bin(241)</code> gives <code>0b11110001</code>. The <code>0b</code> at the front is only a marker.</li>
+<li><b>Bit</b>: one binary digit, a 0 or a 1.</li>
+<li><b>Most significant bit</b>: the leftmost binary digit. <b>Least significant bit</b>: the rightmost binary digit. "From the most significant bit to the least significant bit" means from left to right.</li>
+<li><b>Whitespace</b>: spaces, tabs and line breaks. The answer contains none.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=175">Project Euler problem 175</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

@@ -1,0 +1,40 @@
+Problem 34: Digit Factorials
+
+<p><b>The setup</b></p>
+<p>The factorial of a whole number $n$ is written $n!$. It is the product of all the whole numbers from 1 up to $n$. For example, $4! = 1 \times 2 \times 3 \times 4 = 24$. The factorial of 0 is defined as 1, so $0! = 1$.</p>
+<p>Take a whole number and do this:</p>
+<ol>
+<li>Split the number into its digits.</li>
+<li>Replace each digit with its factorial.</li>
+<li>Add the results.</li>
+</ol>
+<p>The problem is about numbers where this total is equal to the number you started with.</p>
+<p>A number with only 1 digit does not count. With 1 digit there is nothing to add, so the result is not a sum.</p>
+
+<p><b>Example</b></p>
+<p>Take 145. Its digits are 1, 4 and 5.</p>
+<p>$1! + 4! + 5! = 1 + 24 + 120 = 145$</p>
+<p>The total is 145, the number itself. The original calls 145 a curious number.</p>
+<p><b>Note from the original problem</b></p>
+<p>$1! = 1$ and $2! = 2$ are not sums, so 1 and 2 are not included.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find every whole number with 2 or more digits that is equal to the sum of the factorials of its digits. 145 is one of them.</li>
+<li>Add up all the numbers you found. That total is the answer.</li>
+</ol>
+<p>The original problem gives no upper limit for the search. It does not say how many such numbers exist.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$n!$: the factorial of $n$. $5! = 1 \times 2 \times 3 \times 4 \times 5 = 120$. In Python, <code>math.factorial(5)</code> gives 120 and <code>math.factorial(0)</code> gives 1.</li>
+<li><b>Digit</b>: one of the symbols 0 to 9 that a number is written with. A repeated digit is used each time it appears.</li>
+<li><b>Sum</b>: the result of adding.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=34">Project Euler problem 34</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check that your test accepts 145: 1! + 4! + 5! = 1 + 24 + 120 = 145.
+2. Remember that 0! is 1.
+3. The problem gives no upper limit. What is the largest total that the digits of an 8-digit number could give? Compare that with the size of an 8-digit number.

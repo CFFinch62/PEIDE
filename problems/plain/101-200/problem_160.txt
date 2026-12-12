@@ -1,0 +1,40 @@
+Problem 160: Factorial Trailing Digits
+
+<p><b>The setup</b></p>
+<p>Take a positive whole number $N$. The factorial of $N$, written $N!$, is the product of all the whole numbers from 1 to $N$. For example, $9! = 1 \times 2 \times 3 \times 4 \times 5 \times 6 \times 7 \times 8 \times 9 = 362880$.</p>
+<p>Many factorials end in one or more zeroes. These are called trailing zeroes.</p>
+<p>$f(N)$ is defined like this:</p>
+<ol>
+<li>Calculate $N!$.</li>
+<li>Remove all the trailing zeroes from the end of it.</li>
+<li>Take the last five digits of what is left. Those five digits are $f(N)$.</li>
+</ol>
+
+<p><b>Example</b></p>
+<ul>
+<li>$9! = 362880$. Removing the one trailing zero leaves 36288. Its last five digits are 36288. So $f(9)=36288$.</li>
+<li>$10! = 3628800$. Removing the two trailing zeroes leaves 36288. So $f(10)=36288$.</li>
+<li>$20! = 2432902008176640000$. Removing the four trailing zeroes leaves 243290200817664. Its last five digits are 17664. So $f(20)=17664$.</li>
+</ul>
+<p>Only the zeroes at the very end are removed. Zeroes in the middle of the number stay, such as the zeroes in the middle of $20!$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take $N = 1\,000\,000\,000\,000$. This is one trillion, or $10^{12}$.</li>
+<li>Find $f(N)$ for this $N$: the last five digits of $N!$ that come before its trailing zeroes. That five-digit result is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$N!$: "$N$ factorial". Multiply together all the whole numbers from 1 to $N$. $5! = 1 \times 2 \times 3 \times 4 \times 5 = 120$. In Python, <code>math.factorial(5)</code> gives 120.</li>
+<li><b>Trailing zeroes</b>: the zeroes at the end of a number, after its last digit that is not zero. 3628800 has two trailing zeroes.</li>
+<li>$f(N)$: the last five digits of $N!$ before its trailing zeroes.</li>
+<li>$1\,000\,000\,000\,000$: the original problem writes large numbers with thin spaces between groups of three digits. This is 1 followed by 12 zeroes.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=160">Project Euler problem 160</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

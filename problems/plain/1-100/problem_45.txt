@@ -1,0 +1,47 @@
+Problem 45: Triangular, Pentagonal, and Hexagonal
+
+<p><b>The setup</b></p>
+<p>This problem uses three sequences of numbers. Each has its own formula. In each formula, $n$ is a position: 1, 2, 3, and so on, with no upper limit.</p>
+<table border="1">
+<tr><th>Name</th><th>Formula</th><th>First five terms</th></tr>
+<tr><td>Triangle</td><td>$T_n=n(n+1)/2$</td><td>$1, 3, 6, 10, 15, \dots$</td></tr>
+<tr><td>Pentagonal</td><td>$P_n=n(3n - 1)/2$</td><td>$1, 5, 12, 22, 35, \dots$</td></tr>
+<tr><td>Hexagonal</td><td>$H_n=n(2n - 1)$</td><td>$1, 6, 15, 28, 45, \dots$</td></tr>
+</table>
+<p>A number "is a triangle number" when it appears somewhere in the triangle sequence. In the same way, a number "is pentagonal" when it appears in the pentagonal sequence, and "is hexagonal" when it appears in the hexagonal sequence.</p>
+<p>One number can appear in more than one of the three sequences. Its position does not have to be the same in each sequence.</p>
+
+<p><b>Example</b></p>
+<p>The number 40755 appears in all three sequences:</p>
+<ul>
+<li>It is the triangle number at position 285: $T_{285} = 40755$.</li>
+<li>It is the pentagonal number at position 165: $P_{165} = 40755$.</li>
+<li>It is the hexagonal number at position 143: $H_{143} = 40755$.</li>
+</ul>
+<p>The original problem writes this as $T_{285} = P_{165} = H_{143} = 40755$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Look for numbers that are a triangle number, pentagonal and hexagonal, all at the same time.</li>
+<li>Find the smallest such number that is larger than 40755. That number is the answer.</li>
+</ol>
+<p>The answer is the number itself, not its position in any of the sequences.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Sequence</b>: a list of numbers in a fixed order.</li>
+<li><b>Term</b>: one number in a sequence.</li>
+<li>$T_n$, $P_n$, $H_n$: the triangle, pentagonal and hexagonal number at position $n$. The small lowered $n$ is a position number, not a multiplication.</li>
+<li>$n(n+1)/2$: multiply $n$ by $(n + 1)$, then divide by 2. In Python, <code>n * (n + 1) // 2</code>.</li>
+<li>$n(3n - 1)/2$: multiply $n$ by $(3n - 1)$, then divide by 2. $3n$ means $3 \times n$. In Python, <code>n * (3 * n - 1) // 2</code>.</li>
+<li>$n(2n - 1)$: multiply $n$ by $(2n - 1)$. In Python, <code>n * (2 * n - 1)</code>.</li>
+<li><b>"The next triangle number that is also pentagonal and hexagonal"</b>: the original problem asks the question this way. "Next" means the first one after 40755.</li>
+<li><b>Formulae</b>: the plural of formula. The original problem uses this spelling.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=45">Project Euler problem 45</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check that your three formulas agree on the example: T285 = P165 = H143 = 40755.
+2. The three lists grow at different speeds. Which list has the fewest numbers to go through?
+3. The answer must be larger than 40755, so where in your chosen list should the search start? And how will you test whether a number is in the other two lists?

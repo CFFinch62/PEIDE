@@ -1,0 +1,81 @@
+Problem 182: RSA Encryption
+
+<p><b>The setup</b></p>
+<p>RSA is a method for turning a number into a scrambled number and back again. This problem describes the method and then asks about one weakness of it. Every number in this problem is a whole number.</p>
+
+<p><b>Preparing RSA</b></p>
+<ol>
+<li>Pick two different primes. Call them $p$ and $q$.</li>
+<li>Multiply them. The result is called $n$. So $n = p \times q$.</li>
+<li>Subtract 1 from each prime and multiply the two results. This number is called $\phi$. So $\phi = (p - 1) \times (q - 1)$.</li>
+<li>Pick a whole number $e$ that follows two rules:
+<ul>
+<li>$e$ is larger than 1 and smaller than $\phi$.</li>
+<li>$e$ and $\phi$ share no common factor larger than 1. This is written $\gcd(e, \phi) = 1$.</li>
+</ul></li>
+</ol>
+<p>For one pair of primes, many different numbers $e$ follow both rules. Each of them is called a valid choice of $e$.</p>
+
+<p><b>Encrypting and decrypting</b></p>
+<p>A message is a whole number $m$ from 0 to $n - 1$. Both 0 and $n - 1$ are included, so there are $n$ possible messages. A text is first converted into such numbers. How that is done does not matter in this problem.</p>
+<ul>
+<li><b>To encrypt</b> a message $m$: raise $m$ to the power $e$, divide by $n$ and keep the remainder. That remainder is the encrypted message $c$. As a formula: $c = m^e \bmod n$.</li>
+<li><b>To decrypt</b> an encrypted message $c$: first find a whole number $d$ for which $e \times d$ leaves remainder 1 when divided by $\phi$. The original writes this as $ed = 1 \bmod \phi$. Then raise $c$ to the power $d$, divide by $n$ and keep the remainder. That remainder is the message $m$ again. As a formula: $m = c^d \bmod n$.</li>
+</ul>
+<p>Decrypting is part of the original's description of RSA. The question in this problem uses only encrypting.</p>
+
+<p><b>Unconcealed messages</b></p>
+<p>Encrypting is meant to change a message into a different number. For some messages it does not. A message $m$ is called an <b>unconcealed message</b> when encrypting it gives back $m$ itself. As a formula: $m^e \bmod n = m$.</p>
+<p>Whether a message is unconcealed depends on $e$. Keep $p$ and $q$ fixed. Then each valid choice of $e$ has its own number of unconcealed messages. That number is the count of messages $m$ from 0 to $n - 1$ that are unconcealed for this $e$.</p>
+<p>The original problem states two facts about this count:</p>
+<ul>
+<li>For every valid choice of $e$ there are some unconcealed messages. The count is never 0.</li>
+<li>A good choice of $e$ has as few unconcealed messages as possible.</li>
+</ul>
+
+<p><b>Example</b></p>
+<p>Take $p = 19$ and $q = 37$.</p>
+<ul>
+<li>$n = 19 \times 37 = 703$. The messages are the numbers from 0 to 702.</li>
+<li>$\phi = 18 \times 36 = 648$.</li>
+</ul>
+<p>The number $e = 181$ is a valid choice. It is larger than 1 and smaller than 648, and $\gcd(181,648) = 1$.</p>
+<p>With $e = 181$, every one of the 703 messages is unconcealed. For example, for $m = 2$: $2^{181} \bmod 703 = 2$. The same happens for every $m$ from 0 to 702. So $e = 181$ has 703 unconcealed messages. With this $e$, encrypting hides nothing.</p>
+<p>For comparison, $e = 5$ is also a valid choice for the same primes, because $\gcd(5, 648) = 1$. With $e = 5$, the message $m = 2$ encrypts to $2^5 \bmod 703 = 32$. This is not 2, so the message 2 is not unconcealed when $e = 5$. To decrypt, one possible $d$ is 389, because $5 \times 389 = 1945 = 3 \times 648 + 1$. And $32^{389} \bmod 703 = 2$, the original message.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Use $p = 1009$ and $q = 3643$. These two primes are fixed. They give $n = 1009 \times 3643 = 3675787$ and $\phi = 1008 \times 3642 = 3671136$.</li>
+<li>Consider every valid choice of $e$. That is every whole number $e$ that is larger than 1 and smaller than $\phi$ and has $\gcd(e, \phi) = 1$. The values 1 and $\phi$ themselves are not allowed.</li>
+<li>For each valid $e$, count its unconcealed messages. That is the number of messages $m$ from 0 to $n - 1$ for which $m^e \bmod n = m$.</li>
+<li>Find the smallest count that any valid $e$ has.</li>
+<li>Collect every valid $e$ whose count equals that smallest count.</li>
+<li>Add up those values of $e$. That total is the answer.</li>
+</ol>
+<p>The answer is a sum of values of $e$. It is not a count of messages.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Distinct</b>: different. "Two distinct primes" means $p$ and $q$ are not the same prime.</li>
+<li><b>Integer</b>: a whole number.</li>
+<li>$pq$ and $19 \cdot 37$: letters written side by side, or numbers joined by a raised dot, mean multiply.</li>
+<li>$x \bmod n$: the remainder when $x$ is divided by $n$. $17 \bmod 5 = 2$. In Python, <code>17 % 5</code> gives 2.</li>
+<li>$m^e \bmod n$: raise $m$ to the power $e$, then take the remainder after dividing by $n$. In Python, <code>pow(m, e, n)</code>.</li>
+<li>$\gcd(a, b)$: the greatest common divisor. It is the largest whole number that divides both $a$ and $b$ evenly. In Python, <code>math.gcd(a, b)</code>. $\gcd(a, b) = 1$ means $a$ and $b$ share no common factor larger than 1.</li>
+<li>$\phi$: the Greek letter phi. In this problem it is only a name for the number $(p - 1) \times (q - 1)$. Other texts call this number the totient of $n$.</li>
+<li>$\phi(1009,3643)$: the original's way of writing "the value of $\phi$ when $p = 1009$ and $q = 3643$".</li>
+<li>$n$, $e$ and $d$: other texts about RSA call $n$ the modulus, $e$ the public exponent and $d$ the private exponent. An exponent is a power. The original problem does not use these names.</li>
+<li>$1 \lt e \lt \phi$: $e$ is larger than 1 and smaller than $\phi$.</li>
+<li>$[0, n - 1]$: the interval from 0 to $n - 1$ with both ends included. $0 \le m \le n - 1$ says the same thing.</li>
+<li>$ed = 1 \bmod \phi$: $e \times d$ leaves remainder 1 when divided by $\phi$.</li>
+<li><b>Unconcealed message</b>: a message that encrypting does not change.</li>
+<li><b>At a minimum</b>: as small as possible.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=182">Project Euler problem 182</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

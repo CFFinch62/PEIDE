@@ -6,21 +6,6 @@ Problem 85: Counting Rectangles
 <p>Although there exists no rectangular grid that contains exactly two million rectangles, find the area of the grid with the nearest solution.</p>
 
 Hint:
-1. We need to find grid dimensions that give closest to 2 million rectangles
-2. Strategy:
-   - Calculate number of rectangles in grid
-   - Search for dimensions near target
-   - Find closest match
-3. Implementation:
-   - Use formula for rectangle count
-   - Search efficiently through dimensions
-   - Track closest solution
-4. Optimization:
-   - Use mathematical properties
-   - Consider symmetry
-   - Narrow search space
-5. Key points:
-   - Formula for rectangle count
-   - Need to find closest match
-   - Consider grid dimensions
-   - Handle large numbers
+1. Check on the small case: a 3 by 2 grid contains 18 rectangles.
+2. No grid contains exactly two million rectangles. Look for the closest count, which may be a little under or a little over.
+3. A rectangle is fixed by choosing its left and right edges and its top and bottom edges. How many ways are there to choose the left and right edges in a grid that is 3 wide?

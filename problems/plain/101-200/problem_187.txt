@@ -1,0 +1,52 @@
+Problem 187: Semiprimes
+
+<p><b>The setup</b></p>
+<p>Every whole number larger than 1 can be written as primes multiplied together. Those primes are its prime factors. A prime that is used more than once is counted each time it is used.</p>
+<ul>
+<li>$15 = 3 \times 5$ has 2 prime factors.</li>
+<li>$9 = 3 \times 3$ has 2 prime factors. The prime 3 is used twice, so it counts twice.</li>
+<li>$12 = 2 \times 2 \times 3$ has 3 prime factors.</li>
+</ul>
+<p>The original calls a number a <b>composite</b> when it has at least 2 prime factors, counted this way.</p>
+<p>This problem is about the composites that have exactly 2 prime factors. Such a number is one prime multiplied by one prime. The two primes can be different, as in $15 = 3 \times 5$. They can also be the same prime, as in $9 = 3 \times 3$. The title of the problem calls these numbers <b>semiprimes</b>.</p>
+
+<p><b>Example</b></p>
+<p>Below 30 there are exactly 10 numbers with exactly 2 prime factors:</p>
+<ul>
+<li>$4 = 2 \times 2$</li>
+<li>$6 = 2 \times 3$</li>
+<li>$9 = 3 \times 3$</li>
+<li>$10 = 2 \times 5$</li>
+<li>$14 = 2 \times 7$</li>
+<li>$15 = 3 \times 5$</li>
+<li>$21 = 3 \times 7$</li>
+<li>$22 = 2 \times 11$</li>
+<li>$25 = 5 \times 5$</li>
+<li>$26 = 2 \times 13$</li>
+</ul>
+<p>Numbers such as $8 = 2 \times 2 \times 2$ and $12 = 2 \times 2 \times 3$ are not in the list, because they have 3 prime factors. A prime such as 7 is not in the list, because it has only 1 prime factor.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every whole number $n$ that is less than $10^8$. $10^8$ is 100000000, so the largest $n$ allowed is 99999999.</li>
+<li>Count the values of $n$ that have exactly 2 prime factors. The 2 prime factors can be different or the same. Each such $n$ is counted once.</li>
+<li>That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Prime factors</b>: the primes that multiply together to make a number. $12 = 2 \times 2 \times 3$.</li>
+<li><b>Composite</b>: a number with at least 2 prime factors. In other words, a whole number larger than 1 that is not a prime.</li>
+<li><b>Not necessarily distinct</b>: allowed to be the same. "Two, not necessarily distinct, prime factors" covers both $3 \times 5$ and $3 \times 3$.</li>
+<li><b>Precisely two</b>: exactly 2, not more and not fewer.</li>
+<li><b>Integer</b>: a whole number.</li>
+<li>$n \lt 10^8$: $n$ is less than $10^8$. $10^8$ is 1 followed by 8 zeros. In Python, <code>10**8</code>.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=187">Project Euler problem 187</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

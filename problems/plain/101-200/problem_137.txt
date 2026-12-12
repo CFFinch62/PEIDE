@@ -1,0 +1,101 @@
+Problem 137: Fibonacci Golden Nuggets
+
+<p><b>The setup</b></p>
+<p>This problem builds a sum with infinitely many terms from the Fibonacci sequence and a number $x$. It then asks which whole numbers that sum can equal when $x$ is a fraction.</p>
+<p><b>The Fibonacci sequence</b></p>
+<p>The Fibonacci sequence is written $F_1, F_2, F_3$, and so on. $F_k$ is the term at position $k$.</p>
+<ul>
+<li>$F_1 = 1$ and $F_2 = 1$.</li>
+<li>Every later term is the sum of the two terms before it: $F_k = F_{k-1} + F_{k-2}$.</li>
+</ul>
+<p>The sequence starts $1, 1, 2, 3, 5, 8, \dots$</p>
+
+<p><b>The infinite sum $A_F(x)$</b></p>
+<p>Pick a number $x$. It does not have to be a whole number. Then form this list of terms, which never ends:</p>
+<ul>
+<li>term 1 is $x \times F_1$</li>
+<li>term 2 is $x^2 \times F_2$</li>
+<li>term 3 is $x^3 \times F_3$</li>
+<li>and so on: term $k$ is $x^k \times F_k$</li>
+</ul>
+<p>$A_F(x)$ is the result of adding all of these terms together:</p>
+$$A_F(x) = x F_1 + x^2 F_2 + x^3 F_3 + \dots$$
+
+<p><b>What it means for an infinite sum to have a value</b></p>
+<p>You cannot finish adding infinitely many terms. The value of an infinite sum is defined in this way:</p>
+<ol>
+<li>Add the terms one at a time, in order, and write down the running total after each term.</li>
+<li>For some values of $x$, the running totals settle toward one fixed number. They get closer and closer to it. By adding enough terms you can get as close to it as you like, and the totals stay that close from then on.</li>
+<li>That fixed number is the value of $A_F(x)$.</li>
+</ol>
+<p>For other values of $x$ the running totals never settle. For example, with $x = 1$ the running totals are 1, 2, 4, 7, 12, 20, and they keep growing without limit. For such an $x$, $A_F(x)$ has no value, and that $x$ plays no part in this problem.</p>
+
+<p><b>Example</b></p>
+<p>Take $x = \tfrac{1}{2}$. The original problem shows the sum like this:</p>
+$$\begin{align*} 
+A_F(\tfrac{1}{2})
+ &amp;= (\tfrac{1}{2})\times 1 + (\tfrac{1}{2})^2\times 1 + (\tfrac{1}{2})^3\times 2 + (\tfrac{1}{2})^4\times 3 + (\tfrac{1}{2})^5\times 5 + \cdots \\ 
+ &amp;= \tfrac{1}{2} + \tfrac{1}{4} + \tfrac{2}{8} + \tfrac{3}{16} + \tfrac{5}{32} + \cdots \\
+ &amp;= 2
+\end{align*}$$
+<p>The first five terms are $\tfrac{1}{2}$, $\tfrac{1}{4}$, $\tfrac{2}{8}$, $\tfrac{3}{16}$ and $\tfrac{5}{32}$. The running total is:</p>
+<ul>
+<li>1.34375 after 5 terms</li>
+<li>about 1.77246 after 10 terms</li>
+<li>about 1.97267 after 20 terms</li>
+<li>about 1.99961 after 40 terms</li>
+<li>about 1.99999 after 60 terms</li>
+</ul>
+<p>The running totals settle toward 2. So $A_F(\tfrac{1}{2}) = 2$.</p>
+
+<p><b>Which values of $x$ give a whole number</b></p>
+<p>This problem is only interested in values of $x$ for which $A_F(x)$ is a positive whole number: 1, 2, 3, and so on.</p>
+<p>The table below is from the original problem. For each of the whole numbers 1 to 5, it shows the value of $x$ that makes $A_F(x)$ equal to that whole number.</p>
+<div class="center">
+<table cellspacing="0" cellpadding="2" border="1" align="center"><tr><th>$x$</th><th width="50">$A_F(x)$</th>
+</tr><tr><td>$\sqrt{2}-1$</td><td>$1$</td>
+</tr><tr><td>$\tfrac{1}{2}$</td><td>$2$</td>
+</tr><tr><td>$\frac{\sqrt{13}-2}{3}$</td><td>$3$</td>
+</tr><tr><td>$\frac{\sqrt{89}-5}{8}$</td><td>$4$</td>
+</tr><tr><td>$\frac{\sqrt{34}-3}{5}$</td><td>$5$</td>
+</tr></table></div>
+<p>As decimals, the five values of $x$ are about 0.414214, 0.5, 0.535184, 0.554248 and 0.566190.</p>
+<p>Only one of these five values of $x$ is a rational number: $\tfrac{1}{2}$. The other four contain a square root that does not come out as a rational number, so they are not rational.</p>
+
+<p><b>What a golden nugget is</b></p>
+<p>A positive whole number is called a <b>golden nugget</b> when it is the value of $A_F(x)$ for an $x$ that is a rational number.</p>
+<p>The golden nugget is the value of $A_F(x)$. It is not $x$.</p>
+<p>From the table: 2 is a golden nugget, because $A_F(\tfrac{1}{2}) = 2$ and $\tfrac{1}{2}$ is rational. The numbers 1, 3, 4 and 5 are not golden nuggets, because their values of $x$ are not rational.</p>
+<p>List the golden nuggets from smallest to largest. 2 is the 1st golden nugget. They become rarer as the numbers grow.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>The 10th golden nugget is 74049690.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>List the golden nuggets in increasing order. Count positions in the list starting from 1.</li>
+<li>Find the golden nugget at position 15. That number is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Sequence</b>: a list of numbers in a fixed order.</li>
+<li><b>Term</b>: one item in a sequence or one of the pieces being added in a sum.</li>
+<li>$F_k$: the Fibonacci number at position $k$. The small lowered $k$ is a position number, not a multiplication. $F_{k-1}$ and $F_{k-2}$ are the two terms just before $F_k$.</li>
+<li>$x^k$: $x$ multiplied by itself, using $x$ a total of $k$ times. $(\tfrac{1}{2})^3 = \tfrac{1}{2} \times \tfrac{1}{2} \times \tfrac{1}{2} = \tfrac{1}{8}$.</li>
+<li>$x F_1$: $x$ multiplied by $F_1$. Symbols written side by side mean multiply.</li>
+<li>$A_F(x)$: the value of the infinite sum for the chosen $x$. The small lowered $F$ is part of the name. It says the sum is built from the Fibonacci sequence.</li>
+<li><b>Infinite polynomial series</b>: the original problem's name for this kind of sum. It is a sum of powers of $x$, each multiplied by a fixed number, that goes on without end.</li>
+<li>$\dots$ and $\cdots$: "and so on in the same way, without end".</li>
+<li><b>Positive integer</b>, <b>natural number</b>: a whole number that is 1 or larger.</li>
+<li><b>Rational number</b>: a number that can be written exactly as one whole number divided by another, such as $\tfrac{1}{2}$ or $\tfrac{3}{7}$. Whole numbers are rational too.</li>
+<li>$\sqrt{2}$: the square root of 2. It is the positive number that gives 2 when multiplied by itself, about 1.414214. It is not a rational number.</li>
+<li>$\frac{\sqrt{13}-2}{3}$: take the square root of 13, subtract 2, then divide the result by 3.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=137">Project Euler problem 137</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

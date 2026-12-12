@@ -12,16 +12,6 @@ Problem 43: Sub-string Divisibility
 </ul><p>Find the sum of all $0$ to $9$ pandigital numbers with this property.</p>
 
 Hint:
-1. A pandigital number uses each digit from 0 to 9 exactly once
-2. The number must satisfy 7 divisibility conditions for its substrings
-3. Strategy:
-   - Generate all 0-9 pandigital numbers
-   - Check each number against the divisibility conditions
-4. Optimization:
-   - Start with the last 3 digits (d8d9d10) since they must be divisible by 17
-   - Build the number backwards, adding digits that satisfy each condition
-   - Use permutations to generate possible digit combinations
-5. Implementation:
-   - Use itertools.permutations to generate pandigital numbers
-   - Check each 3-digit substring against its corresponding prime
-   - Sum all valid numbers
+1. Check that your test accepts 1406357289.
+2. There are 3628800 arrangements of the digits 0 to 9. A program can test them all, though it takes a little while.
+3. To be faster: many arrangements fail at the very first rule. Could you build the number a few digits at a time and give up on a start as soon as it breaks a rule?

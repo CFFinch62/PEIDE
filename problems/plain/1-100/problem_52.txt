@@ -1,0 +1,34 @@
+Problem 52: Permuted Multiples
+
+<p><b>The setup</b></p>
+<p>Take a positive whole number and call it $x$. Its multiples are $2x$, $3x$, $4x$, $5x$ and $6x$. These are $x$ multiplied by 2, 3, 4, 5 and 6.</p>
+<p>Two numbers "contain the same digits" when they are written with exactly the same digits, each digit used the same number of times. The order of the digits can be different.</p>
+<p>The number $x$ is not given. Finding it is the problem.</p>
+
+<p><b>Example</b></p>
+<p>Take $x = 125874$. Its double is $2x = 251748$.</p>
+<p>125874 is written with the digits 1, 2, 4, 5, 7 and 8, each used once. So is 251748. The two numbers contain the same digits, in a different order.</p>
+<p>This example only covers $2x$. For 125874 the other multiples do not contain the same digits. For example, $3x = 377622$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Look for a positive whole number $x$ for which $x$, $2x$, $3x$, $4x$, $5x$ and $6x$ all contain the same digits as each other.</li>
+<li>Find the smallest such $x$. That number is the answer.</li>
+</ol>
+<p>The question in the original problem lists only $2x$, $3x$, $4x$, $5x$ and $6x$. Whether or not $x$ itself is included in the comparison, the answer is the same.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Positive integer</b>: a whole number that is 1 or larger.</li>
+<li>$2x$: 2 times $x$. A number written directly in front of a letter means multiply.</li>
+<li><b>Multiple</b>: the result of multiplying a number by a whole number. 251748 is a multiple of 125874.</li>
+<li><b>Digit</b>: one of the single symbols 0 to 9 used to write a number.</li>
+<li><b>Permuted</b>: rearranged. The title means multiples whose digits are a rearrangement of the digits of $x$.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=52">Project Euler problem 52</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the example: 125874 and 2 x 125874 = 251748 use the same digits.
+2. How can you test whether two numbers use exactly the same digits, whatever order they are in?
+3. x and 6x must have the same number of digits. What does that say about the first digit of x?

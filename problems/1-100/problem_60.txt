@@ -4,22 +4,6 @@ Problem 60: Prime Pair Sets
 <p>Find the lowest sum for a set of five primes for which any two primes concatenate to produce another prime.</p>
 
 Hint:
-1. We need to find five primes that can be concatenated in any order to form primes
-2. Strategy:
-   - Generate primes up to a reasonable limit
-   - For each prime, find other primes that satisfy the concatenation property
-   - Find sets of five primes that all work together
-3. Implementation:
-   - Use a sieve to generate primes
-   - Create a function to check if two primes are "compatible"
-   - Use a graph-like approach to find sets of five compatible primes
-4. Optimization:
-   - Pre-compute prime pairs that work together
-   - Use a set for prime lookups
-   - Start with smaller primes and work up
-   - Cache results of primality tests
-5. Key points:
-   - All concatenations must be prime
-   - Need to check both orders of concatenation
-   - Want the set with the lowest sum
-   - Need efficient primality testing for large numbers
+1. Check on the example: 3, 7, 109 and 673 work in every pair and add up to 792.
+2. Whether two primes work together does not depend on the other primes in the set. You can settle that once for each pair.
+3. The joined numbers are much larger than the primes themselves. Your prime test has to cope with them.

@@ -1,0 +1,59 @@
+Problem 190: Maximising a Weighted Product
+
+<p><b>The setup</b></p>
+<p>The whole number $m$ is given to you. It says how many numbers you work with.</p>
+<p>You choose $m$ numbers and call them $x_1, x_2, \dots, x_m$. The choice is free, within two rules:</p>
+<ul>
+<li>Every one of the numbers is positive (larger than 0). The numbers do not have to be whole numbers. Values such as 0.5 or 1.37 are allowed.</li>
+<li>The numbers add up to exactly $m$. As a formula: $x_1 + x_2 + \cdots + x_m = m$.</li>
+</ul>
+<p>For one such choice, work out this product:</p>
+<ol>
+<li>Take $x_1$ as it is.</li>
+<li>Take $x_2$ to the power 2.</li>
+<li>Take $x_3$ to the power 3.</li>
+<li>Continue in the same way. The last one is $x_m$ to the power $m$.</li>
+<li>Multiply all $m$ results together.</li>
+</ol>
+<p>As a formula, the product is $x_1 \cdot x_2^2 \cdot \cdots \cdot x_m^m$. The power on each number is the same as its position in the list.</p>
+<p>Different choices can give different products. Among all choices that follow the two rules, one choice gives the largest product. The original calls that best choice $S_m$. It calls the largest product $P_m$.</p>
+
+<p><b>Example</b></p>
+<p>To show how the product is worked out, take $m = 3$. The three numbers must add up to 3, and the product is $x_1 \times x_2^2 \times x_3^3$. Here are two allowed choices. They were picked only to show the calculation.</p>
+<ul>
+<li>$x_1 = 1.5$, $x_2 = 1$, $x_3 = 0.5$. The sum is 3. The product is $1.5 \times 1^2 \times 0.5^3 = 1.5 \times 1 \times 0.125 = 0.1875$.</li>
+<li>$x_1 = 1$, $x_2 = 0.5$, $x_3 = 1.5$. The sum is 3. The product is $1 \times 0.5^2 \times 1.5^3 = 1 \times 0.25 \times 3.375 = 0.84375$.</li>
+</ul>
+<p>$P_3$ is the largest product that any allowed choice of three numbers gives.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>For $m = 10$, the largest product $P_{10}$ is not a whole number. Rounding it down to a whole number gives 4112. The original writes this as $\lfloor P_{10}\rfloor = 4112$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For every whole number $m$ from 2 to 15 (both 2 and 15 are included), find $P_m$. That is the largest product that any allowed choice of $m$ numbers gives.</li>
+<li>Round each $P_m$ down to a whole number. This gives 14 whole numbers, one for each $m$.</li>
+<li>Add up the 14 whole numbers. That total is the answer.</li>
+</ol>
+<p>Round down first, then add. Do not add the unrounded values and round the total.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Real number</b>: any number on the number line, including numbers that are not whole, such as 0.5 or 1.37.</li>
+<li>$x_1, x_2, \dots, x_m$: the $m$ numbers you choose. The small lowered number is a position in the list, not a multiplication.</li>
+<li>$m$-<b>tuple</b>: an ordered list of $m$ numbers, written $(x_1, x_2, \dots , x_m)$. The order matters, because each position gets a different power.</li>
+<li>$x_2^2$: the number $x_2$ to the power 2, which is $x_2 \times x_2$. In Python, <code>x**2</code>.</li>
+<li>$\cdot$: a raised dot means multiply. $\cdots$: three dots stand for the terms that are not written out.</li>
+<li><b>Weighted product</b>: the title's name for this product, in which each number is used a different number of times.</li>
+<li><b>Maximised</b>: made as large as possible.</li>
+<li>$S_m$: the choice of $m$ numbers that gives the largest product. $P_m$: that largest product.</li>
+<li>$\lfloor x \rfloor$: the integer part of $x$. For a positive number it means: drop everything after the decimal point. $\lfloor 4112.9 \rfloor = 4112$. In Python, <code>math.floor(x)</code>.</li>
+<li>$\sum\limits_{m = 2}^{15} \lfloor P_m \rfloor$: "add up $\lfloor P_m \rfloor$ for every whole number $m$ from 2 to 15". The number under the $\sum$ sign is where $m$ starts. The number above it is where $m$ stops. Both are included.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=190">Project Euler problem 190</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

@@ -1,0 +1,51 @@
+Problem 119: Digit Power Sum
+
+<p><b>The setup</b></p>
+<p>This problem looks for whole numbers with a special property. To test a number:</p>
+<ol>
+<li>Add up its digits. Call the result the digit sum.</li>
+<li>Raise the digit sum to a power: the digit sum multiplied by itself some number of times.</li>
+<li>If some power of the digit sum equals the number you started with, the number has the property.</li>
+</ol>
+<p>The power is not given. It can be any positive whole number. A number has the property when at least one power works.</p>
+<p>One more rule: the number must have at least 2 digits. Numbers from 1 to 9 are left out.</p>
+
+<p><b>Example</b></p>
+<ul>
+<li>512 has the property. Its digit sum is $5 + 1 + 2 = 8$, and $8^3 = 8 \times 8 \times 8 = 512$.</li>
+<li>614656 has the property. Its digit sum is $6 + 1 + 4 + 6 + 5 + 6 = 28$, and $28^4 = 614656$.</li>
+</ul>
+
+<p><b>The sequence</b></p>
+<p>List every number that has the property, from smallest to largest. This list is a sequence. The number at position $n$ in the list is called $a_n$.</p>
+<p><b>A known result you can test against</b></p>
+<p>The original problem gives $a_2$ and $a_{10}$. The value of $a_1$ is added here as an extra check.</p>
+<ul>
+<li>$a_1 = 81$. This is the smallest number with the property. Its digit sum is $8 + 1 = 9$, and $9^2 = 81$.</li>
+<li>$a_2 = 512$.</li>
+<li>$a_{10} = 614656$.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>List the numbers that have the property, from smallest to largest.</li>
+<li>Find the number at position 30 in that list. This is $a_{30}$. That number is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Digit</b>: one of the characters 0 to 9 that a number is written with.</li>
+<li><b>Digit sum</b>: the result of adding up the digits of a number. The original problem calls it "the sum of its digits".</li>
+<li>$8^3$: 8 raised to the power 3, which is $8 \times 8 \times 8$. In Python, <code>8**3</code> gives 512.</li>
+<li><b>"The sum of its digits raised to some power"</b>: the original problem's wording. First add the digits, then raise that sum to a power.</li>
+<li><b>Sequence</b>: a list of numbers in a fixed order.</li>
+<li>$a_n$: the number at position $n$ of the sequence. The small lowered $n$ is a position number, not a multiplication. The original problem calls it the $n$th term.</li>
+<li>$a_{30}$: the number at position 30.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=119">Project Euler problem 119</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

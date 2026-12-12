@@ -1,0 +1,43 @@
+Problem 56: Powerful Digit Sum
+
+<p><b>The setup</b></p>
+<p>This problem looks at numbers of the form $a^b$. That is $a$ raised to the power $b$.</p>
+<ul>
+<li>$a$ and $b$ are whole numbers. They are not given. You are free to choose them.</li>
+<li>Both must be less than 100. So $a$ can be any whole number from 1 to 99, and $b$ can be any whole number from 1 to 99.</li>
+<li>$a$ and $b$ are chosen separately. They can be equal or different.</li>
+</ul>
+<p>The <b>digital sum</b> of a number is the total you get by adding its digits together. For example, $2^{10} = 1024$, and its digital sum is $1 + 0 + 2 + 4 = 7$.</p>
+
+<p><b>Example</b></p>
+<p>The original problem gives two very large numbers that have a very small digital sum.</p>
+<ul>
+<li>A googol is $10^{100}$. Written out, it is a 1 followed by 100 zeros. Its digital sum is 1.</li>
+<li>$100^{100}$ is a 1 followed by 200 zeros. Its digital sum is also 1.</li>
+</ul>
+<p>These two numbers only show what a digital sum is. Both use the power 100, which is outside the allowed range.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For every $a$ from 1 to 99 and every $b$ from 1 to 99, work out $a^b$.</li>
+<li>Work out the digital sum of each result.</li>
+<li>Find the largest digital sum. That number is the answer. The answer is not $a$, $b$ or $a^b$.</li>
+</ol>
+<p>The original problem does not say whether $a$ or $b$ may be 0. It makes no difference. With 0 allowed, the only new results are 0 and 1.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$a^b$: the number $a$ multiplied by itself, using $a$ a total of $b$ times. $2^{10}$ is ten 2s multiplied together. In Python, <code>a ** b</code>.</li>
+<li>$a, b \lt 100$: $a$ is less than 100 and $b$ is less than 100.</li>
+<li><b>Natural number</b>: a positive whole number: 1, 2, 3, and so on.</li>
+<li><b>Digital sum</b>: the sum of the digits of a number. The title calls it a digit sum.</li>
+<li><b>Googol</b>: the name of the number $10^{100}$.</li>
+<li><b>Maximum</b>: the largest.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=56">Project Euler problem 56</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. There are fewer than 10000 pairs of a and b. Every one can be tried.
+2. The answer is the largest digit sum, not the values of a and b.
+3. Python whole numbers have no size limit, so each power can be calculated exactly.

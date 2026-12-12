@@ -1,0 +1,69 @@
+Problem 183: Maximum Product of Parts
+
+<p><b>The setup</b></p>
+<p>This problem uses two whole numbers, $N$ and $k$.</p>
+<ul>
+<li>$N$ is given to you. It is a positive whole number.</li>
+<li>$k$ is the number of parts. It is not given. You are free to choose it. It can be any positive whole number: 1, 2, 3, 4, and so on.</li>
+</ul>
+<p>For one value of $N$ and one value of $k$, do this calculation:</p>
+<ol>
+<li>Split $N$ into $k$ equal parts. Each part has size $r = N/k$. The parts add up to $N$. The size $r$ does not have to be a whole number.</li>
+<li>Multiply the $k$ parts together. The result is called $P$. Because all parts are equal, $P = r^k$, which is $(N/k)^k$.</li>
+</ol>
+<p><b>The largest product, $M(N)$</b></p>
+<p>Keep $N$ fixed and try every possible $k$. Different values of $k$ can give different products $P$. The largest product that any $k$ gives is called $P_{\mathrm{max}}$. The problem also names it $M(N)$.</p>
+<p><b>Terminating or not, $D(N)$</b></p>
+<p>$M(N)$ is a fraction of two whole numbers. Write it as a decimal number. Then one of two things happens:</p>
+<ul>
+<li>The digits after the decimal point stop. This is a <b>terminating decimal</b>. In this case $D(N) = -N$.</li>
+<li>The digits after the decimal point go on forever. This is a <b>non-terminating decimal</b>. In this case $D(N) = N$.</li>
+</ul>
+<p>So $D(N)$ is either $N$ or $-N$. Its sign is the only thing that depends on $M(N)$.</p>
+
+<p><b>Example</b></p>
+<p>Take $N = 11$. Here are the products for the first few values of $k$:</p>
+<table border="1">
+<tr><th>$k$</th><th>Size of each part, $r$</th><th>Product $P = r^k$</th></tr>
+<tr><td>1</td><td>$11$</td><td>$11$</td></tr>
+<tr><td>2</td><td>$11/2 = 5.5$</td><td>$5.5^2 = 30.25$</td></tr>
+<tr><td>3</td><td>$11/3 = 3.666\dots$</td><td>$(11/3)^3 = 1331/27 = 49.296\dots$</td></tr>
+<tr><td>4</td><td>$11/4 = 2.75$</td><td>$2.75^4 = 14641/256 = 57.19140625$</td></tr>
+<tr><td>5</td><td>$11/5 = 2.2$</td><td>$2.2^5 = 51.53632$</td></tr>
+<tr><td>6</td><td>$11/6 = 1.833\dots$</td><td>$(11/6)^6 = 37.970\dots$</td></tr>
+</table>
+<p>The row for $k = 5$ is the split $11 = 2.2 + 2.2 + 2.2 + 2.2 + 2.2$.</p>
+<p>The largest product comes from $k = 4$. No other $k$ gives a larger one. So $M(11) = (11/4)^4 = 14641/256 = 57.19140625$. The digits stop, so this is a terminating decimal. Therefore $D(11) = -11$.</p>
+<p>Now take $N = 8$. The largest product comes from $k = 3$. So $M(8) = (8/3)^3 = 512/27 = 18.962962962\dots$ The digits 962 repeat forever, so this is a non-terminating decimal. Therefore $D(8) = 8$.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>Adding up $D(N)$ for every $N$ from 5 to 100 (both 5 and 100 are included) gives 2438.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For every whole number $N$ from 5 to 10000 (both 5 and 10000 are included), find $M(N)$. That is the largest product that any choice of $k$ gives for that $N$.</li>
+<li>Decide whether $M(N)$ is a terminating decimal. If it is, $D(N) = -N$. If it is not, $D(N) = N$.</li>
+<li>This gives 9996 numbers, one for each $N$. Some are positive and some are negative.</li>
+<li>Add up all 9996 numbers. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Positive integer</b>: a whole number that is 1 or larger.</li>
+<li><b>Product</b>: the result of multiplying.</li>
+<li>$r^k$: the number $r$ multiplied by itself, using $r$ a total of $k$ times. $2.2^5 = 2.2 \times 2.2 \times 2.2 \times 2.2 \times 2.2$.</li>
+<li>$N = r + r + \cdots + r$ and $P = r \times r \times \cdots \times r$: the dots stand for the parts that are not written out. There are $k$ copies of $r$ in each.</li>
+<li>$P_{\mathrm{max}}$: for one fixed $N$, the largest value of $P$ over every possible $k$.</li>
+<li>$M(N)$: another name for $P_{\mathrm{max}}$. The $N$ in brackets says which $N$ it belongs to.</li>
+<li><b>Terminating decimal</b>: a decimal number whose digits stop. $1/4 = 0.25$ is terminating.</li>
+<li><b>Non-terminating decimal</b>: a decimal number whose digits never stop. $1/3 = 0.3333\dots$ is non-terminating.</li>
+<li>$D(N)$: $N$ when $M(N)$ is non-terminating, and $-N$ when $M(N)$ is terminating.</li>
+<li>$\sum\limits_{N = 5}^{100} D(N)$: "add up $D(N)$ for every whole number $N$ from 5 to 100". The number under the $\sum$ sign is where $N$ starts. The number above it is where $N$ stops. Both are included.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=183">Project Euler problem 183</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

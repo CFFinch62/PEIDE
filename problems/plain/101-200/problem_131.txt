@@ -1,0 +1,55 @@
+Problem 131: Prime Cube Partnership
+
+<p><b>The setup</b></p>
+<p>This problem uses two whole numbers, $p$ and $n$.</p>
+<ul>
+<li>$p$ is a prime number. It is the number being tested.</li>
+<li>$n$ is not given. You are free to choose it. It can be any positive whole number: 1, 2, 3, 4, and so on, with no upper limit.</li>
+</ul>
+<p>For one value of $p$ and one value of $n$, do this calculation:</p>
+<ol>
+<li>Work out $n^3$ (which is $n \times n \times n$).</li>
+<li>Work out $n^2 \times p$ (which is $n \times n \times p$).</li>
+<li>Add the two results together.</li>
+</ol>
+<p>Then ask whether the total is a perfect cube. A perfect cube is a whole number multiplied by itself, using it 3 times, such as $12 \times 12 \times 12 = 1728$.</p>
+<p>A prime $p$ has the property this problem is about when at least one choice of $n$ makes the total a perfect cube. A prime does not have the property when no choice of $n$ does.</p>
+
+<p><b>Example</b></p>
+<p>Take $p = 19$ and $n = 8$.</p>
+<ol>
+<li>$8^3 = 512$</li>
+<li>$8^2 \times 19 = 64 \times 19 = 1216$</li>
+<li>$512 + 1216 = 1728$</li>
+</ol>
+<p>And $1728 = 12^3$, a perfect cube. So the prime 19 has the property.</p>
+<p>The original problem states two more facts:</p>
+<ul>
+<li>For each prime that has the property, exactly one value of $n$ works. For $p = 19$ that value is $n = 8$.</li>
+<li>Exactly 4 primes below 100 have the property. The prime 19 is one of them.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Look at every prime $p$ below one million. That is every prime less than 1000000.</li>
+<li>For each one, decide whether it has the property: whether some positive whole number $n$ makes $n^3 + n^2 \times p$ a perfect cube.</li>
+<li>Count the primes that have the property. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Positive integer</b>: a whole number that is 1 or larger.</li>
+<li>$n^3$: $n \times n \times n$. $n^2$: $n \times n$. In Python, <code>8 ** 3</code> gives 512.</li>
+<li>$n^2p$: $n^2$ multiplied by $p$. Letters written side by side mean multiply. The original problem writes the expression as $n^3 + n^2p$.</li>
+<li><b>Perfect cube</b>: a whole number that equals some whole number raised to the power 3. The first few are 1, 8, 27, 64, 125.</li>
+<li><b>Unique</b>: there is exactly one. The original problem says "the value of $n$ is unique".</li>
+<li><b>There exists</b>: "there is at least one".</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=131">Project Euler problem 131</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

@@ -5,7 +5,6 @@ Problem 20: Factorial Digit Sum
 <p>Find the sum of the digits in the number $100!$.</p>
 
 Hint:
-1. Calculate 100! using arbitrary-precision arithmetic
-2. Convert the result to a string
-3. Sum the digits
-4. Consider using a library for handling large numbers
+1. Check on the small case: 10! = 3628800, and its digits add up to 27.
+2. Python whole numbers have no size limit, so 100! can be calculated directly.
+3. How can a program look at the digits of a number one at a time?

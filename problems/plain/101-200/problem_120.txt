@@ -1,0 +1,52 @@
+Problem 120: Square Remainders
+
+<p><b>The setup</b></p>
+<p>This problem uses two whole numbers, $a$ and $n$.</p>
+<ul>
+<li>$a$ is given to you.</li>
+<li>$n$ is an exponent (a power). It is not given. You are free to choose it. It can be any positive whole number: 1, 2, 3, 4, and so on, with no upper limit.</li>
+</ul>
+<p>For one value of $a$ and one value of $n$, do this calculation:</p>
+<ol>
+<li>Take the number that is 1 less than $a$ and raise it to the power $n$. This is $(a - 1)^n$.</li>
+<li>Take the number that is 1 more than $a$ and raise it to the power $n$. This is $(a + 1)^n$.</li>
+<li>Add the two results together.</li>
+<li>Divide that total by $a^2$ (which is $a \times a$) and keep only the remainder.</li>
+</ol>
+<p>The remainder from step 4 is called $r$.</p>
+
+<p><b>Example</b></p>
+<p>Take $a = 7$ and $n = 3$. The value $n = 3$ is only one possible choice. It was picked to show the calculation.</p>
+<ol>
+<li>$6^3 = 216$</li>
+<li>$8^3 = 512$</li>
+<li>$216 + 512 = 728$</li>
+<li>$a^2 = 49$. Dividing 728 by 49 gives 14 with 42 left over, because $14 \times 49 = 686$ and $728 - 686 = 42$.</li>
+</ol>
+<p>So for $a = 7$ and $n = 3$, the remainder is $r = 42$.</p>
+<p>If you keep $a = 7$ and change $n$, the remainder $r$ changes too. Some values of $n$ give a smaller remainder and some give a larger one. For $a = 7$, the largest remainder that any $n$ can produce is 42. The choice $n = 3$ happens to be one that produces it.</p>
+<p>This largest remainder is called $r_{\mathrm{max}}$. So for $a = 7$, $r_{\mathrm{max}} = 42$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For every whole number $a$ from 3 to 1000 (both 3 and 1000 are included), find $r_{\mathrm{max}}$. That is the largest remainder that any choice of $n$ can produce for that $a$.</li>
+<li>This gives 998 numbers, one for each $a$.</li>
+<li>Add up all 998 numbers. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Remainder</b>: what is left over when one whole number is divided by another. 17 divided by 5 is 3 with remainder 2. In Python, <code>17 % 5</code> gives 2.</li>
+<li>$x^n$: the number $x$ multiplied by itself, using $x$ a total of $n$ times. $6^3 = 6 \times 6 \times 6$.</li>
+<li>$728 \equiv 42 \mod 49$: read this as "728 divided by 49 leaves remainder 42". The original problem writes the example this way.</li>
+<li>$3 \le a \le 1000$: $a$ is at least 3 and at most 1000.</li>
+<li>$r_{\mathrm{max}}$: for one fixed $a$, the largest value of $r$ over every possible $n$.</li>
+<li>$\sum$: "add up". $\sum r_{\mathrm{max}}$ means: add up the $r_{\mathrm{max}}$ values for every $a$ in the range.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=120">Project Euler problem 120</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

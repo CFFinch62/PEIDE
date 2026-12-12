@@ -1,0 +1,66 @@
+Problem 141: Square Progressive Numbers
+
+<p><b>The setup</b></p>
+<p>This problem combines division with remainder and a kind of number list called a geometric sequence.</p>
+<p><b>Division with remainder</b></p>
+<p>Take a positive whole number $n$ and divide it by a positive whole number $d$.</p>
+<ul>
+<li>$q$ is the quotient: how many whole times $d$ goes into $n$.</li>
+<li>$r$ is the remainder: what is left over.</li>
+</ul>
+<p>So $n = d \times q + r$, and $r$ is smaller than $d$.</p>
+
+<p><b>Three numbers in a geometric sequence</b></p>
+<p>A geometric sequence is a list of numbers in which each number is the one before it multiplied by the same fixed number. That fixed number is called the common ratio. It does not have to be a whole number.</p>
+<p>Three numbers are consecutive terms of a geometric sequence when they can stand next to each other in such a list. To test three numbers, put them in order from smallest to largest. They pass when the middle one divided by the smallest equals the largest divided by the middle one.</p>
+<p>For example, 4, 6, 9 pass: $6 \div 4 = 1.5$ and $9 \div 6 = 1.5$. The common ratio is $1.5$, which the original problem writes as $3/2$.</p>
+
+<p><b>Progressive numbers</b></p>
+<p>A positive whole number $n$ is called <b>progressive</b> when there is at least one divisor $d$ for which both of these are true:</p>
+<ol>
+<li>$d$, $q$ and $r$ are all positive whole numbers. This means the remainder $r$ is at least 1. A division that leaves remainder 0 does not qualify.</li>
+<li>The three numbers $d$, $q$ and $r$, taken in any order, are consecutive terms of a geometric sequence.</li>
+</ol>
+<p>$n$ is the number being tested. $d$ is not given. You are free to choose it. One value of $d$ that works is enough to make $n$ progressive.</p>
+
+<p><b>Example</b></p>
+<p>Take $n = 58$ and $d = 6$.</p>
+<ul>
+<li>58 divided by 6 is 9 with 4 left over, because $6 \times 9 = 54$ and $58 - 54 = 4$. So $q = 9$ and $r = 4$.</li>
+<li>The three numbers are $d = 6$, $q = 9$, $r = 4$. From smallest to largest they are 4, 6, 9.</li>
+<li>$6 \div 4 = 1.5$ and $9 \div 6 = 1.5$. They are consecutive terms of a geometric sequence.</li>
+</ul>
+<p>So 58 is progressive.</p>
+<p>Some progressive numbers are also perfect squares. Two of them are 9 and $10404 = 102^2$.</p>
+<p>For $n = 9$, take $d = 2$. 9 divided by 2 is 4 with 1 left over. The three numbers from smallest to largest are 1, 2, 4. $2 \div 1 = 2$ and $4 \div 2 = 2$. So 9 is progressive, and $9 = 3^2$ is a perfect square.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>Add up every number below one hundred thousand (less than 100000) that is both progressive and a perfect square. The total is 124657.</p>
+<p>Each number is added once, even when more than one value of $d$ works for it.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find every positive whole number $n$ below one trillion that is both progressive and a perfect square. One trillion is $10^{12}$, which is 1000000000000. The number $n$ must be less than that.</li>
+<li>Count each such $n$ once, even when more than one value of $d$ works for it.</li>
+<li>Add up all the numbers you found. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Quotient</b> and <b>remainder</b>: 58 divided by 6 gives quotient 9 and remainder 4. In Python, <code>58 // 6</code> gives 9 and <code>58 % 6</code> gives 4.</li>
+<li>$d$: the number you divide by. It is also called the divisor.</li>
+<li><b>Geometric sequence</b>: a list of numbers in which each number is the one before it multiplied by the same fixed number. 4, 6, 9, 13.5 is a geometric sequence. Each number is 1.5 times the one before.</li>
+<li><b>Common ratio</b>: that fixed multiplier. For 4, 6, 9 it is $3/2$, which is 1.5.</li>
+<li><b>Consecutive terms</b>: numbers that are next to each other in the list, with none skipped.</li>
+<li><b>Not necessarily in that order</b>: $d$, $q$ and $r$ may be rearranged before testing them. In the example, the order in the sequence is $r$, $d$, $q$.</li>
+<li><b>Perfect square</b>: a whole number that equals some whole number multiplied by itself. $10404 = 102 \times 102$.</li>
+<li><b>Positive integer</b>: a whole number that is 1 or larger.</li>
+<li>$10^{12}$: a 1 followed by 12 zeros.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=141">Project Euler problem 141</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

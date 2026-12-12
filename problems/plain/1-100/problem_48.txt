@@ -1,0 +1,33 @@
+Problem 48: Self Powers
+
+<p><b>The setup</b></p>
+<p>A self power is a whole number raised to the power of itself. For the number $n$ it is $n^n$. For example, $3^3 = 3 \times 3 \times 3 = 27$.</p>
+<p>This problem adds up self powers, starting from $1^1$ and going up one number at a time: $1^1 + 2^2 + 3^3 + \cdots$ The original problem calls this sum a series.</p>
+<p>Nothing is free to choose in this problem. The start and the end of the sum are given.</p>
+
+<p><b>Example</b></p>
+<p>Adding the self powers of the numbers 1 to 10 gives:</p>
+$$1^1 + 2^2 + 3^3 + \cdots + 10^{10} = 10405071317$$
+<p>The ten separate values are 1, 4, 27, 256, 3125, 46656, 823543, 16777216, 387420489 and 10000000000.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For every whole number $n$ from 1 to 1000 (both 1 and 1000 are included), work out $n^n$.</li>
+<li>Add up all 1000 results: $1^1 + 2^2 + 3^3 + \cdots + 1000^{1000}$.</li>
+<li>Take the last ten digits of that total. These are the ten digits at the right-hand end, kept in the same order. Those ten digits are the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$n^n$: the number $n$ multiplied by itself, using $n$ a total of $n$ times. $3^3 = 3 \times 3 \times 3$. In Python, <code>n ** n</code>.</li>
+<li>$\cdots$: "and so on in the same pattern". In $1^1 + 2^2 + 3^3 + \cdots + 10^{10}$ it stands for the terms $4^4$ to $9^9$.</li>
+<li><b>Series</b>: a sum of terms that follow a pattern.</li>
+<li><b>Last ten digits</b>: the ten digits at the right-hand end of a number. The last three digits of 10405071317 are 317.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=48">Project Euler problem 48</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: 1^1 + 2^2 + ... + 10^10 = 10405071317.
+2. Python whole numbers have no size limit, so the whole sum can be calculated directly.
+3. Only the last ten digits are asked for. Which digits of the numbers you add can affect the last ten digits of the total?

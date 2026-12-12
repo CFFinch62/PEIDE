@@ -1,0 +1,45 @@
+Problem 30: Digit Fifth Powers
+
+<p><b>The setup</b></p>
+<p>Take a whole number and pick a power, such as 4. Then do this:</p>
+<ol>
+<li>Split the number into its digits.</li>
+<li>Raise each digit to the power.</li>
+<li>Add the results.</li>
+</ol>
+<p>If the total is equal to the number you started with, the number "can be written as the sum of that power of its digits".</p>
+<p>A number with only 1 digit does not count. With 1 digit there is nothing to add, so the result is not a sum.</p>
+
+<p><b>Example</b></p>
+<p>Use the power 4 (fourth powers). Only three numbers pass the test:</p>
+$$\begin{align}
+1634 &amp;= 1^4 + 6^4 + 3^4 + 4^4\\
+8208 &amp;= 8^4 + 2^4 + 0^4 + 8^4\\
+9474 &amp;= 9^4 + 4^4 + 7^4 + 4^4
+\end{align}$$
+<p>For 1634 the steps are: the digits are 1, 6, 3 and 4. Their fourth powers are 1, 1296, 81 and 256. And $1 + 1296 + 81 + 256 = 1634$.</p>
+<p>The number 1 is not included, even though $1 = 1^4$. It has 1 digit, so $1^4$ alone is not a sum.</p>
+<p>The sum of the three numbers is $1634 + 8208 + 9474 = 19316$.</p>
+
+<p><b>What to find</b></p>
+<p>Now use the power 5 (fifth powers) in place of the power 4.</p>
+<ol>
+<li>Find every whole number with 2 or more digits that is equal to the sum of the fifth powers of its digits.</li>
+<li>Add up all the numbers you found. That total is the answer.</li>
+</ol>
+<p>The original problem gives no upper limit for the search. It does not say how many such numbers exist.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Digit</b>: one of the symbols 0 to 9 that a number is written with. The digits of 8208 are 8, 2, 0 and 8. A repeated digit is used each time it appears.</li>
+<li><b>Fourth power</b>: a number multiplied by itself, using it 4 times. $6^4 = 6 \times 6 \times 6 \times 6 = 1296$. In Python, <code>6**4</code> gives 1296.</li>
+<li><b>Fifth power</b>: a number multiplied by itself, using it 5 times. $2^5 = 2 \times 2 \times 2 \times 2 \times 2 = 32$. In Python, <code>2**5</code> gives 32.</li>
+<li>$0^4$: 0. Any power of 0 used here is 0.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=30">Project Euler problem 30</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: with fourth powers the only such numbers are 1634, 8208 and 9474.
+2. The problem gives no upper limit, so you have to find one yourself.
+3. What is the largest total that the digits of a 7-digit number could give? Compare that with the size of a 7-digit number.

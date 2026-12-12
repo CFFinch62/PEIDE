@@ -1,0 +1,61 @@
+Problem 102: Triangle Containment
+
+<p><b>The setup</b></p>
+<p>This problem is about triangles drawn on a flat grid, and about one fixed point on that grid.</p>
+
+<p><b>The grid</b></p>
+<p>Every point on the grid is given by two numbers, written $(x, y)$. These two numbers are called the co-ordinates of the point.</p>
+<ul>
+<li>$x$ says how far the point is to the right of the center. A negative $x$ means the point is to the left of the center.</li>
+<li>$y$ says how far the point is above the center. A negative $y$ means the point is below the center.</li>
+<li>The center is the point $(0, 0)$. It is called the <b>origin</b>.</li>
+</ul>
+<p>In this problem every $x$ and every $y$ is at least $-1000$ and at most $1000$.</p>
+
+<p><b>The triangles</b></p>
+<p>A triangle is given by its 3 corner points. The 3 corner points are always different points, and they always form a real triangle. They never lie on one straight line.</p>
+<p>The original problem says the points were chosen at random. That only describes where the data came from. You do not choose anything in this problem. The triangles are given to you in a file, and the origin is fixed.</p>
+<p>A triangle <b>contains the origin</b> when the origin lies inside the triangle.</p>
+
+<p><b>Example</b></p>
+<p>Here are 2 triangles. Each corner is written as a letter followed by its co-ordinates.</p>
+<ul>
+<li>Triangle $ABC$ has the corners $A(-340,495)$, $B(-153,-910)$ and $C(835,-947)$. This triangle contains the origin.</li>
+<li>Triangle $XYZ$ has the corners $X(-175,41)$, $Y(-421,-714)$ and $Z(574,-645)$. This triangle does not contain the origin.</li>
+</ul>
+<p>The original problem states these 2 results without showing how to check them.</p>
+
+<p><b>The data file</b></p>
+<p>The file <a href="https://projecteuler.net/resources/documents/0102_triangles.txt">triangles.txt</a> is a text file of about 27K. To download it, right click the link and choose 'Save Link/Target As...'. It holds the co-ordinates of 1000 triangles.</p>
+<ul>
+<li>Each line of the file is 1 triangle.</li>
+<li>Each line has 6 whole numbers separated by commas. They are the 3 corner points, one after another: $x_1, y_1, x_2, y_2, x_3, y_3$.</li>
+</ul>
+<p><b>Note from the original problem</b></p>
+<p>The first 2 triangles in the file are the 2 triangles from the example above. So line 1 is triangle $ABC$ and reads <code>-340,495,-153,-910,835,-947</code>. Line 2 is triangle $XYZ$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take each of the 1000 triangles in the file.</li>
+<li>Decide whether the origin $(0, 0)$ lies in the interior of that triangle. The interior is the region strictly inside the triangle. The 3 edges and the 3 corners are not part of the interior.</li>
+<li>Count the triangles for which it does. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Cartesian plane</b>: the flat grid described above, where every point is given by an $x$ value and a $y$ value.</li>
+<li><b>Co-ordinates</b>: the two numbers $(x, y)$ that give the position of a point.</li>
+<li><b>Origin</b>: the point $(0, 0)$.</li>
+<li><b>Interior</b>: the inside of a shape, not counting its boundary.</li>
+<li><b>Distinct</b>: different from each other.</li>
+<li>$A(-340,495)$: the point named $A$, with $x = -340$ and $y = 495$.</li>
+<li>$-1000 \le x, y \le 1000$: both $x$ and $y$ are at least $-1000$ and at most $1000$. The symbol $\le$ means "is less than or equal to".</li>
+<li><b>Triangle $ABC$</b>: the triangle whose 3 corners are the points $A$, $B$ and $C$.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=102">Project Euler problem 102</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

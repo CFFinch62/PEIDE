@@ -1,0 +1,85 @@
+Problem 186: Connectedness of a Network
+
+<p><b>The setup</b></p>
+<p>A telephone system has 1000000 (one million) users. Each user has one telephone number. The telephone numbers are the whole numbers from 0 to 999999.</p>
+<p>The system keeps a list of call records. The records are numbered 1, 2, 3, and so on, in the order the calls were made. The list has no end. Each record holds two telephone numbers: the user who made the call (the caller) and the user who was called (the called).</p>
+<p>The records are not given in a file. You produce them yourself with the formula below.</p>
+
+<p><b>The number generator</b></p>
+<p>The generator produces a sequence of numbers $S_1, S_2, S_3$ and so on. The original calls it the "Lagged Fibonacci Generator". It has two rules:</p>
+<ul>
+<li>For $k$ from 1 to 55 (both included): $S_k = [100003 - 200003k + 300007k^3] \pmod{1000000}$.</li>
+<li>For $k$ equal to 56 or more: $S_k = [S_{k-24} + S_{k-55}] \pmod{1000000}$.</li>
+</ul>
+<p>In words:</p>
+<ul>
+<li>For the first 55 numbers: multiply $k$ by 200003. Multiply $k \times k \times k$ by 300007. Start with 100003, subtract the first product and add the second product. Divide by 1000000 and keep the remainder.</li>
+<li>For every later number: go back 24 places in the sequence and take that number. Go back 55 places and take that number. Add the two. Divide by 1000000 and keep the remainder.</li>
+</ul>
+<p>Every $S_k$ is a whole number from 0 to 999999.</p>
+
+<p><b>From the generator to call records</b></p>
+<p>Record $n$ uses two numbers from the sequence, one after the other:</p>
+<ul>
+<li>$\operatorname{Caller}(n) = S_{2n-1}$</li>
+<li>$\operatorname{Called}(n) = S_{2n}$</li>
+</ul>
+<p>So record 1 uses $S_1$ and $S_2$. Record 2 uses $S_3$ and $S_4$. Record 3 uses $S_5$ and $S_6$. The pattern continues in the same way.</p>
+
+<p><b>Successful calls and misdials</b></p>
+<ul>
+<li>If the caller and the called have the same number, the user misdialled. The call fails. It is a <b>misdial</b>.</li>
+<li>Otherwise the call is a <b>successful call</b>.</li>
+</ul>
+
+<p><b>Friends</b></p>
+<ul>
+<li>When a successful call takes place between user $X$ and user $Y$, the two become friends. It does not matter which of the two made the call. $X$ is a friend of $Y$ and $Y$ is a friend of $X$.</li>
+<li>Friendships start from record 1 and are never removed.</li>
+<li>If $X$ is a friend of $Y$, and $Y$ is a friend of $Z$, then $X$ is a friend of a friend of $Z$. Longer chains work the same way: friend of a friend of a friend, and so on, with no limit on the length of the chain.</li>
+<li>A misdial creates no friendship.</li>
+</ul>
+<p>The Prime Minister (PM) is one of the users. The Prime Minister's telephone number is 524287.</p>
+
+<p><b>Example</b></p>
+<p>The original gives the first 3 records:</p>
+<div class="center">
+<table class="grid" style="margin:0 auto;"><tr><th>RecNr</th><th width="60" align="center">Caller</th><th width="60" align="center">Called</th></tr>
+<tr><td align="center">$1$</td><td align="center">$200007$</td><td align="center">$100053$</td></tr><tr><td align="center">$2$</td><td align="center">$600183$</td><td align="center">$500439$</td></tr><tr><td align="center">$3$</td><td align="center">$600863$</td><td align="center">$701497$</td></tr><tr><td align="center">$\cdots$</td><td align="center">$\cdots$</td><td align="center">$\cdots$</td></tr></table></div>
+<p>Checking record 1 with the formula:</p>
+<ul>
+<li>$S_1 = 100003 - 200003 \times 1 + 300007 \times 1 = 200007$. Dividing by 1000000 leaves remainder 200007. This is the caller.</li>
+<li>$S_2 = 100003 - 200003 \times 2 + 300007 \times 8$. That is $100003 - 400006 + 2400056 = 2100053$. Dividing by 1000000 leaves remainder 100053. This is the called.</li>
+</ul>
+<p>In record 1, user 200007 calls user 100053. The two numbers are different, so it is a successful call. Users 200007 and 100053 are now friends.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Go through the records in order: record 1, record 2, record 3, and so on.</li>
+<li>Skip every misdial. Count every successful call.</li>
+<li>After each successful call, look at this group of users: the Prime Minister, plus every user who is linked to the Prime Minister by a chain of friends of any length.</li>
+<li>Stop at the first successful call after which this group holds 99% of all users. That is 990000 of the 1000000 users, or more. The Prime Minister counts as a member of the group.</li>
+<li>The number of successful calls made up to that moment, including the last one, is the answer.</li>
+</ol>
+<p>Misdials are not counted. So the answer is the number of successful calls, which is not always the same as the record number.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$S_k$: the number at position $k$ of the sequence $S$. The small lowered $k$ is a position number, not a multiplication. $S_{k-24}$ is the number 24 positions before position $k$.</li>
+<li>$S_{1,2,3,\dots}$: the original's short way of writing $S_1, S_2, S_3, \dots$</li>
+<li>$200003k$: 200003 multiplied by $k$. $k^3$: $k \times k \times k$. In Python, <code>k**3</code>.</li>
+<li>$[\dots] \pmod{1000000}$: work out what is inside the square brackets, divide by 1000000 and keep the remainder. In Python, <code>x % 1000000</code>.</li>
+<li>$1 \le k \le 55$: $k$ is at least 1 and at most 55. $56 \le k$: $k$ is 56 or more.</li>
+<li>$\operatorname{Caller}(n)$ and $\operatorname{Called}(n)$: the two telephone numbers in record $n$.</li>
+<li><b>RecNr</b>: record number, the heading of the first column of the table.</li>
+<li><b>Lagged Fibonacci Generator</b>: the name of this kind of formula, in which each new number is made from two earlier ones. You need nothing beyond the two rules above.</li>
+<li>$99\%$: 99 out of every 100. $99\%$ of 1000000 is 990000.</li>
+<li><b>PM</b>: Prime Minister.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=186">Project Euler problem 186</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

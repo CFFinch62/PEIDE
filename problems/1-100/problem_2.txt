@@ -5,6 +5,6 @@ $$1, 2, 3, 5, 8, 13, 21, 34, 55, 89, \dots$$</p>
 <p>By considering the terms in the Fibonacci sequence whose values do not exceed four million, find the sum of the even-valued terms.</p>
 
 Hint:
-1. Generate Fibonacci numbers up to 4,000,000
-2. Check if each number is even
-3. Add the even numbers to a running total
+1. Check your method on the 10 terms listed in the problem: the even ones there add up to 44.
+2. Each new term needs only the two terms before it. You do not have to keep the whole sequence.
+3. Decide when to stop: the limit is on the value of a term, not on how many terms there are.

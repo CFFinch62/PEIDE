@@ -1,0 +1,35 @@
+Problem 8: Largest Product in a Series
+
+<p><b>The setup</b></p>
+<p>You are given the 1000-digit number below. It is one single number. It is shown on several lines only because it is too long for one line. The last digit on one line is followed directly by the first digit on the next line.</p>
+<p class="monospace break_word copy_to_clipboard">
+731671765313306249192251196744265747423553491949349698352031277450632623957831801698480186947885184385861560789112949495459501737958331952853208805511125406987471585238630507156932909632952274430435576689664895044524452316173185640309871112172238311362229893423380308135336276614282806444486645238749303589072962904915604407723907138105158593079608667017242712188399879790879227492190169972088809377665727333001053367881220235421809751254540594752243525849077116705560136048395864467063244157221553975369781797784617406495514929086256932197846862248283972241375657056057490261407972968652414535100474821663704844031<span class="red">9989</span>000889524345065854122758866688116427171479924442928230863465674813919123162824586178664583591245665294765456828489128831426076900422421902267105562632111110937054421750694165896040807198403850962455444362981230987879927244284909188845801561660979191338754992005240636899125607176060588611646710940507754100225698315520005593572972571636269561882670428252483600823257530420752963450</p>
+<p><b>Adjacent digits</b> are digits that sit next to each other in the number, with no digit skipped between them. A group of 4 adjacent digits can start at any digit, as long as all 4 digits are inside the number. The first group of 4 adjacent digits is 7316. The next group is 3167. It starts 1 digit later and overlaps the first group.</p>
+<p>The product of a group is what you get when you multiply its digits together.</p>
+
+<p><b>Example</b></p>
+<p>Look at every group of 4 adjacent digits in the number. The group with the greatest product is 9989. It is marked in <span class="red">red</span> in the number above. Its product is $9 \times 9 \times 8 \times 9 = 5832$. No other group of 4 adjacent digits has a product this large.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Look at every group of 13 adjacent digits in the 1000-digit number.</li>
+<li>For each group, multiply its 13 digits together.</li>
+<li>Find the greatest of these products. That product is the answer.</li>
+</ol>
+<p>The answer is the product. It is not the 13 digits and it is not their position in the number.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Digit</b>: one of the single characters 0 to 9 that a number is written with.</li>
+<li><b>Adjacent</b>: next to each other.</li>
+<li><b>Product</b>: the result of multiplying numbers together.</li>
+<li>$\times$: multiplied by. In Python, <code>9 * 9 * 8 * 9</code> gives 5832.</li>
+<li><b>Series</b>: in the title, this word only means the row of digits.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=8">Project Euler problem 8</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: 4 adjacent digits should give 5832, from 9 x 9 x 8 x 9.
+2. The 1000 digits are one long number. Treat it as text and pick out one digit at a time.
+3. How many different groups of 13 adjacent digits are there in 1000 digits? Is that too many to check them all?

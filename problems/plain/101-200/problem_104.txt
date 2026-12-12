@@ -1,0 +1,54 @@
+Problem 104: Pandigital Fibonacci Ends
+
+<p><b>The setup</b></p>
+<p>This problem looks at the digits at the start and at the end of Fibonacci numbers.</p>
+
+<p><b>The Fibonacci sequence</b></p>
+<p>The Fibonacci sequence is a list of numbers built by one fixed rule. The number at position $n$ is written $F_n$.</p>
+<ul>
+<li>$F_1 = 1$ and $F_2 = 1$.</li>
+<li>Every later number is the sum of the two numbers just before it: $F_n = F_{n - 1} + F_{n - 2}$.</li>
+</ul>
+<p>The sequence starts 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144. So $F_3 = 2$ and $F_{12} = 144$.</p>
+<p>The sequence is fixed. The only thing that varies in this problem is the position.</p>
+
+<p><b>What 1-9 pandigital means</b></p>
+<p>Take a group of 9 digits. The group is <b>1-9 pandigital</b> when it contains every one of the digits 1, 2, 3, 4, 5, 6, 7, 8 and 9. The digits can be in any order.</p>
+<p>There are 9 digits in the group and 9 digits to contain. So each digit from 1 to 9 appears exactly once, and the digit 0 does not appear.</p>
+<p>This problem looks at two groups of digits in a Fibonacci number:</p>
+<ul>
+<li>The <b>first nine digits</b>: the 9 digits at the left end of the number.</li>
+<li>The <b>last nine digits</b>: the 9 digits at the right end of the number.</li>
+</ul>
+
+<p><b>Example</b></p>
+<ul>
+<li>$F_{541}$ has 113 digits. Its last nine digits are 839725641. That group is 1-9 pandigital. $F_{541}$ is the first Fibonacci number whose last nine digits are 1-9 pandigital. No earlier position has this property.</li>
+<li>$F_{2749}$ has 575 digits. Its first nine digits are 143726895. That group is 1-9 pandigital. $F_{2749}$ is the first Fibonacci number whose first nine digits are 1-9 pandigital. No earlier position has this property.</li>
+</ul>
+<p>Neither of these two numbers has both properties. The first nine digits of $F_{541}$ are 516212329. The last nine digits of $F_{2749}$ are 002250249. Neither group is 1-9 pandigital.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Go through the Fibonacci numbers in order: $F_1$, $F_2$, $F_3$, and so on.</li>
+<li>Find the first one for which both of these are true at once: its first nine digits are 1-9 pandigital, and its last nine digits are 1-9 pandigital.</li>
+<li>Call the position of that Fibonacci number $k$. It is the position in the sequence, not the Fibonacci number itself. That position $k$ is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Sequence</b>: a list of numbers in a fixed order.</li>
+<li>$F_n$: the Fibonacci number at position $n$. The small lowered $n$ is a position number, not a multiplication.</li>
+<li>$F_{n - 1}$ and $F_{n - 2}$: the Fibonacci numbers 1 position and 2 positions before $F_n$.</li>
+<li><b>Recurrence relation</b>: a rule that builds each number in a sequence from the numbers before it. Here the rule is $F_n = F_{n - 1} + F_{n - 2}$.</li>
+<li><b>Digit</b>: one of the characters 0 to 9 that a number is written with. The number 144 has 3 digits.</li>
+<li><b>1-9 pandigital</b>: containing each of the digits 1 to 9 exactly once, in any order. The original problem writes this as $1$-$9$ pandigital.</li>
+<li><b>First</b>: when the original problem says "the first Fibonacci number for which", it means the one at the smallest position.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=104">Project Euler problem 104</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

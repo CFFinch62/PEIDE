@@ -1,0 +1,48 @@
+Problem 195: $60$-degree Triangle Inscribed Circles
+
+<p><b>The setup</b></p>
+<p><b>60-degree triangles</b></p>
+<p>The original gives the name <b>$60$-degree triangle</b> to a triangle that follows both of these rules:</p>
+<ul>
+<li>The lengths of all 3 sides are whole numbers.</li>
+<li>Exactly one of its 3 angles is 60 degrees. The other two angles are not 60 degrees.</li>
+</ul>
+<p>A triangle with 3 equal sides has three angles of 60 degrees, not exactly one. So it is not a 60-degree triangle.</p>
+<p>For illustration, the triangle with sides 3, 7 and 8 is a 60-degree triangle. Its angles are 60 degrees, about 21.8 degrees and about 98.2 degrees.</p>
+<p><b>The inscribed circle</b></p>
+<p>Inside every triangle there is exactly one circle that touches all 3 sides. It is called the inscribed circle. It is the largest circle that fits inside the triangle. Its radius is called $r$.</p>
+<p>The radius $r$ does not have to be a whole number. For the triangle with sides 3, 7 and 8, $r$ is about 1.1547.</p>
+<p><b>Counting</b></p>
+<p>A triangle is identified by its 3 side lengths. Two triangles with the same 3 side lengths are the same triangle and are counted once, no matter how they are turned or flipped. Two triangles with the same shape but different sizes, such as sides 3, 7, 8 and sides 6, 14, 16, are different triangles.</p>
+<p>$T(n)$ is the number of 60-degree triangles for which $r \le n$. A triangle whose $r$ is exactly $n$ is included.</p>
+
+<p><b>Known results you can test against</b></p>
+<ul>
+<li>$T(100) = 1234$. There are 1234 60-degree triangles whose inscribed circle has a radius of 100 or less.</li>
+<li>$T(1000) = 22767$</li>
+<li>$T(10000) = 359912$</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every 60-degree triangle. There is no limit on the side lengths.</li>
+<li>Count the ones whose inscribed circle has a radius $r$ of 1053779 or less.</li>
+<li>That count is $T(1053779)$. It is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Integer sided triangle</b>: a triangle whose 3 side lengths are whole numbers.</li>
+<li><b>Degrees</b>: the unit for measuring angles. A full turn is 360 degrees. The 3 angles of any triangle add up to 180 degrees.</li>
+<li><b>Inscribed circle</b>: the circle inside a triangle that touches all 3 sides.</li>
+<li><b>Radius</b>: the distance from the center of a circle to the circle itself.</li>
+<li>$r \le n$: $r$ is less than or equal to $n$.</li>
+<li>$T(n)$: the number of 60-degree triangles with $r \le n$. The $n$ in brackets is the limit on the radius.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=195">Project Euler problem 195</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

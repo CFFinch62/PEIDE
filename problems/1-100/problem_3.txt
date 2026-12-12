@@ -4,6 +4,6 @@ Problem 3: Largest Prime Factor
 <p>What is the largest prime factor of the number $600851475143$?</p>
 
 Hint:
-1. Find all prime factors of the given number
-2. Return the largest one
-3. Consider using trial division or more efficient methods
+1. Work the example by hand first: how would you break 13195 down into 5 x 7 x 13 x 29?
+2. When you find a number that divides evenly, what is left to factor afterwards?
+3. Each time you divide a factor out, the number that remains gets smaller. How does that change how far you still need to look?

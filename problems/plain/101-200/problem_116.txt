@@ -1,0 +1,75 @@
+Problem 116: Red, Green or Blue Tiles
+
+<p><b>The setup</b></p>
+<p>Picture a row of grey square tiles in a straight line. Each grey tile is 1 unit long. A row that is 5 units long has 5 grey tiles.</p>
+<p>Some of the grey tiles are replaced with longer colored tiles. There are 3 kinds of colored tile:</p>
+<ul>
+<li>A red tile is 2 units long. It replaces 2 grey tiles that are next to each other.</li>
+<li>A green tile is 3 units long. It replaces 3 grey tiles that are next to each other.</li>
+<li>A blue tile is 4 units long. It replaces 4 grey tiles that are next to each other.</li>
+</ul>
+<p>The rules are:</p>
+<ul>
+<li>Colors cannot be mixed. One row uses red tiles only, or green tiles only, or blue tiles only.</li>
+<li>At least 1 colored tile must be used. The row that is all grey does not count.</li>
+<li>Any number of colored tiles can be used, as long as they fit.</li>
+<li>Colored tiles lie fully inside the row and do not overlap.</li>
+<li>Colored tiles are allowed to touch each other. No grey tile is needed between them.</li>
+</ul>
+<p>You are free to choose the color, how many tiles of that color to use and where each one goes. Each different result is 1 way.</p>
+
+<p><b>Example</b></p>
+<p>Take a row that is 5 units long.</p>
+<p>With red tiles there are exactly 7 ways.</p>
+
+<div class="center">
+<img src="resources/images/0116_1.png" alt="png116_1.png">
+</div>
+
+<p>The picture shows the 7 ways:</p>
+<ul>
+<li>One red tile: 4 ways. The tile can start at square 1, 2, 3 or 4. The other 3 squares stay grey.</li>
+<li>Two red tiles: 3 ways. The two tiles cover 4 squares and 1 square stays grey. The grey square can be at the right end, in the middle between the two red tiles, or at the left end.</li>
+</ul>
+<p>With green tiles there are 3 ways.</p>
+
+<div class="center">
+<img src="resources/images/0116_2.png" alt="png116_2.png">
+</div>
+
+<p>The picture shows the 3 ways. One green tile can start at square 1, 2 or 3. The other 2 squares stay grey.</p>
+<p>With blue tiles there are 2 ways.</p>
+
+<div class="center">
+<img src="resources/images/0116_3.png" alt="png116_3.png">
+</div>
+
+<p>The picture shows the 2 ways. One blue tile can start at square 1 or 2. The other square stays grey.</p>
+<p>Colors cannot be mixed, so the total for a row that is 5 units long is $7 + 3 + 2 = 12$ ways.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take a row that is 50 units long.</li>
+<li>Count the ways using red tiles only, with at least 1 red tile.</li>
+<li>Count the ways using green tiles only, with at least 1 green tile.</li>
+<li>Count the ways using blue tiles only, with at least 1 blue tile.</li>
+<li>Add the 3 counts. That total is the answer.</li>
+</ol>
+
+<p><b>Note from the original problem</b></p>
+<p>This is related to <a href="https://projecteuler.net/problem=117">Problem 117</a>.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Unit</b>: the length of 1 grey square tile.</li>
+<li><b>Oblong tile</b>: a tile that is longer than it is wide. Here it means the red, green and blue tiles.</li>
+<li><b>Row measuring five units in length</b>: a row of 5 squares.</li>
+<li><b>Colors cannot be mixed</b>: a single row never holds tiles of two different colors, apart from grey.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=116">Project Euler problem 116</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

@@ -5,21 +5,6 @@ Problem 70: Totient Permutation
 <p>Find the value of $n$, $1 \lt n \lt 10^7$, for which $\phi(n)$ is a permutation of $n$ and the ratio $n/\phi(n)$ produces a minimum.</p>
 
 Hint:
-1. We need to find n where φ(n) is a permutation of n and n/φ(n) is minimized
-2. Strategy:
-   - Calculate φ(n) for numbers up to 10⁷
-   - Check if n and φ(n) are permutations
-   - Track minimum n/φ(n) ratio among valid cases
-3. Implementation:
-   - Use Euler's product formula for φ(n)
-   - Convert numbers to sorted strings to check permutation
-   - Handle large numbers efficiently
-4. Optimization:
-   - Consider that n/φ(n) is minimized for prime numbers
-   - Look for numbers with few prime factors
-   - Use patterns in totient values
-5. Key points:
-   - Need to find permutation pairs
-   - Want minimum ratio n/φ(n)
-   - Consider relationship between n and its totient
-   - Balance between permutation and ratio requirements
+1. Check on the example: phi(87109) = 79180.
+2. n/phi(n) is small when phi(n) is close to n. What kinds of numbers have phi(n) close to n?
+3. For a prime p, phi(p) = p - 1. Can p - 1 ever use exactly the same digits as p? If not, what is the next best kind of number?

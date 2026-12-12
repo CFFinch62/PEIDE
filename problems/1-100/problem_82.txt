@@ -16,21 +16,6 @@ $$
 <p>Find the minimal path sum from the left column to the right column in <a href="https://projecteuler.net/resources/documents/0082_matrix.txt">matrix.txt</a> (right click and "Save Link/Target As..."), a 31K text file containing an $80$ by $80$ matrix.</p>
 
 Hint:
-1. We need to find minimal path sum in 80x80 matrix with more movement options
-2. Strategy:
-   - Use dynamic programming with more states
-   - Consider all possible starting points
-   - Track minimum path to each cell
-3. Implementation:
-   - Read matrix from file
-   - Create DP table for each column
-   - Update paths considering up/down/right moves
-4. Optimization:
-   - Process columns in order
-   - Store only necessary information
-   - Use efficient update rules
-5. Key points:
-   - Can move up, down, or right
-   - Start from any left column cell
-   - End at any right column cell
-   - Consider all possible paths
+1. Check on the 5 by 5 example: the smallest total is 994.
+2. The path may start in any row of the left column and end in any row of the right column.
+3. Within one column a good path runs up or runs down, but never both. Why not?

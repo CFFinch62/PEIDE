@@ -1,0 +1,40 @@
+Problem 100: Arranged Probability
+
+<p><b>The setup</b></p>
+<p>A box contains colored discs. Each disc is blue or red. Two discs are taken from the box at random, one after the other. The first disc is not put back before the second disc is taken.</p>
+<p>$P(\text{BB})$ is the probability that both of the discs taken are blue.</p>
+<p>The number of blue discs and the number of red discs are free. The original calls each choice of these 2 numbers an arrangement. This problem is about the arrangements for which $P(\text{BB})$ is exactly $1/2$. That is a chance of exactly $50\%$.</p>
+
+<p><b>Example</b></p>
+<p>A box contains 21 discs: 15 blue discs and 6 red discs.</p>
+<ol>
+<li>The first disc is taken. 15 of the 21 discs are blue. The probability that the first disc is blue is $15/21$.</li>
+<li>If the first disc was blue, 20 discs are left and 14 of them are blue. The probability that the second disc is also blue is $14/20$.</li>
+<li>The probability of taking two blue discs is the product: $P(\text{BB}) = (15/21) \times (14/20) = 210/420 = 1/2$.</li>
+</ol>
+<p>The next such arrangement is a box containing 85 blue discs and 35 red discs. That is 120 discs in total. The check: $(85/120) \times (84/119) = 7140/14280 = 1/2$.</p>
+<p>"Next" refers to the total number of discs. No total between 21 and 120 allows a chance of exactly $50\%$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Go on through the arrangements with a chance of exactly $50\%$, in order of the total number of discs in the box.</li>
+<li>Find the first arrangement that contains over $10^{12} = 1\,000\,000\,000\,000$ discs in total. "Over" means more than. The total counts the blue discs and the red discs together.</li>
+<li>Find the number of blue discs in that box. That number is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>At random</b>: every disc in the box is equally likely to be taken.</li>
+<li><b>Probability</b>: how likely something is, as a number from 0 (never) to 1 (always). A probability of $1/2$ is the same as a $50\%$ chance.</li>
+<li>$P(\text{BB})$: the probability of taking blue and then blue.</li>
+<li>$15/21$: a fraction, 15 divided by 21.</li>
+<li><b>Arrangement</b>: a number of blue discs together with a number of red discs.</li>
+<li>$10^{12}$: 10 multiplied by itself, using 10 a total of 12 times. It is 1 followed by 12 zeros: $1\,000\,000\,000\,000$. In Python, <code>10 ** 12</code>.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=100">Project Euler problem 100</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the examples: 15 blue discs out of 21, and 85 blue discs out of 120.
+2. The chance of two blue discs is (blue / total) x ((blue - 1) / (total - 1)). Check that this gives exactly 1/2 for both examples.
+3. Searching every total above 10^12 one at a time would run for hours. Find the next few arrangements after 21 and 120 with a small search, then look at how the numbers grow from one to the next.

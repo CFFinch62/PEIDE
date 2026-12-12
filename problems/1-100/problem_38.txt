@@ -11,11 +11,6 @@ $$\begin{align}
 <p>What is the largest $1$ to $9$ pandigital $9$-digit number that can be formed as the concatenated product of an integer with $(1,2, \dots, n)$ where $n \gt 1$?</p>
 
 Hint:
-1. The number must be a 9-digit pandigital number
-2. The base number must be such that when multiplied by 1, 2, ..., n and concatenated, it forms a 9-digit number
-3. The base number must be less than 10000 (since 10000 × 1 × 2 = 20000, which would require at least 10 digits when concatenated)
-4. For each potential base number:
-   - Multiply by 1, 2, ..., n until the concatenated result has 9 digits
-   - Check if the result is pandigital
-   - Keep track of the largest pandigital number found
-5. Note that the base number must be such that the concatenated product is exactly 9 digits
+1. Check on the examples: 192 gives 192384576, and 9 gives 918273645.
+2. n must be at least 2, so the starting number is multiplied by at least 1 and 2. What does that say about how many digits the starting number can have?
+3. The example 918273645 already starts with 9. What must the starting number of any larger result begin with?

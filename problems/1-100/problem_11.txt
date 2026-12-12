@@ -26,7 +26,6 @@ Problem 11: Largest Product in a Grid
 <p>What is the greatest product of four adjacent numbers in the same direction (up, down, left, right, or diagonally) in the $20 \times 20$ grid?</p>
 
 Hint:
-1. Consider all possible sequences of 4 adjacent numbers in all directions
-2. Calculate the product of each sequence
-3. Keep track of the maximum product found
-4. Pay attention to grid boundaries
+1. Check that your method finds the example line: 26 x 63 x 78 x 14 = 1788696.
+2. List the directions a line can run. Remember that a diagonal can slope down to the right or down to the left.
+3. What happens when a line of 4 would run past the edge of the grid? Decide how your program avoids that.

@@ -1,0 +1,61 @@
+Problem 88: Product-sum Numbers
+
+<p><b>The setup</b></p>
+<p>Take a collection of $k$ positive whole numbers, where $k$ is at least 2. The numbers are called $a_1, a_2, \dots, a_k$.</p>
+<ul>
+<li>The same number may appear more than once in the collection.</li>
+<li>The number 1 is allowed.</li>
+</ul>
+<p>Do 2 calculations with the collection:</p>
+<ol>
+<li>Add all $k$ numbers. This is the sum.</li>
+<li>Multiply all $k$ numbers. This is the product.</li>
+</ol>
+<p>If the sum and the product are the same number $N$, then $N$ is called a <b>product-sum number</b>. In the original's notation: $N = a_1 + a_2 + \cdots + a_k = a_1 \times a_2 \times \cdots \times a_k$.</p>
+<p>For example, 6 is a product-sum number, because $1 + 2 + 3 = 6$ and $1 \times 2 \times 3 = 6$. Here $k = 3$.</p>
+
+<p><b>Minimal product-sum numbers</b></p>
+<p>Now fix the size $k$ of the collection. The numbers in the collection are free. Different collections of size $k$ can give different product-sum numbers. The smallest $N$ that any collection of exactly $k$ numbers can give is called the <b>minimal product-sum number</b> for $k$.</p>
+
+<p><b>Example</b></p>
+<p>These are the minimal product-sum numbers for $k = 2, 3, 4, 5$ and $6$:</p>
+<table border="1">
+<tr><th>$k$</th><th>Minimal product-sum number</th><th>As a product</th><th>As a sum</th></tr>
+<tr><td>2</td><td>4</td><td>$2 \times 2$</td><td>$2 + 2$</td></tr>
+<tr><td>3</td><td>6</td><td>$1 \times 2 \times 3$</td><td>$1 + 2 + 3$</td></tr>
+<tr><td>4</td><td>8</td><td>$1 \times 1 \times 2 \times 4$</td><td>$1 + 1 + 2 + 4$</td></tr>
+<tr><td>5</td><td>8</td><td>$1 \times 1 \times 2 \times 2 \times 2$</td><td>$1 + 1 + 2 + 2 + 2$</td></tr>
+<tr><td>6</td><td>12</td><td>$1 \times 1 \times 1 \times 1 \times 2 \times 6$</td><td>$1 + 1 + 1 + 1 + 2 + 6$</td></tr>
+</table>
+<p>The 5 values are 4, 6, 8, 8 and 12. The value 8 appears for $k = 4$ and again for $k = 5$. When the values are added, a value that appears more than once is counted only once.</p>
+<p>So for $k$ from 2 to 6, the sum of all the minimal product-sum numbers is $4 + 6 + 8 + 12 = 30$.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>For $k$ from 2 to 12 (11 values of $k$), the different minimal product-sum numbers are 4, 6, 8, 12, 15 and 16. Their sum is $4 + 6 + 8 + 12 + 15 + 16 = 61$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For every $k$ from 2 to 12000 (both 2 and 12000 are included), find the minimal product-sum number for $k$.</li>
+<li>Make a list of the different values found. A value that is the minimal product-sum number for more than one $k$ goes in the list once.</li>
+<li>Add up the values in the list. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Natural number</b>: a positive whole number: 1, 2, 3, and so on.</li>
+<li><b>Sum</b>: the result of adding. <b>Product</b>: the result of multiplying.</li>
+<li>$k$: how many numbers are in the collection.</li>
+<li>$a_1, a_2, \dots, a_k$: the $k$ numbers in the collection. The small lowered number is a label (1st, 2nd, and so on). It is not a multiplication.</li>
+<li>$\dots$ and $\cdots$: "and so on, in the same pattern".</li>
+<li>$\{a_1, a_2, \dots, a_k\}$: the original writes the collection in curly brackets and calls it a set. In this problem a set may hold the same number more than once, as in $2 \times 2$.</li>
+<li>$\{4, 6, 8, 12, 15, 16\}$: the original's way of writing the list of different values.</li>
+<li>$2 \le k \le 12000$: $k$ is at least 2 and at most 12000.</li>
+<li><b>Minimal</b>: smallest.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=88">Project Euler problem 88</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small cases: for k from 2 to 6 the total is 30, and for k from 2 to 12 it is 61.
+2. Any set of factors can be padded with 1s. The 1s change the sum but not the product. How many 1s does a set of factors need before its sum reaches its product?
+3. So it may be easier to start from products of numbers and work out which k each one serves, than to start from k.

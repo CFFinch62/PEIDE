@@ -1,0 +1,42 @@
+Problem 9: Special Pythagorean Triplet
+
+<p><b>The setup</b></p>
+<p>This problem uses three positive whole numbers called $a$, $b$ and $c$. They are not given. You have to find them.</p>
+<p>The three numbers are a Pythagorean triplet when both of these rules are true:</p>
+<ol>
+<li>$a$ is smaller than $b$, and $b$ is smaller than $c$. The original writes this as $a \lt b \lt c$.</li>
+<li>The square of $a$ plus the square of $b$ equals the square of $c$:
+$$a^2 + b^2 = c^2.$$</li>
+</ol>
+
+<p><b>Example</b></p>
+<p>The numbers $a = 3$, $b = 4$, $c = 5$ are a Pythagorean triplet.</p>
+<ol>
+<li>3 is smaller than 4, and 4 is smaller than 5.</li>
+<li>$3^2 + 4^2 = 9 + 16 = 25 = 5^2$.</li>
+</ol>
+<p>For this triplet, $a + b + c = 3 + 4 + 5 = 12$, and the product $abc$ is $3 \times 4 \times 5 = 60$.</p>
+
+<p><b>What to find</b></p>
+<p>There is exactly one Pythagorean triplet for which $a + b + c = 1000$.</p>
+<ol>
+<li>Find that triplet.</li>
+<li>Multiply its three numbers together: $a \times b \times c$. That product is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Natural numbers</b>: the original's name for the positive whole numbers 1, 2, 3, and so on.</li>
+<li><b>Triplet</b>: a group of three numbers.</li>
+<li>$a^2$: the square of $a$, which is $a \times a$. In Python, <code>a ** 2</code>.</li>
+<li>$\lt$: "is less than".</li>
+<li>$abc$: the three letters written side by side mean multiply. $abc$ is $a \times b \times c$.</li>
+<li><b>Product</b>: the result of multiplying numbers together.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=9">Project Euler problem 9</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check that your test accepts 3, 4, 5: 9 + 16 = 25.
+2. If you choose a and b, is there any choice left for c when the three must add up to 1000?
+3. With that in mind, how many pairs of a and b are there to try? Is that too many?

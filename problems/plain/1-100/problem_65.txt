@@ -1,0 +1,93 @@
+Problem 65: Convergents of $e$
+
+<p><b>The setup</b></p>
+<p>This problem uses a special way of writing a number, called a continued fraction. Cutting a continued fraction short gives an ordinary fraction, called a convergent. The problem asks about one particular convergent of the number $e$.</p>
+
+<p><b>What a continued fraction is</b></p>
+<p>A continued fraction writes a number as a whole number, plus 1 divided by (a whole number, plus 1 divided by (a whole number, plus ...)). It can go on forever. For example, the square root of 2 can be written like this:</p>
+<p>$$\sqrt{2} = 1 + \dfrac{1}{2 + \dfrac{1}{2 + \dfrac{1}{2 + \dfrac{1}{2 + ...}}}}$$</p>
+<p>The whole numbers that appear, read from the top down, are called the terms. Here the terms are 1, then 2, 2, 2, 2, and so on forever.</p>
+<p>The original has a short notation for the list of terms:</p>
+<ul>
+<li>$\sqrt{2} = [1; (2)]$. The first term comes before the semicolon. Round brackets mean "repeat this forever". So the terms are 1, 2, 2, 2, 2, ...</li>
+<li>$\sqrt{23} = [4; (1, 3, 1, 8)]$. The terms are 4, then 1, 3, 1, 8, then 1, 3, 1, 8 again, and so on forever.</li>
+</ul>
+
+<p><b>What a convergent is</b></p>
+<p>Keep only the first few terms of a continued fraction and throw the rest away. What is left is a finite calculation. Work it out as one ordinary fraction in lowest terms. That fraction is a convergent.</p>
+<ul>
+<li>The 1st convergent uses only the 1st term.</li>
+<li>The 2nd convergent uses the first 2 terms.</li>
+<li>The 3rd convergent uses the first 3 terms.</li>
+<li>In general, the $k$th convergent uses the first $k$ terms. The term before the semicolon counts as the 1st term.</li>
+</ul>
+
+<p><b>Example</b></p>
+<p>The terms for $\sqrt{2}$ are 1, 2, 2, 2, 2, ... The 1st convergent uses only the term 1, so it is 1. The original shows the 2nd, 3rd, 4th and 5th convergents:</p>
+<p>$$\begin{align}
+&amp;1 + \dfrac{1}{2} &amp;= \dfrac{3}{2} \\
+&amp;1 + \dfrac{1}{2 + \dfrac{1}{2}} &amp;= \dfrac{7}{5}\\
+&amp;1 + \dfrac{1}{2 + \dfrac{1}{2 + \dfrac{1}{2}}} &amp;= \dfrac{17}{12}\\
+&amp;1 + \dfrac{1}{2 + \dfrac{1}{2 + \dfrac{1}{2 + \dfrac{1}{2}}}} &amp;= \dfrac{41}{29}
+\end{align}$$</p>
+<p>The second line is the 3rd convergent. It uses the terms 1, 2, 2. Working from the bottom up:</p>
+<ol>
+<li>$2 + \dfrac{1}{2} = \dfrac{5}{2}$</li>
+<li>1 divided by $\dfrac{5}{2}$ is $\dfrac{2}{5}$</li>
+<li>$1 + \dfrac{2}{5} = \dfrac{7}{5}$</li>
+</ol>
+<p>The first 10 convergents for $\sqrt{2}$ are:</p>
+<p>$$1, \dfrac{3}{2}, \dfrac{7}{5}, \dfrac{17}{12}, \dfrac{41}{29}, \dfrac{99}{70}, \dfrac{239}{169}, \dfrac{577}{408}, \dfrac{1393}{985}, \dfrac{3363}{2378}, ...$$</p>
+<p>The original states this as a fact: for a square root, these convergents are the best approximations to the square root that fractions can give.</p>
+
+<p><b>The continued fraction for $e$</b></p>
+<p>$e$ is a fixed number that is important in mathematics. Its value is $2.71828\dots$ In Python it is <code>math.e</code>. The original gives its continued fraction:</p>
+<p>$$e = [2; 1, 2, 1, 1, 4, 1, 1, 6, 1, ... , 1, 2k, 1, ...]$$</p>
+<p>There are no round brackets here, so there is no block that repeats. Instead the terms follow a pattern:</p>
+<ul>
+<li>The 1st term is 2.</li>
+<li>After that, the terms come in groups of 3. Each group is $1, 2k, 1$, where $2k$ means $2 \times k$.</li>
+<li>The first group uses $k = 1$, the next uses $k = 2$, the next uses $k = 3$, and so on. So the groups are $1, 2, 1$ and then $1, 4, 1$ and then $1, 6, 1$ and then $1, 8, 1$, and so on forever.</li>
+</ul>
+<p>So the terms for $e$ are: 2, 1, 2, 1, 1, 4, 1, 1, 6, 1, 1, 8, 1, ...</p>
+<p>The first 10 convergents for $e$ are:</p>
+<p>$$2, 3, \dfrac{8}{3}, \dfrac{11}{4}, \dfrac{19}{7}, \dfrac{87}{32}, \dfrac{106}{39}, \dfrac{193}{71}, \dfrac{1264}{465}, \dfrac{1457}{536}, ...$$</p>
+<ul>
+<li>The 1st convergent uses the term 2. It is 2.</li>
+<li>The 2nd convergent uses the terms 2, 1. It is $2 + \dfrac{1}{1} = 3$.</li>
+<li>The 3rd convergent uses the terms 2, 1, 2. It is $2 + \dfrac{1}{1 + \dfrac{1}{2}} = \dfrac{8}{3}$.</li>
+<li>The 10th convergent uses the first 10 terms: 2, 1, 2, 1, 1, 4, 1, 1, 6, 1. It is $\dfrac{1457}{536}$.</li>
+</ul>
+<p>The numerator of the 10th convergent is 1457. The sum of its digits is $1 + 4 + 5 + 7 = 17$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take the first 100 terms of the continued fraction for $e$. The leading 2 is the 1st term.</li>
+<li>Work out the 100th convergent. Write it as one fraction in lowest terms.</li>
+<li>Take the numerator of that fraction.</li>
+<li>Add up the digits of the numerator. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Fraction</b>: one whole number divided by another, written $\dfrac{3}{2}$ or 3/2.</li>
+<li><b>Numerator</b>: the top number of a fraction. <b>Denominator</b>: the bottom number. In $\dfrac{1457}{536}$ the numerator is 1457 and the denominator is 536.</li>
+<li><b>Lowest terms</b>: the numerator and the denominator share no common factor larger than 1. $\dfrac{6}{4}$ is not in lowest terms. $\dfrac{3}{2}$ is. In Python, <code>fractions.Fraction(6, 4)</code> gives <code>Fraction(3, 2)</code>.</li>
+<li><b>Continued fraction</b>: the stacked form shown at the top, or the list of its terms.</li>
+<li><b>Infinite</b>: going on forever.</li>
+<li>$[1; (2)]$: the term 1, followed by 2 repeated forever. <i>Ad infinitum</i> is Latin for "forever".</li>
+<li><b>Convergent</b>: the fraction you get by keeping only the first terms of a continued fraction. The original also calls the convergents "partial values".</li>
+<li><b>Rational approximation</b>: a fraction that is close to a number.</li>
+<li>$\sqrt{2}$: the square root of 2, the positive number that gives 2 when multiplied by itself. It is $1.41421\dots$</li>
+<li>$2k$: $2 \times k$.</li>
+<li><b>Sum of digits</b>: add the digits of a number. For 1457 that is $1 + 4 + 5 + 7 = 17$.</li>
+<li>$10$<sup>th</sup>, $100$<sup>th</sup>: 10th, 100th.</li>
+<li>$...$: "and so on".</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=65">Project Euler problem 65</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the list in the problem: the 10th convergent is 1457/536.
+2. Keep the top and the bottom of each fraction as whole numbers. Python whole numbers have no size limit.
+3. Work one convergent out by hand, starting from its last term and going backwards. Then compare the convergents in the list: can each one be found from the two before it?

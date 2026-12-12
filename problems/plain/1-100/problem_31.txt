@@ -1,0 +1,35 @@
+Problem 31: Coin Sums
+
+<p><b>The setup</b></p>
+<p>The money in this problem is United Kingdom currency. It uses the pound (£) and pence (p). £1 is 100p.</p>
+<p>There are 8 kinds of coin:</p>
+<p>1p, 2p, 5p, 10p, 20p, 50p, £1 (100p), and £2 (200p).</p>
+<p>You have as many coins of each kind as you want.</p>
+<p>A <b>way</b> of making an amount is a choice of how many coins of each kind to use, so that the coins add up to exactly that amount. You may use any number of coins in total. You may use none of some kinds.</p>
+<p>Two ways are different when they use a different number of coins of at least one kind. The order of the coins does not matter.</p>
+
+<p><b>Example</b></p>
+<p>This is one way to make £2:</p>
+<p>1×£1 + 1×50p + 2×20p + 1×5p + 1×2p + 3×1p</p>
+<p>It uses one £1 coin, one 50p coin, two 20p coins, one 5p coin, one 2p coin and three 1p coins. It uses no 10p coins and no £2 coins. In pence: $100 + 50 + 40 + 5 + 2 + 3 = 200$, and 200p is £2.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>The amount to make is £2, which is 200p.</li>
+<li>Count every different way of making exactly 200p from the 8 kinds of coin. A single £2 coin is one of the ways.</li>
+<li>That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>£</b>: pound. <b>p</b>: pence. £1 = 100p and £2 = 200p.</li>
+<li><b>2×20p</b>: two 20p coins, worth 40p together.</li>
+<li><b>In general circulation</b>: in everyday use.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=31">Project Euler problem 31</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Try a smaller case by hand first: list the ways to make 10p.
+2. 5p + 2p and 2p + 5p are the same way. How can you list the ways so that each one appears only once?
+3. Suppose you know the number of ways to make every amount using only the smaller coins. How does allowing one more kind of coin change those numbers?

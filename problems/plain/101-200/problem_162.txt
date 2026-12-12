@@ -1,0 +1,53 @@
+Problem 162: Hexadecimal Numbers
+
+<p><b>The setup</b></p>
+<p>This problem is about whole numbers written in hexadecimal. Hexadecimal is a way of writing numbers that uses 16 different digits instead of the usual 10. The 16 digits are:</p>
+$$0,1,2,3,4,5,6,7,8,9,\mathrm A,\mathrm B,\mathrm C,\mathrm D,\mathrm E,\mathrm F$$
+<p>The digits 0 to 9 have their usual values. The digit $\mathrm A$ has the value 10, $\mathrm B$ is 11, $\mathrm C$ is 12, $\mathrm D$ is 13, $\mathrm E$ is 14 and $\mathrm F$ is 15.</p>
+<p>In a hexadecimal number, each position is worth 16 times the position to its right. For example, the 2-digit hexadecimal number $\mathrm{AF}$ has the digit $\mathrm A$ (value 10) in the 16s position and the digit $\mathrm F$ (value 15) in the 1s position. Written in the usual decimal way, it equals $10 \times 16 + 15 = 175$.</p>
+<p>Hexadecimal numbers are written without leading zeros, the same as ordinary decimal numbers. The first digit of a number is never 0.</p>
+<p>This problem looks for hexadecimal numbers in which the three digits $0$, $1$ and $\mathrm A$ each appear at least once. The three digits can be in any positions and in any order. Other digits may appear too. Any digit may appear more than once.</p>
+
+<p><b>Example</b></p>
+<p>Each of the 3-digit hexadecimal numbers $10\mathrm A$, $1\mathrm A0$, $\mathrm A10$ and $\mathrm A01$ contains the digits $0$, $1$ and $\mathrm A$.</p>
+<p>These 4 are the only 3-digit hexadecimal numbers that do. The arrangements $01\mathrm A$ and $0\mathrm A1$ do not count, because a number is not written with a 0 at the front.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every hexadecimal number that has 16 hexadecimal digits or fewer. Numbers with exactly 16 digits are included. No number has a leading zero.</li>
+<li>Count the ones in which the digits $0$, $1$ and $\mathrm A$ all appear at least once.</li>
+<li>Write that count as a hexadecimal number. That hexadecimal number is the answer.</li>
+</ol>
+<p>The original problem demands this exact format for the answer:</p>
+<ul>
+<li>The letters A, B, C, D, E and F are in upper case.</li>
+<li>Nothing is added in front of the number or behind it to mark it as hexadecimal.</li>
+<li>There are no leading zeros.</li>
+</ul>
+<p>The original problem shows the format with the made-up value 1A3F. That value only shows the style. It is not the answer.</p>
+<ul>
+<li>Right: <code>1A3F</code></li>
+<li>Wrong: <code>1a3f</code> (lower case)</li>
+<li>Wrong: <code>0x1a3f</code> (a marker in front, and lower case)</li>
+<li>Wrong: 1A3F with a dollar sign in front (a marker in front)</li>
+<li>Wrong: <code>#1A3F</code> (a marker in front)</li>
+<li>Wrong: <code>0000001A3F</code> (leading zeros)</li>
+</ul>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Decimal number system</b>: the usual way of writing numbers, with the 10 digits 0 to 9. Each position is worth 10 times the position to its right. It is also called base ten.</li>
+<li><b>Hexadecimal number system</b>: the way of writing numbers with the 16 digits 0 to 9 and A to F. Each position is worth 16 times the position to its right.</li>
+<li><b>Hexadecimal digit</b>: one of the 16 symbols 0 to 9 and A to F. A "3-digit hexadecimal number" has 3 of these symbols.</li>
+<li><b>Leading zeros</b>: zeros written in front of a number, as in 007. They do not change the value. Numbers in this problem are written without them.</li>
+<li><b>At most sixteen</b>: 16 or fewer.</li>
+<li><b>At least once</b>: 1 time or more.</li>
+<li><b>In Python</b>: <code>int('AF', 16)</code> gives 175. <code>format(175, 'X')</code> gives the text <code>AF</code>, in upper case and with nothing in front.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=162">Project Euler problem 162</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

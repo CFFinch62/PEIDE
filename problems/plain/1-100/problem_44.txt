@@ -1,0 +1,52 @@
+Problem 44: Pentagon Numbers
+
+<p><b>The setup</b></p>
+<p><b>Pentagonal numbers</b></p>
+<p>The pentagonal numbers are a sequence. The term at position $n$ is written $P_n$ and is given by this formula:</p>
+$$P_n=n(3n-1)/2$$
+<p>Here $n$ is a position: 1, 2, 3, and so on, with no upper limit. The first ten pentagonal numbers are:
+$$1, 5, 12, 22, 35, 51, 70, 92, 117, 145, \dots$$</p>
+<p>A number "is pentagonal" when it appears somewhere in this sequence, at any position. The sequence starts at 1, so 0 is not pentagonal.</p>
+<p><b>A pair of pentagonal numbers</b></p>
+<p>Pick two pentagonal numbers. Call them $P_j$ and $P_k$. The positions $j$ and $k$ are not given. You are free to choose them. Each can be any position: 1, 2, 3, and so on, with no upper limit.</p>
+<p>For the pair, work out two things:</p>
+<ul>
+<li>The sum: $P_j + P_k$.</li>
+<li>The difference: the larger of the two minus the smaller. The original problem calls this $D$ and writes it $D = |P_k - P_j|$.</li>
+</ul>
+<p>The problem is about pairs where the sum is pentagonal and the difference is also pentagonal. The sum and the difference can be at any position in the sequence.</p>
+<p>The two numbers of a pair must be different. If they were equal, $D$ would be 0, and 0 is not pentagonal.</p>
+
+<p><b>Example</b></p>
+<p>Take $P_4 = 22$ and $P_7 = 70$.</p>
+<ul>
+<li>The sum is $22 + 70 = 92$. This is pentagonal, because $92 = P_8$.</li>
+<li>The difference is $70 - 22 = 48$. This is not pentagonal. It falls between $P_5 = 35$ and $P_6 = 51$.</li>
+</ul>
+<p>So this pair passes the test for the sum and fails the test for the difference. It is not one of the pairs the problem is about.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every pair of pentagonal numbers $P_j$ and $P_k$.</li>
+<li>Keep only the pairs where the sum is pentagonal and the difference $D$ is pentagonal.</li>
+<li>Among those pairs, find the pair with the smallest $D$.</li>
+<li>The value of $D$ for that pair is the answer. The answer is not $j$, $k$, $P_j$ or $P_k$.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Sequence</b>: a list of numbers in a fixed order.</li>
+<li>$P_n$: the pentagonal number at position $n$. The small lowered $n$ is a position number, not a multiplication. $P_4 = 22$.</li>
+<li>$n(3n-1)/2$: multiply $n$ by $(3n - 1)$, then divide by 2. $3n$ means $3 \times n$. For $n = 4$: $4 \times 11 / 2 = 22$. In Python, <code>n * (3 * n - 1) // 2</code>.</li>
+<li>$P_j$, $P_k$: two pentagonal numbers. $j$ and $k$ are their positions.</li>
+<li>$|x|$: the absolute value of $x$. It is $x$ with any minus sign removed. $|70 - 22| = 48$ and $|22 - 70| = 48$. In Python, <code>abs(x)</code>.</li>
+<li>$D = |P_k - P_j|$: the difference between the two numbers, always taken as larger minus smaller.</li>
+<li><b>Minimised</b>: made as small as possible. The original problem asks for the pair for which $D$ "is minimised".</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=44">Project Euler problem 44</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check your pentagonal test on the example: 22 + 70 = 92 is pentagonal, but 70 - 22 = 48 is not.
+2. You will ask 'is this number pentagonal?' very often. Find a quick way to answer it.
+3. The problem gives no limit on how far to search. Think about when you can be sure that no smaller difference is still to come.

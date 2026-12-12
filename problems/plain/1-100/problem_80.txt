@@ -1,0 +1,52 @@
+Problem 80: Square Root Digital Expansion
+
+<p><b>The setup</b></p>
+<p>This problem is about the digits of square roots.</p>
+<ul>
+<li>The natural numbers are the counting numbers 1, 2, 3, 4, and so on.</li>
+<li>The square root of a natural number is either a whole number or an irrational number. It is never anything in between. The original states this as a well-known fact.</li>
+<li>The square root is a whole number only when the natural number is a perfect square, such as 1, 4, 9 or 16.</li>
+<li>When the square root is irrational, its decimal digits go on forever and never settle into a repeating pattern.</li>
+</ul>
+<p>For an irrational square root, the problem takes the first 100 digits and adds them together. The original calls this total the digital sum of the first one hundred decimal digits.</p>
+
+<p><b>Which digits are "the first one hundred decimal digits"</b></p>
+<p>Start at the very first digit of the number, the one in front of the decimal point, and count 100 digits from there. The decimal point is skipped. It is not a digit.</p>
+<ul>
+<li>The digit in front of the decimal point is counted. It is digit number 1.</li>
+<li>Every square root in this problem has exactly 1 digit in front of the decimal point. So the 100 digits are that 1 digit and the first 99 digits after the decimal point.</li>
+<li>The digits are cut off after the 100th digit. They are not rounded.</li>
+</ul>
+
+<p><b>Example</b></p>
+<p>The square root of 2 is $1.41421356237309504880\cdots$</p>
+<p>Its first 100 digits start 1, 4, 1, 4, 2, 1, 3, 5, 6 and carry on until 100 digits have been taken. The leading 1 is the first of the 100. Adding all 100 digits together gives 475.</p>
+<p>So for the square root of 2, the digital sum of the first one hundred decimal digits is 475.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Go through the first 100 natural numbers: every whole number from 1 to 100 (both 1 and 100 are included).</li>
+<li>Skip each number that is a perfect square, because its square root is a whole number and not irrational. The perfect squares in this range are 1, 4, 9, 16, 25, 36, 49, 64, 81 and 100.</li>
+<li>For each number that is left, take the first 100 digits of its square root, counted as described above, and add those 100 digits together.</li>
+<li>Add up all the totals from step 3. That grand total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Natural number</b>: a positive whole number: 1, 2, 3, and so on.</li>
+<li><b>Integer</b>: a whole number.</li>
+<li><b>Square root</b>: the square root of $n$ is the positive number that gives $n$ when multiplied by itself. The square root of 9 is 3.</li>
+<li><b>Perfect square</b>: a whole number that is some whole number multiplied by itself, such as $9 = 3 \times 3$.</li>
+<li><b>Irrational</b>: a number that cannot be written as one whole number divided by another.</li>
+<li><b>Decimal expansion</b>: the number written out in decimal digits, such as $1.41421\cdots$</li>
+<li><b>Digital sum</b>: the sum of digits. The digital sum of the digits 1, 4, 1, 4 is $1 + 4 + 1 + 4 = 10$.</li>
+<li>$\cdots$: the digits carry on.</li>
+<li><b>One hundred</b>: 100. The original writes its numbers as words.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=80">Project Euler problem 80</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the example: for the square root of 2 the total is 475.
+2. The 100 digits include the digit in front of the decimal point. For the square root of 2 that is the 1, followed by 99 digits after the point.
+3. Ordinary decimal numbers keep only about 16 digits. Python has tools that keep more; ask for a few digits more than you need, because the last one is rounded. Or stay with whole numbers: compare the whole-number square roots of 200, 20000 and 2000000 with the digits of the square root of 2.

@@ -1,0 +1,86 @@
+Problem 89: Roman Numerals
+
+<p><b>The setup</b></p>
+<p>Roman numerals write a number as a row of letters. Rules decide which rows of letters are valid. The rules allow some numbers to be written in more than one valid way. The valid way that uses the fewest letters is the "best" way. It is called the <b>minimal form</b> of the number.</p>
+<p>The original problem does not list the rules. It points to the page <a href="https://projecteuler.net/about=roman_numerals">About... Roman Numerals</a> for the definitive rules for this problem. The sections below give those rules.</p>
+
+<p><b>The letters</b></p>
+<p>Roman numerals use 7 letters. The original calls the letters numerals, units or denominations.</p>
+<table border="1">
+<tr><th>Letter</th><td>I</td><td>V</td><td>X</td><td>L</td><td>C</td><td>D</td><td>M</td></tr>
+<tr><th>Value</th><td>1</td><td>5</td><td>10</td><td>50</td><td>100</td><td>500</td><td>1000</td></tr>
+</table>
+
+<p><b>The basic rules</b></p>
+<ol>
+<li>The letters are arranged in descending order of value, from left to right. The number is the total of the letter values. For example, XVI is $10 + 5 + 1 = 16$.</li>
+<li>M, C and X cannot be equalled or exceeded by smaller letters. For example, letters smaller than X may not be used to make 10 or more. An X must be used.</li>
+<li>D, L and V can each appear only once.</li>
+</ol>
+
+<p><b>Subtractive pairs</b></p>
+<p>There is one exception to the descending order. A smaller letter may stand directly before a larger letter. The 2 letters then form a subtractive pair. The pair is worth the larger value minus the smaller value. For example, IV is $5 - 1 = 4$.</p>
+<p>These rules apply to subtractive pairs:</p>
+<ol>
+<li>Only one I, X or C can be used as the leading letter of a subtractive pair. For example, IIX is not valid.</li>
+<li>I can only be placed before V and X.</li>
+<li>X can only be placed before L and C.</li>
+<li>C can only be placed before D and M.</li>
+</ol>
+<p>So there are exactly 6 subtractive pairs:</p>
+<table border="1">
+<tr><th>Pair</th><td>IV</td><td>IX</td><td>XL</td><td>XC</td><td>CD</td><td>CM</td></tr>
+<tr><th>Value</th><td>4</td><td>9</td><td>40</td><td>90</td><td>400</td><td>900</td></tr>
+</table>
+<p>A subtractive pair takes its place in the descending order as one item with the value of the pair. For example, nineteen can be written XIX, which is X (10) followed by IX (9). It cannot be written IXX.</p>
+<p>Basic rule 2 counts a subtractive pair in the same way, as one item with the value of the pair. For example, IXIX is not valid. Each IX (9) is smaller than X, and 2 of them make 18, which exceeds 10.</p>
+<p>To read a Roman numeral, add the values of its subtractive pairs and of all its other letters.</p>
+<p>There is no letter larger than M, and no rule limits how many times M may appear.</p>
+
+<p><b>Example</b></p>
+<p>At first sight there are at least 6 ways of writing the number sixteen:</p>
+<p class="margin_left monospace">IIIIIIIIIIIIIIII<br>
+VIIIIIIIIIII<br>
+VVIIIIII<br>
+XIIIIII<br>
+VVVI<br>
+XVI</p>
+<p>According to the rules, only <span class="monospace">XIIIIII</span> and <span class="monospace">XVI</span> are valid:</p>
+<ul>
+<li><span class="monospace">IIIIIIIIIIIIIIII</span> is not valid. It makes more than 10 out of I letters (basic rule 2).</li>
+<li><span class="monospace">VIIIIIIIIIII</span> is not valid. Its I letters alone make more than 10 (basic rule 2).</li>
+<li><span class="monospace">VVIIIIII</span> is not valid. V appears 2 times (basic rule 3).</li>
+<li><span class="monospace">XIIIIII</span> is valid. It has 7 letters.</li>
+<li><span class="monospace">VVVI</span> is not valid. V appears 3 times (basic rule 3).</li>
+<li><span class="monospace">XVI</span> is valid. It has 3 letters.</li>
+</ul>
+<p>XVI uses the fewest letters, so XVI is the minimal form of sixteen. Writing XVI instead of XIIIIII saves $7 - 3 = 4$ characters.</p>
+
+<p><b>What to find</b></p>
+<p>The file <a href="https://projecteuler.net/resources/documents/0089_roman.txt">roman.txt</a> (right click and 'Save Link/Target As...') is an 11K text file. It contains 1000 numbers written in Roman numerals. Every one of them is valid. Some of them are not in minimal form.</p>
+<p>The file has 1000 lines. Each line holds 1 Roman numeral in capital letters and nothing else. The first line is <span class="monospace">MMMMDCLXXII</span>, which is 4672. As that line shows, the file writes 4000 as MMMM.</p>
+<ol>
+<li>For each of the 1000 Roman numerals in the file, count its characters.</li>
+<li>Work out which number it stands for. Find the minimal form of that number and count its characters.</li>
+<li>Subtract the second count from the first. This is the number of characters saved for that numeral. It is 0 when the numeral is already in minimal form.</li>
+<li>Add up the characters saved for all 1000 numerals. That total is the answer.</li>
+</ol>
+<p><b>Note from the original problem</b>: You can assume that all the Roman numerals in the file contain no more than four consecutive identical units. This means that no numeral in the file has the same letter more than 4 times in a row.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Roman numeral</b>: a number written with the letters I, V, X, L, C, D and M. The original also uses the word numeral for a single letter.</li>
+<li><b>Unit</b>, <b>denomination</b>: other words the original uses for one letter.</li>
+<li><b>Valid</b>: allowed by the rules above.</li>
+<li><b>Minimal form</b>: the valid way of writing a number that uses the fewest letters. The original also calls it the best or the most efficient way.</li>
+<li><b>Characters saved</b>: the length of the numeral in the file minus the length of the minimal form of the same number.</li>
+<li><b>Consecutive identical units</b>: the same letter repeated with nothing in between. IIII is 4 consecutive identical units.</li>
+<li><b>11K</b>: the size of the file, about 11 kilobytes.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=89">Project Euler problem 89</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the example: sixteen written the shortest way is XVI.
+2. The answer is the number of letters saved over the whole file, not the numerals themselves.
+3. You do not need to shorten the letters directly. What does each line of the file stand for?

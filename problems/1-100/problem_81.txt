@@ -15,21 +15,6 @@ $$
 <p>Find the minimal path sum from the top left to the bottom right by only moving right and down in <a href="https://projecteuler.net/resources/documents/0081_matrix.txt">matrix.txt</a> (right click and "Save Link/Target As..."), a 31K text file containing an $80$ by $80$ matrix.</p>
 
 Hint:
-1. We need to find the minimal path sum in an 80x80 matrix
-2. Strategy:
-   - Use dynamic programming approach
-   - Build up from smaller subproblems
-   - Consider all possible paths
-3. Implementation:
-   - Read matrix from file
-   - Create DP table
-   - Fill table from top-left to bottom-right
-4. Optimization:
-   - Only store necessary values
-   - Process matrix in efficient order
-   - Consider memory usage
-5. Key points:
-   - Can only move right or down
-   - Need to handle large matrix
-   - Consider boundary conditions
-   - Use efficient path finding
+1. Check on the 5 by 5 example: the smallest total is 2427.
+2. Trying every path through an 80 by 80 grid is impossible. There are far too many.
+3. To arrive at a cell you must have come from the cell above it or the cell to its left. What does the best total for a cell depend on?

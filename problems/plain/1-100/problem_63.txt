@@ -1,0 +1,43 @@
+Problem 63: Powerful Digit Counts
+
+<p><b>The setup</b></p>
+<p>Take a positive whole number. Two things can be said about it:</p>
+<ul>
+<li><b>How many digits it has.</b> Call this $n$. For example, $16807$ has 5 digits, so $n = 5$.</li>
+<li><b>Whether it is an $n$th power.</b> A number is an $n$th power when some positive whole number $b$, multiplied together $n$ times, gives exactly that number. In symbols, the number equals $b^n$.</li>
+</ul>
+<p>This problem is about the numbers where the same $n$ fits both statements: the number has $n$ digits, and it is also an $n$th power.</p>
+<p>Nothing is given to you here. Both $n$ and $b$ are free:</p>
+<ul>
+<li>$n$ can be any positive whole number: 1, 2, 3, 4, and so on. The original gives no upper limit for $n$, and none is missing. Only a limited number of such numbers exist.</li>
+<li>$b$ can be any positive whole number.</li>
+<li>$n = 1$ is allowed. The 1st power of a number is the number itself. For example, $7 = 7^1$ has 1 digit and is a 1st power, so it is one of the numbers to count.</li>
+</ul>
+
+<p><b>Example</b></p>
+<ul>
+<li>$16807$ has 5 digits. It is also a 5th power, because $7^5 = 7 \times 7 \times 7 \times 7 \times 7 = 16807$. Here $n = 5$ in both statements, so $16807$ is one of the numbers to count.</li>
+<li>$134217728$ has 9 digits. It is also a 9th power, because $8^9 = 134217728$. Here $n = 9$ in both statements, so $134217728$ is one of the numbers to count.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find every positive whole number that has $n$ digits and is also an $n$th power, with the same $n$ in both places.</li>
+<li>Count the numbers you found. Each number is counted once. That count is the answer.</li>
+</ol>
+<p>The number 0 is not counted, because it is not positive.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Positive integer</b>: a whole number that is 1 or more.</li>
+<li>$b^n$: the number $b$ multiplied together, using $b$ a total of $n$ times. $7^5 = 7 \times 7 \times 7 \times 7 \times 7$. In Python, <code>7 ** 5</code> gives 16807.</li>
+<li><b>$n$th power</b>: a number that equals $b^n$ for some positive whole number $b$. A "fifth power" is the case $n = 5$. A "ninth power" is the case $n = 9$.</li>
+<li><b>$n$-digit number</b>: a number written with exactly $n$ digits, with no zeros added at the front. In Python, <code>len(str(16807))</code> gives 5.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=63">Project Euler problem 63</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the examples: 7^5 = 16807 has 5 digits, and 8^9 = 134217728 has 9 digits.
+2. 10^n always has n + 1 digits. What does that say about which numbers can be raised to the power?
+3. For one base, watch how the digit count compares with n as n grows. Once the digit count falls behind n, can it catch up again?

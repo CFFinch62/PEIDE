@@ -1,0 +1,79 @@
+Problem 143: Torricelli Triangles
+
+<p><b>The setup</b></p>
+<p>This problem is about triangles, and about one special point inside each triangle.</p>
+
+<p><b>The triangle and a point inside it</b></p>
+<p>Take a triangle. Call its three corners $A$, $B$ and $C$. Each of the three angles inside the triangle must be less than $120$ degrees.</p>
+<p>The lengths of the three sides are called $a$, $b$ and $c$. Each side has the small letter of the corner it does not touch:</p>
+<ul>
+<li>$a$ is the length of the side from $B$ to $C$.</li>
+<li>$b$ is the length of the side from $A$ to $C$.</li>
+<li>$c$ is the length of the side from $A$ to $B$.</li>
+</ul>
+<p>The original problem shows these three labels only in its picture.</p>
+<p>Now pick any point inside the triangle and call it $X$. Measure the straight-line distance from $X$ to each corner:</p>
+<ul>
+<li>$p$ is the distance from $X$ to $A$.</li>
+<li>$q$ is the distance from $X$ to $C$.</li>
+<li>$r$ is the distance from $X$ to $B$.</li>
+</ul>
+<p>Note the order: $q$ belongs to corner $C$ and $r$ belongs to corner $B$.</p>
+<p>Add the three distances to get $p + q + r$. If you move $X$ to a different place, this total changes.</p>
+
+<p><b>The Torricelli point</b></p>
+<p>Among all the places where $X$ can be, one place makes the total $p + q + r$ as small as possible. That place is called the Torricelli point, or the Fermat point. The original problem writes "Torricelli/Fermat point". It is named $T$.</p>
+<p>The original problem states these facts about $T$:</p>
+<ul>
+<li>Build an equilateral triangle on each side of triangle $ABC$, pointing outward. The new corners are called $O$, $N$ and $M$. Triangle $AOB$ stands on side $AB$. Triangle $BNC$ stands on side $BC$. Triangle $AMC$ stands on side $AC$.</li>
+<li>Draw the circle that passes through the three corners of each of these equilateral triangles. That gives three circles.</li>
+<li>The three circles cross each other at one single point inside triangle $ABC$. That point is $T$.</li>
+<li>Draw the straight lines from $A$ to $N$, from $B$ to $M$, and from $C$ to $O$. All three lines pass through $T$.</li>
+<li>When $X$ is at $T$, the three lines $AN$, $BM$ and $CO$ all have the same length, and that length equals $p + q + r$.</li>
+</ul>
+
+<p><b>The picture</b></p>
+<div class="center"><img src="resources/images/0143_torricelli.png" class="dark_img" alt=""></div>
+<p>The picture shows triangle $ABC$ in red. $A$ is at the lower left, $B$ is at the lower right and $C$ is at the top. The sides are labeled $a$ (from $B$ to $C$), $b$ (from $A$ to $C$) and $c$ (from $A$ to $B$).</p>
+<p>The three equilateral triangles are drawn in gray on the outside of triangle $ABC$. $O$ is below side $AB$. $N$ is to the right of side $BC$. $M$ is to the upper left of side $AC$. A gray circle passes through the corners of each equilateral triangle.</p>
+<p>The three circles cross at the point $T$ inside the red triangle. Three black lines run from $T$ to the corners. The line to $A$ is labeled $p$. The line to $C$ is labeled $q$. The line to $B$ is labeled $r$.</p>
+<p>The lines $AN$, $BM$ and $CO$ are not drawn in the picture.</p>
+
+<p><b>What a Torricelli triangle is</b></p>
+<p>Put $X$ at the point $T$, so that $p + q + r$ is as small as it can be. From here on, $p$, $q$ and $r$ mean the distances from $T$ to $A$, to $C$ and to $B$.</p>
+<p>Triangle $ABC$ is called a <b>Torricelli triangle</b> when all 6 of these lengths are positive whole numbers: $a$, $b$, $c$, $p$, $q$ and $r$.</p>
+<p>Each of the 6 lengths must be a whole number on its own. It is not enough for the total $p + q + r$ to be a whole number.</p>
+
+<p><b>Example</b></p>
+<p>Take the triangle with sides $a = 399$, $b = 455$ and $c = 511$. All three of its angles are less than $120$ degrees.</p>
+<p>With $X$ at the point $T$, the three distances are $p = 325$, $q = 195$ and $r = 264$. The original problem states only their total. The three separate distances were calculated for this adaptation.</p>
+<p>The total is $p + q + r = 325 + 195 + 264 = 784$.</p>
+<p>All 6 lengths are positive whole numbers. So this triangle is a Torricelli triangle, and its value of $p + q + r$ is $784$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every Torricelli triangle whose value of $p + q + r$ is $120000$ or less. The value $120000$ itself is allowed.</li>
+<li>Write down the value of $p + q + r$ for each of those triangles.</li>
+<li>If several Torricelli triangles have the same value of $p + q + r$, keep that value only once.</li>
+<li>Add up the values that remain. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Interior angle</b>: the angle inside the triangle at one of its corners. A triangle has three. They add up to $180$ degrees.</li>
+<li>$XA = p$: two capital letters side by side mean the length of the straight line between those two points. $XA = p$ says the distance from $X$ to $A$ is called $p$. The same goes for $AN$, $BM$ and $CO$.</li>
+<li><b>Equilateral triangle</b>: a triangle whose three sides all have the same length.</li>
+<li><b>Circumscribed circle</b>: the circle that passes through all three corners of a triangle. Every triangle has exactly one.</li>
+<li><b>Intersect</b>: to cross or meet.</li>
+<li><b>Minimised</b>: made as small as possible.</li>
+<li><b>Positive integer</b>: a whole number that is 1 or larger.</li>
+<li><b>Distinct values</b>: different values. A value that occurs more than once is counted only once.</li>
+<li>$\le$: "is less than or equal to". $p + q + r \le 120000$ means the total is at most $120000$.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=143">Project Euler problem 143</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

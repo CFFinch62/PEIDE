@@ -1,0 +1,47 @@
+Problem 21: Amicable Numbers
+
+<p><b>The setup</b></p>
+<p>This problem defines one function, $d(n)$, and one term, amicable numbers.</p>
+<p><b>The function $d(n)$</b></p>
+<p>Take a positive whole number $n$. The proper divisors of $n$ are the whole numbers that are smaller than $n$ and divide into $n$ with no remainder. The number $n$ itself is never one of its own proper divisors.</p>
+<p>$d(n)$ is the total you get by adding up all the proper divisors of $n$.</p>
+<p>The number 1 has no proper divisors, so $d(1) = 0$.</p>
+<p><b>Amicable numbers</b></p>
+<p>Take two different positive whole numbers, $a$ and $b$. They are an amicable pair when both of these are true:</p>
+<ul>
+<li>$d(a) = b$</li>
+<li>$d(b) = a$</li>
+</ul>
+<p>Each of the two numbers in an amicable pair is called an amicable number.</p>
+<p>The two numbers must be different. A number that equals the total of its own proper divisors is not an amicable number. For example, $d(6) = 1 + 2 + 3 = 6$, so 6 is not an amicable number.</p>
+
+<p><b>Example</b></p>
+<ul>
+<li>The proper divisors of 220 are 1, 2, 4, 5, 10, 11, 20, 22, 44, 55 and 110. Adding them gives 284. So $d(220) = 284$.</li>
+<li>The proper divisors of 284 are 1, 2, 4, 71 and 142. Adding them gives 220. So $d(284) = 220$.</li>
+</ul>
+<p>So 220 and 284 are an amicable pair. Both 220 and 284 are amicable numbers.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find every amicable number that is less than 10000. The largest number to test is 9999.</li>
+<li>Both numbers of a pair go on the list, each as its own entry. For example, 220 and 284 are both on the list.</li>
+<li>Add up all the numbers on the list. Each number is added once. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Divides evenly</b>: $a$ divides evenly into $n$ when the division leaves no remainder. In Python, <code>n % a == 0</code>. For example, <code>220 % 11</code> gives 0, so 11 divides evenly into 220.</li>
+<li><b>Proper divisor</b>: a whole number smaller than $n$ that divides evenly into $n$.</li>
+<li>$d(n)$: a function. You give it a number $n$ and it gives back one number, the total of the proper divisors of $n$. Read $d(220)$ as "d of 220".</li>
+<li>$a \ne b$: $a$ is not equal to $b$.</li>
+<li><b>Under 10000</b>: less than 10000.</li>
+<li><b>Evaluate</b>: work out the value of.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=21">Project Euler problem 21</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the example: d(220) = 284 and d(284) = 220.
+2. Write the 'add up the proper divisors' step as its own function, and test it on 220 and 284 first.
+3. A number whose proper divisors add up to itself, such as 6, is not amicable, because a and b must be different.

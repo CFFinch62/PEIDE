@@ -9,21 +9,6 @@ Problem 96: Su Doku
 <p>By solving all fifty puzzles find the sum of the 3-digit numbers found in the top left corner of each solution grid; for example, 483 is the 3-digit number found in the top left corner of the solution grid above.</p>
 
 Hint:
-1. We need to solve Su Doku puzzles
-2. Strategy:
-   - Read puzzle grids
-   - Implement solving algorithm
-   - Extract top-left numbers
-3. Implementation:
-   - Grid parser
-   - Solver with backtracking
-   - Solution validator
-4. Optimization:
-   - Use efficient data structures
-   - Implement constraint propagation
-   - Cache possible values
-5. Key points:
-   - Unique solution required
-   - 9x9 grid
-   - 3x3 subgrids
-   - Sum top-left numbers
+1. Test on the first grid: its solution is shown in the problem, and its top row starts 4, 8, 3.
+2. Some grids can be finished just by filling in cells that have only one possible digit. Others need more than that.
+3. When no cell is certain, what could a person do with a pencil and an eraser?

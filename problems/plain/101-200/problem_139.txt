@@ -1,0 +1,62 @@
+Problem 139: Pythagorean Tiles
+
+<p><b>The setup</b></p>
+<p>This problem is about right-angled triangles whose three side lengths are all whole numbers. The original problem calls such a triangle a Pythagorean triangle.</p>
+<p>The three sides are written $(a, b, c)$:</p>
+<ul>
+<li>$a$ and $b$ are the two shorter sides. They meet at the right angle.</li>
+<li>$c$ is the longest side. It is opposite the right angle.</li>
+</ul>
+<p>Because the triangle has a right angle, $a^2 + b^2 = c^2$. For example, $(3, 4, 5)$ is such a triangle: $9 + 16 = 25$.</p>
+
+<p><b>Making a square from four triangles</b></p>
+<p>Take four identical copies of one triangle. Place them flat, without overlapping, so that the longest side of each triangle forms one side of a large square. The large square measures $c$ by $c$.</p>
+<p>The four triangles do not fill the large square. They leave a small square hole in the middle. The side of the hole is the difference between the two shorter sides of the triangle.</p>
+
+<p><b>The tiling test</b></p>
+<p>Now forget the triangles and look only at the two sizes: the large square, $c$ by $c$, and the hole. Take square tiles that are each the same size as the hole. The triangle passes the test when these tiles can cover the large square exactly, laid side by side in a grid with no gaps, no overlaps and no cut tiles.</p>
+<p>The tiles cover the large square exactly when a whole number of them fits along its side. That is, when $c$ is divisible by the side of the hole.</p>
+
+<p><b>Example</b></p>
+<div class="center">
+<img src="resources/images/0139.png" class="dark_img" alt=""></div>
+<p>The picture has two parts. The left part shows a square made of four identical right-angled triangles arranged like a pinwheel. Each triangle has its longest side along one edge of the square. A small tilted square hole is left in the middle. The right part shows a square of the same size divided into a grid of 5 rows and 5 columns of small squares.</p>
+<p>The picture is the triangle $(3, 4, 5)$:</p>
+<ul>
+<li>The large square is 5 by 5.</li>
+<li>The hole is 1 by 1, because $4 - 3 = 1$.</li>
+<li>25 tiles of size 1 by 1 cover the 5 by 5 square exactly. So $(3, 4, 5)$ passes the test.</li>
+</ul>
+<p>Now take the triangle $(5, 12, 13)$:</p>
+<ul>
+<li>The large square is 13 by 13.</li>
+<li>The hole is 7 by 7, because $12 - 5 = 7$.</li>
+<li>Tiles of size 7 by 7 cannot cover a 13 by 13 square exactly. One tile fits along the side and 6 units are left over. So $(5, 12, 13)$ fails the test.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Look at every Pythagorean triangle whose perimeter is less than one-hundred million. That is, $a + b + c$ is less than 100000000.</li>
+<li>Count each triangle once. The order of the two shorter sides does not matter: $(3, 4, 5)$ and $(4, 3, 5)$ are the same triangle.</li>
+<li>A triangle with different side lengths is a different triangle, even when it has the same shape. $(3, 4, 5)$ and $(6, 8, 10)$ are two different triangles.</li>
+<li>Count how many of these triangles pass the tiling test. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Right-angled triangle</b> (the original problem says "right angle triangle" and "right triangle"): a triangle with one corner of exactly 90 degrees.</li>
+<li><b>Integral length sides</b>: side lengths that are whole numbers.</li>
+<li><b>Pythagorean triangle</b>: a right-angled triangle whose three side lengths are whole numbers.</li>
+<li>$(a, b, c)$: the three side lengths of one triangle, with $c$ the longest.</li>
+<li>$a^2$: $a$ multiplied by itself. $3^2 = 9$.</li>
+<li><b>Perimeter</b>: the total length around the triangle, $a + b + c$. The perimeter of $(3, 4, 5)$ is 12.</li>
+<li><b>Tile</b>, <b>tiling</b>: covering a flat area completely with pieces, with no gaps and no overlaps.</li>
+<li><b>Divisible</b>: "$x$ is divisible by $y$" means $x$ divided by $y$ leaves remainder 0. In Python, <code>x % y == 0</code> is true.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=139">Project Euler problem 139</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

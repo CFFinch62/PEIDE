@@ -7,21 +7,6 @@ Problem 59: XOR Decryption
 <p>Your task has been made easy, as the encryption key consists of three lower case characters. Using <a href="https://projecteuler.net/resources/documents/0059_cipher.txt">0059_cipher.txt</a> (right click and 'Save Link/Target As...'), a file containing the encrypted ASCII codes, and the knowledge that the plain text must contain common English words, decrypt the message and find the sum of the ASCII values in the original text.</p>
 
 Hint:
-1. We need to decrypt the message and find the sum of ASCII values
-2. Strategy:
-   - Try all possible three-letter keys
-   - XOR each byte with the repeating key
-   - Check if the result contains common English words
-3. Implementation:
-   - Generate all possible three-letter keys
-   - Implement XOR decryption
-   - Check decrypted text for English words
-4. Optimization:
-   - Only try lowercase letters (a-z) for the key
-   - Use frequency analysis to identify likely keys
-   - Check for common English words or patterns
-5. Key points:
-   - Key is three lowercase letters
-   - Need to handle ASCII values
-   - Look for readable English text
-   - Sum the ASCII values of the decrypted text
+1. The key is 3 lowercase letters, so there are 26 x 26 x 26 = 17576 possible keys. A program can try them all.
+2. How can a program tell that a decrypted text is English? Think about what almost every English text contains.
+3. Python has an operator for XOR. Look up how to turn a character into its code number and back.

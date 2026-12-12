@@ -1,0 +1,69 @@
+Problem 91: Right Triangles with Integer Coordinates
+
+<p><b>The setup</b></p>
+<p>This problem uses points on a flat grid. Each point is given by 2 whole numbers, written $(x, y)$. The first number, $x$, says how far the point is to the right. The second number, $y$, says how far up it is.</p>
+<ul>
+<li>The point $O$ is fixed. It is the origin, $(0, 0)$.</li>
+<li>The point $P$ is free. Its position is $(x_1, y_1)$.</li>
+<li>The point $Q$ is free. Its position is $(x_2, y_2)$.</li>
+</ul>
+<p>Straight lines join $O$ to $P$, $O$ to $Q$ and $P$ to $Q$. The 3 lines form a triangle, written $\triangle OPQ$.</p>
+<div class="center">
+<img src="resources/images/0091_1.png" class="dark_img" alt=""><br></div>
+<p>The picture shows 2 axes that meet at $O$. One axis points to the right and the other points up. $P$ and $Q$ are 2 points above and to the right of $O$. Lines join the 3 points to make the triangle $OPQ$.</p>
+<p>The 4 numbers $x_1$, $y_1$, $x_2$ and $y_2$ must all be whole numbers between 0 and a given limit. Both 0 and the limit are allowed.</p>
+<p>The question is how many of the triangles that can be formed contain a right angle. These rules apply when counting:</p>
+<ul>
+<li>The right angle may be at any of the 3 corners: at $O$, at $P$ or at $Q$.</li>
+<li>$O$, $P$ and $Q$ must be 3 different points, and they must not all lie on one straight line. Otherwise there is no triangle.</li>
+<li>Each triangle is counted once. Swapping the names $P$ and $Q$ does not give a new triangle.</li>
+</ul>
+
+<p><b>Example</b></p>
+<p>Let the limit be 2. Every coordinate is 0, 1 or 2. In the original's notation: $0 \le x_1, y_1, x_2, y_2 \le 2$.</p>
+<p>Exactly 14 triangles containing a right angle can be formed.</p>
+<div class="center">
+<img src="resources/images/0091_2.png" alt=""><br></div>
+<p>The picture shows 14 small drawings, in rows of 5, 5 and 4. Each drawing is a square 2 units wide and 2 units high, with $O$ at its bottom left corner. One of the 14 triangles is drawn in each. This table lists them in the order of the picture, left to right and top to bottom:</p>
+<table border="1">
+<tr><th>Drawing</th><th>The 3 corners of the triangle</th><th>Corner with the right angle</th></tr>
+<tr><td>1</td><td>$(0, 0)$, $(0, 1)$, $(1, 0)$</td><td>$(0, 0)$</td></tr>
+<tr><td>2</td><td>$(0, 0)$, $(1, 0)$, $(1, 1)$</td><td>$(1, 0)$</td></tr>
+<tr><td>3</td><td>$(0, 0)$, $(0, 2)$, $(1, 0)$</td><td>$(0, 0)$</td></tr>
+<tr><td>4</td><td>$(0, 0)$, $(1, 0)$, $(1, 2)$</td><td>$(1, 0)$</td></tr>
+<tr><td>5</td><td>$(0, 0)$, $(0, 1)$, $(2, 0)$</td><td>$(0, 0)$</td></tr>
+<tr><td>6</td><td>$(0, 0)$, $(1, 1)$, $(2, 0)$</td><td>$(1, 1)$</td></tr>
+<tr><td>7</td><td>$(0, 0)$, $(2, 0)$, $(2, 1)$</td><td>$(2, 0)$</td></tr>
+<tr><td>8</td><td>$(0, 0)$, $(0, 2)$, $(2, 0)$</td><td>$(0, 0)$</td></tr>
+<tr><td>9</td><td>$(0, 0)$, $(2, 0)$, $(2, 2)$</td><td>$(2, 0)$</td></tr>
+<tr><td>10</td><td>$(0, 0)$, $(0, 1)$, $(1, 1)$</td><td>$(0, 1)$</td></tr>
+<tr><td>11</td><td>$(0, 0)$, $(0, 1)$, $(2, 1)$</td><td>$(0, 1)$</td></tr>
+<tr><td>12</td><td>$(0, 0)$, $(0, 2)$, $(1, 1)$</td><td>$(1, 1)$</td></tr>
+<tr><td>13</td><td>$(0, 0)$, $(0, 2)$, $(1, 2)$</td><td>$(0, 2)$</td></tr>
+<tr><td>14</td><td>$(0, 0)$, $(0, 2)$, $(2, 2)$</td><td>$(0, 2)$</td></tr>
+</table>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Let the limit be 50. Each of $x_1$, $y_1$, $x_2$ and $y_2$ is a whole number from 0 to 50 (both 0 and 50 are included). In the original's notation: $0 \le x_1, y_1, x_2, y_2 \le 50$.</li>
+<li>Count the triangles $OPQ$ that contain a right angle, by the same rules as in the example. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Co-ordinates</b> (also written coordinates): the 2 numbers $(x, y)$ that give the position of a point. $(2, 1)$ is 2 units to the right of $O$ and 1 unit up.</li>
+<li><b>Integer co-ordinates</b>: both numbers are whole numbers.</li>
+<li><b>Origin</b>: the point $(0, 0)$, named $O$.</li>
+<li>$P(x_1, y_1)$: the point named $P$, at position $(x_1, y_1)$. The small lowered 1 is a label that means "belongs to $P$". It is not a multiplication. In the same way, $x_2$ and $y_2$ belong to $Q$.</li>
+<li>$\triangle OPQ$: the triangle with corners $O$, $P$ and $Q$.</li>
+<li><b>Right angle</b>: a square corner, an angle of 90 degrees. A <b>right triangle</b> is a triangle that has one.</li>
+<li><b>Inclusive</b>: the end values are allowed. "Between 0 and 2 inclusive" means 0, 1 or 2.</li>
+<li>$0 \le x_1, y_1, x_2, y_2 \le 50$: each of the 4 numbers is at least 0 and at most 50.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=91">Project Euler problem 91</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: with coordinates from 0 to 2 there are exactly 14 triangles.
+2. The right angle can be at O, at P or at Q. Do not look only for right angles at O.
+3. How can you test for a right angle using only the whole-number coordinates, without measuring an angle?

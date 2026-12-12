@@ -1,0 +1,59 @@
+Problem 127: abc-hits
+
+<p><b>The setup</b></p>
+<p>This problem defines one new operation, called the radical, and one new term, called an abc-hit.</p>
+<p><b>The radical of a number</b></p>
+<p>The radical of a whole number $n$ is written $\operatorname{rad}(n)$. To find it:</p>
+<ol>
+<li>Break $n$ down into its prime factors.</li>
+<li>List each different prime once, no matter how many times it appears.</li>
+<li>Multiply the primes in that list together.</li>
+</ol>
+<p>For example, $504 = 2^3 \times 3^2 \times 7$. The different primes are 2, 3 and 7. So $\operatorname{rad}(504) = 2 \times 3 \times 7 = 42$.</p>
+
+<p><b>What an abc-hit is</b></p>
+<p>Take three positive whole numbers and call them $a$, $b$ and $c$. The three numbers together are an abc-hit when all four of these rules are true:</p>
+<ol>
+<li>No two of the three numbers share a common factor larger than 1. This must hold for $a$ and $b$, for $a$ and $c$, and for $b$ and $c$.</li>
+<li>$a$ is smaller than $b$.</li>
+<li>$a + b = c$.</li>
+<li>Multiply the three numbers together to get $a \times b \times c$. The radical of that product is smaller than $c$.</li>
+</ol>
+
+<p><b>Example</b></p>
+<p>The numbers $a = 5$, $b = 27$, $c = 32$ are an abc-hit. Checking each rule:</p>
+<ol>
+<li>5 and 27 share no factor larger than 1. Neither do 5 and 32. Neither do 27 and 32.</li>
+<li>5 is smaller than 27.</li>
+<li>$5 + 27 = 32$.</li>
+<li>$5 \times 27 \times 32 = 4320$, and $4320 = 2^5 \times 3^3 \times 5$. The different primes are 2, 3 and 5, so $\operatorname{rad}(4320) = 2 \times 3 \times 5 = 30$. And 30 is smaller than 32.</li>
+</ol>
+
+<p><b>A known result you can test against</b></p>
+<p>abc-hits are rare. If you only allow $c$ to be less than 1000, there are exactly 31 abc-hits. Adding up the $c$ value of each of those 31 abc-hits gives 12523.</p>
+<p>The same $c$ can belong to more than one abc-hit. When that happens, it is added once for each abc-hit it belongs to.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find every abc-hit where $c$ is less than 120000. The largest $c$ allowed is 119999.</li>
+<li>Add up the $c$ value of each abc-hit you found. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Prime factors</b>: the primes that multiply together to make a number. $504 = 2 \times 2 \times 2 \times 3 \times 3 \times 7$.</li>
+<li>$\gcd(a, b)$: the greatest common divisor. It is the largest whole number that divides both $a$ and $b$ evenly. In Python, <code>math.gcd(a, b)</code>.</li>
+<li>$\gcd(a, b) = 1$: $a$ and $b$ share no common factor larger than 1. Rule 1 in the original problem is written $\gcd(a, b) = \gcd(a, c) = \gcd(b, c) = 1$.</li>
+<li>$\lt$: "is less than".</li>
+<li>$abc$: in rule 4 of the original problem, $\operatorname{rad}(abc)$ means the radical of $a \times b \times c$. The three letters written side by side mean multiply.</li>
+<li><b>Triplet</b>: a group of three numbers, written $(a, b, c)$.</li>
+<li>$\sum c$: "add up the $c$ values", one for each abc-hit.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=127">Project Euler problem 127</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

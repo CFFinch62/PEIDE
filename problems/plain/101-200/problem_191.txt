@@ -1,0 +1,56 @@
+Problem 191: Prize Strings
+
+<p><b>The setup</b></p>
+<p>A school gives a prize to children with good attendance. The school looks at a period of $n$ days. On each day, a child is exactly one of these three things:</p>
+<ul>
+<li><b>O</b>: on time</li>
+<li><b>L</b>: late</li>
+<li><b>A</b>: absent</li>
+</ul>
+<p>Writing down one letter for each day, in day order, gives a string of $n$ letters. For example, over 4 days, OLAO means: on time on day 1, late on day 2, absent on day 3, on time on day 4. The original calls this a trinary string, because each position holds one of 3 possible letters.</p>
+<p>A child loses the prize when at least one of these two things is true:</p>
+<ul>
+<li>The child is absent on 3 days in a row. In the string, the letters AAA appear next to each other somewhere.</li>
+<li>The child is late on more than 1 day. The string contains 2 or more L's. The L's can be anywhere. They do not have to be next to each other.</li>
+</ul>
+<p>A child who does neither keeps the prize. The string of such a child is called a <b>prize string</b>. So a prize string is a string that does not contain AAA and that contains at most one L.</p>
+<p>The number of absences alone does not matter. Only 3 absences in a row lose the prize.</p>
+
+<p><b>Example</b></p>
+<p>For a 4-day period there are $3 \times 3 \times 3 \times 3 = 81$ possible strings. Exactly 43 of them are prize strings:</p>
+<p style="margin-left:50px;font-family:'Courier New', monospace;">OOOO OOOA OOOL OOAO OOAA OOAL OOLO OOLA OAOO OAOA<br>
+OAOL OAAO OAAL OALO OALA OLOO OLOA OLAO OLAA AOOO<br>
+AOOA AOOL AOAO AOAA AOAL AOLO AOLA AAOO AAOA AAOL<br>
+AALO AALA ALOO ALOA ALAO ALAA LOOO LOOA LOAO LOAA<br>
+LAOO LAOA LAAO</p>
+<p>The other 38 strings are not prize strings. For example:</p>
+<ul>
+<li>AAAO is not a prize string. It contains AAA.</li>
+<li>LOOL is not a prize string. It contains 2 L's.</li>
+<li>AAOA is a prize string and is in the list. It has 3 A's, but they are not 3 in a row.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every string of 30 letters in which each letter is O, L or A. Each one stands for a 30-day period.</li>
+<li>Count the strings that are prize strings: no AAA anywhere, and at most one L.</li>
+<li>That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>String</b>: a row of letters in a fixed order.</li>
+<li><b>Trinary string</b>: a string in which every position holds one of 3 possible symbols. Here the symbols are O, L and A.</li>
+<li><b>Consecutive days</b>: days that follow one another with no day in between.</li>
+<li><b>Late on more than one occasion</b>: late on 2 or more days.</li>
+<li><b>Forfeit</b>: lose.</li>
+<li><b>Punctuality</b>: being on time.</li>
+<li>$n$-day period: a period of $n$ days. The example uses $n = 4$ and the question uses $n = 30$.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=191">Project Euler problem 191</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

@@ -1,0 +1,55 @@
+Problem 78: Coin Partitions
+
+<p><b>The setup</b></p>
+<p>You have $n$ coins, where $n$ is a positive whole number. The coins are identical. You separate them into piles. These rules decide what counts as a "way" of doing it:</p>
+<ul>
+<li>Every coin goes into a pile, and every pile holds at least 1 coin.</li>
+<li>Only the sizes of the piles matter. Which coin is in which pile does not matter.</li>
+<li>The order of the piles does not matter. A pile of 4 next to a pile of 1 is the same way as a pile of 1 next to a pile of 4.</li>
+<li>Leaving all the coins in one single pile counts as a way.</li>
+</ul>
+<p>The number of different ways to separate $n$ coins into piles is called $p(n)$.</p>
+
+<p><b>Example</b></p>
+<p>5 coins can be separated into piles in exactly 7 different ways, so $p(5)=7$. In this picture each O is a coin, each group of O's is a pile, and each row is one way:</p>
+<div class="margin_left">
+OOOOO<br>
+OOOO   O<br>
+OOO   OO<br>
+OOO   O   O<br>
+OO   OO   O<br>
+OO   O   O   O<br>
+O   O   O   O   O
+</div>
+<p>The pile sizes in the 7 rows are:</p>
+<ol>
+<li>5</li>
+<li>4 and 1</li>
+<li>3 and 2</li>
+<li>3, 1 and 1</li>
+<li>2, 2 and 1</li>
+<li>2, 1, 1 and 1</li>
+<li>1, 1, 1, 1 and 1</li>
+</ol>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Work out $p(n)$ for $n = 1$, then $n = 2$, then $n = 3$, and so on.</li>
+<li>Find the smallest $n$ for which $p(n)$ is divisible by 1,000,000. That means dividing $p(n)$ by 1,000,000 leaves remainder 0.</li>
+<li>That $n$ is the answer. The answer is $n$ itself, not $p(n)$.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$p(n)$: the number of different ways to separate $n$ coins into piles. The brackets do not mean multiplication. $p(5)$ is read "p of 5".</li>
+<li><b>Divisible by</b>: can be divided with nothing left over. 12 is divisible by 4. In Python, <code>12 % 4</code> gives 0.</li>
+<li><b>Least value</b>: the smallest value.</li>
+<li><b>One million</b>: 1,000,000.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=78">Project Euler problem 78</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: p(5) = 7.
+2. p(n) grows very quickly, but you only need to know whether it can be divided by one million. Which part of the number decides that?
+3. The counting method from Problem 76 becomes slow here. There is a famous faster rule for p(n), found by Euler. It is worth looking up.

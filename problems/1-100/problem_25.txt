@@ -21,7 +21,6 @@ F_{12} &amp;= 144
 <p>What is the index of the first term in the Fibonacci sequence to contain $1000$ digits?</p>
 
 Hint:
-1. Generate Fibonacci numbers
-2. Check the number of digits in each term
-3. Stop when you find a term with 1000 digits
-4. Consider using arbitrary-precision arithmetic
+1. Check on the small case: the first term with 3 digits is F12 = 144.
+2. The answer is the position of the term (its index), not the term itself.
+3. Python whole numbers have no size limit. How can you find out how many digits a number has?

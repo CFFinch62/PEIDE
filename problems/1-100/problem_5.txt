@@ -4,6 +4,6 @@ Problem 5: Smallest Multiple
 <p>What is the smallest positive number that is <strong class="tooltip">evenly divisible<span class="tooltiptext">divisible with no remainder</span></strong> by all of the numbers from $1$ to $20$?</p>
 
 Hint:
-1. Find the least common multiple (LCM) of numbers 1 to 20
-2. Consider using prime factorization
-3. The LCM can be found by taking the highest power of each prime that appears in the factorization
+1. Check on the small case: for 1 to 10 the answer is 2520.
+2. Multiplying all the numbers from 1 to 20 together gives a number that works, but it is far from the smallest. Why is it larger than it needs to be?
+3. If a number can be divided by 16, which smaller numbers does that already take care of?

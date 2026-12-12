@@ -1,0 +1,56 @@
+Problem 49: Prime Permutations
+
+<p><b>The setup</b></p>
+<p>This problem is about groups of three numbers. Three ideas are needed first.</p>
+<ul>
+<li>An <b>arithmetic sequence</b> is a list of numbers in which each number is the one before it plus the same fixed amount. With three numbers this means: second minus first equals third minus second.</li>
+<li>Two numbers are <b>permutations of one another</b> when they are written with exactly the same digits, each digit used the same number of times, in a different order. 1487 and 4817 are permutations of one another.</li>
+<li>A <b>4-digit number</b> is a whole number from 1000 to 9999. Its first digit is not 0.</li>
+</ul>
+<p><b>The property</b></p>
+<p>Three numbers have the property when all of these are true:</p>
+<ol>
+<li>Each of the three numbers is prime.</li>
+<li>The three numbers are permutations of one another.</li>
+<li>Listed from smallest to largest, the three numbers form an arithmetic sequence.</li>
+</ol>
+
+<p><b>Example</b></p>
+<p>The three numbers 1487, 4817 and 8147 have the property:</p>
+<ol>
+<li>1487 is prime, 4817 is prime and 8147 is prime.</li>
+<li>Each of the three is written with the digits 1, 4, 7 and 8.</li>
+<li>$4817 - 1487 = 3330$ and $8147 - 4817 = 3330$. Each term is the one before it plus 3330.</li>
+</ol>
+
+<p><b>What the original problem tells you</b></p>
+<ul>
+<li>No three 1-digit primes have the property. The same is true for 2-digit primes and for 3-digit primes.</li>
+<li>Among 4-digit primes, exactly two groups of three have the property. One is the example: 1487, 4817, 8147. There is exactly one other.</li>
+</ul>
+<p>For the other group, the fixed amount between the terms is not given. It is whatever the three numbers make it.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find the other group of three 4-digit primes that has the property.</li>
+<li>Write its three numbers one after another, smallest first, with nothing between them. This makes one 12-digit number. That number is the answer.</li>
+</ol>
+<p>For the example group, the same joining would give 148748178147.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Sequence</b>: a list of numbers in a fixed order. <b>Term</b>: one number in a sequence.</li>
+<li><b>Arithmetic sequence</b>: defined above. 3, 7, 11 is an arithmetic sequence because each term is the one before it plus 4.</li>
+<li><b>Increasing</b>: each term is larger than the one before it.</li>
+<li><b>Permutation</b>: a rearrangement. Here it means a rearrangement of the digits of a number.</li>
+<li><b>Concatenating</b>: joining end to end. Concatenating 12 and 34 gives 1234. In Python, <code>str(12) + str(34)</code> gives <code>'1234'</code>.</li>
+<li><b>(i), (ii)</b>: the original problem labels its two conditions this way. They are conditions 1 and 2 above. Condition 3 is the original's "arithmetic sequence".</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=49">Project Euler problem 49</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check that your tests accept the example: 1487, 4817 and 8147 are prime, use the same digits, and are 3330 apart.
+2. The problem does not say what the step between the terms of the other sequence is. Do not build 3330 into your search.
+3. A digit may appear more than once in a number. Do not leave out primes that have a repeated digit.

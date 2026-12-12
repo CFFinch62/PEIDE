@@ -1,0 +1,59 @@
+Problem 174: Hollow Square Laminae II
+
+<p><b>The setup</b></p>
+<p>This problem uses square tiles. All tiles have the same size. Tiles are laid flat, side by side, and are never cut.</p>
+<p>A <b>square lamina</b> is a square made of tiles with a square hole in it. The rules for the shape are:</p>
+<ul>
+<li>The outside is a square.</li>
+<li>The hole is a square. It is at least 1 tile wide.</li>
+<li>The hole sits exactly in the middle. So the band of tiles around the hole is equally thick on all four sides. This is what the original problem means by "vertical and horizontal symmetry".</li>
+<li>The band is at least 1 tile thick.</li>
+</ul>
+<p>Two square laminae are different when their outer squares have different sizes, or their holes have different sizes, or both. The original problem also calls them "distinct".</p>
+
+<p><b>The type of a number of tiles</b></p>
+<p>Let $t$ be a number of tiles. In this problem a lamina must use all $t$ tiles. No tile is left over.</p>
+<p>Count how many different square laminae can be formed using exactly $t$ tiles. If that count is $n$, the original problem says that $t$ is type $L(n)$.</p>
+<p>Then $N(n)$ is defined by counting values of $t$. $N(n)$ is the number of values of $t$, with $t \le 1000000$, that are type $L(n)$.</p>
+
+<p><b>Example</b></p>
+<ul>
+<li>With 8 tiles, only 1 square lamina can be formed: a $3 \times 3$ square with a $1 \times 1$ hole in the middle. It uses $9 - 1 = 8$ tiles. So $t = 8$ is type $L(1)$.</li>
+<li>With 32 tiles, 2 different square laminae can be formed. So $t = 32$ is type $L(2)$.</li>
+</ul>
+<p class="center"><img src="resources/images/0173_square_laminas.gif" alt=""></p>
+<p>The image shows the 2 square laminae for 32 tiles.</p>
+<ul>
+<li>Left: an outer square of 6 by 6 tiles with a hole of 2 by 2 tiles. The band is 2 tiles thick. It uses $36 - 4 = 32$ tiles.</li>
+<li>Right: an outer square of 9 by 9 tiles with a hole of 7 by 7 tiles. The band is 1 tile thick. It uses $81 - 49 = 32$ tiles.</li>
+</ul>
+
+<p><b>A known result you can test against</b></p>
+<p>$N(15) = 832$. That means: among the values of $t$ from 1 to 1000000, there are exactly 832 values for which exactly 15 different square laminae can be formed.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For every whole number $t$ from 1 to 1000000 (1000000 is included), count how many different square laminae can be formed using exactly $t$ tiles.</li>
+<li>$N(1)$ is the number of values of $t$ for which that count is exactly 1. $N(2)$ is the number of values of $t$ for which that count is exactly 2. Continue the same way up to $N(10)$.</li>
+<li>Add up the 10 numbers $N(1) + N(2) + \dots + N(10)$. That total is the answer.</li>
+</ol>
+<p>A value of $t$ for which no square lamina can be formed does not add to any of these 10 numbers. Neither does a value of $t$ with a count of 11 or more.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Lamina</b>: a thin flat shape. The plural is <b>laminae</b>.</li>
+<li><b>Symmetry</b>: a shape has vertical and horizontal symmetry when its left half mirrors its right half and its top half mirrors its bottom half.</li>
+<li>$3 \times 3$ square: a square that is 3 tiles wide and 3 tiles high.</li>
+<li>$t$: a number of tiles.</li>
+<li><b>Type $L(n)$</b>: a label for $t$. It says that exactly $n$ different square laminae can be formed with exactly $t$ tiles.</li>
+<li>$N(n)$: how many values of $t$ from 1 to 1000000 are type $L(n)$.</li>
+<li>$t \le 1000000$: $t$ is at most 1000000. The value 1000000 itself is allowed.</li>
+<li>$\sum\limits_{n = 1}^{10} N(n)$: "add up $N(n)$ for every whole number $n$ from 1 to 10". It is $N(1) + N(2) + \dots + N(10)$.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=174">Project Euler problem 174</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

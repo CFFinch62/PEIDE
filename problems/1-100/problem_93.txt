@@ -13,21 +13,6 @@ $$\begin{align}
 <p>Find the set of four distinct digits, $a \lt b \lt c \lt d$, for which the longest set of consecutive positive integers, $1$ to $n$, can be obtained, giving your answer as a string: <i>abcd</i>.</p>
 
 Hint:
-1. We need to find the best digit set
-2. Strategy:
-   - Try all digit combinations
-   - Generate all expressions
-   - Find consecutive sequence
-3. Implementation:
-   - Digit permutation generator
-   - Expression evaluator
-   - Consecutive sequence finder
-4. Optimization:
-   - Avoid duplicate expressions
-   - Use efficient evaluation
-   - Skip invalid combinations
-5. Key points:
-   - All four operations allowed
-   - Parentheses allowed
-   - No digit concatenation
-   - Find longest consecutive sequence
+1. Check on the example: the set 1, 2, 3, 4 reaches every target from 1 to 28, and 36 is its largest result.
+2. A result in the middle of a calculation can be a fraction, even though only whole-number final results count. Use exact fractions, not decimals.
+3. Brackets can group four digits in more than one shape, for example (a + b) x (c + d) and ((a + b) x c) + d. Make sure your method covers every shape.

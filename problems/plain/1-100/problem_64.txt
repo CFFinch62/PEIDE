@@ -1,0 +1,111 @@
+Problem 64: Odd Period Square Roots
+
+<p><b>The setup</b></p>
+<p>This problem is about a special way of writing a square root, called a continued fraction. Writing a square root this way produces a list of whole numbers. For a square root that is not a whole number, the list goes on forever, and it repeats the same block of numbers over and over. The length of that block is called the period. The problem asks how often the period is an odd number.</p>
+<p>$N$ is a positive whole number. It is given to you: it takes each value from 1 to $10\,000$ in turn. Everything else is worked out from $N$.</p>
+
+<p><b>What a continued fraction is</b></p>
+<p>A continued fraction writes a number as a whole number, plus 1 divided by (a whole number, plus 1 divided by (a whole number, plus ...)). The original shows the shape like this:</p>
+$$\sqrt{N}=a_0 + \dfrac 1 {a_1 + \dfrac 1 {a_2 + \dfrac 1 {a_3 + \dots}}}$$
+<p>The whole numbers are named $a_0, a_1, a_2, a_3$ and so on. You find them one at a time:</p>
+<ol>
+<li>Split the number into its whole-number part and a leftover. The leftover is the part after the decimal point. It is at least 0 and less than 1. The whole-number part is $a_0$.</li>
+<li>Flip the leftover: work out 1 divided by the leftover. The result is larger than 1.</li>
+<li>Split that result into its whole-number part and a new leftover. The whole-number part is the next number in the list ($a_1$ the first time, then $a_2$, and so on).</li>
+<li>Go back to step 2 with the new leftover.</li>
+</ol>
+<p>When $N$ is not a perfect square, the leftover is never 0, so the steps never end and the list $a_0, a_1, a_2, \dots$ goes on forever.</p>
+
+<p><b>Example</b></p>
+<p>Take $N = 23$. $\sqrt{23}$ is $4.7958\dots$ The decimals below are cut off after 4 places. They are shown only to make the steps easy to follow.</p>
+<ol>
+<li>$4.7958\dots$ splits into 4 and a leftover of $0.7958\dots$ So $a_0 = 4$.</li>
+<li>1 divided by $0.7958\dots$ is $1.2565\dots$ That splits into 1 and a leftover of $0.2565\dots$ So $a_1 = 1$.</li>
+<li>1 divided by $0.2565\dots$ is $3.8979\dots$ That splits into 3 and a leftover of $0.8979\dots$ So $a_2 = 3$.</li>
+<li>1 divided by $0.8979\dots$ is $1.1136\dots$ That splits into 1 and a leftover of $0.1136\dots$ So $a_3 = 1$.</li>
+<li>1 divided by $0.1136\dots$ is $8.7958\dots$ That splits into 8 and a leftover of $0.7958\dots$ So $a_4 = 8$.</li>
+</ol>
+<p>The leftover after step 5 is exactly the same as the leftover after step 1. So from here on, everything repeats: $a_5 = 1$, $a_6 = 3$, $a_7 = 1$, $a_8 = 8$, then 1, 3, 1, 8 again, forever.</p>
+<p>The original writes the result like this:</p>
+$$\sqrt{23}=4 + \dfrac 1 {1 + \dfrac 1 {3+ \dfrac 1 {1 + \dfrac 1 {8+ \dots}}}}$$
+
+<p><b>The same example with exact values</b></p>
+<p>The original does not use decimals. It keeps every leftover as an exact expression that contains $\sqrt{23}$. It shows the first split and the first flip like this:</p>
+$$\sqrt{23} = 4 + \sqrt{23}-4=4 + \dfrac 1 {\dfrac 1 {\sqrt{23}-4}} = 4+\dfrac 1  {1 + \dfrac{\sqrt{23}-3}7}$$
+<p>Here $\sqrt{23}-4$ is the first leftover (the $0.7958\dots$ above). Flipping it gives $1 + \dfrac{\sqrt{23}-3}7$, which is the $1.2565\dots$ above. The second leftover is $\dfrac{\sqrt{23}-3}7$.</p>
+<p>The original then lists every step:</p>
+$$\begin{align} \quad \quad a_0 &amp;= 4, \frac 1 {\sqrt{23}-4}=\frac {\sqrt{23}+4} 7=1+\frac {\sqrt{23}-3} 7 \\
+\quad \quad a_1 &amp;= 1, \frac 7 {\sqrt{23}-3}=\frac {7(\sqrt{23}+3)} {14}=3+\frac {\sqrt{23}-3} 2 \\
+\quad \quad a_2 &amp;= 3, \frac 2 {\sqrt{23}-3}=\frac {2(\sqrt{23}+3)} {14}=1+\frac {\sqrt{23}-4} 7 \\
+\quad \quad a_3 &amp;= 1, \frac 7 {\sqrt{23}-4}=\frac {7(\sqrt{23}+4)} 7=8+\sqrt{23}-4 \\
+\quad \quad a_4 &amp;= 8, \frac 1 {\sqrt{23}-4}=\frac {\sqrt{23}+4} 7=1+\frac {\sqrt{23}-3} 7 \\
+\quad \quad a_5 &amp;= 1, \frac 7 {\sqrt{23}-3}=\frac {7 (\sqrt{23}+3)} {14}=3+\frac {\sqrt{23}-3} 2 \\
+\quad \quad a_6 &amp;= 3, \frac 2 {\sqrt{23}-3}=\frac {2(\sqrt{23}+3)} {14}=1+\frac {\sqrt{23}-4} 7 \\
+\quad \quad a_7 &amp;= 1, \frac 7 {\sqrt{23}-4}=\frac {7(\sqrt{23}+4)} {7}=8+\sqrt{23}-4 \end{align}$$
+<p>How to read one line of this list:</p>
+<ul>
+<li>The line starts with the number just found, for example $a_0 = 4$.</li>
+<li>After the comma comes the flip of the current leftover. On the first line, the leftover is $\sqrt{23}-4$, so the flip is $\dfrac 1 {\sqrt{23}-4}$.</li>
+<li>The middle expression is the same value written in a different way.</li>
+<li>The last expression is the same value again, split into a whole number plus a new leftover. On the first line that is $1+\dfrac {\sqrt{23}-3} 7$. The whole number 1 is the next number in the list, $a_1$. The new leftover, $\dfrac {\sqrt{23}-3} 7$, is what the next line flips.</li>
+</ul>
+<p>The line for $a_3$ ends with the leftover $\sqrt{23}-4$. That is the leftover the first line started with. So the line for $a_4$ has the same calculation as the line for $a_0$, the line for $a_5$ has the same calculation as the line for $a_1$, and so on. The numbers 1, 3, 1, 8 repeat forever.</p>
+
+<p><b>The repeating block and the period</b></p>
+<p>The original states this as a fact: for every $N$ that is not a perfect square, the list for $\sqrt{N}$ repeats. After $a_0$, one block of numbers comes again and again without end.</p>
+<p>The original uses a short notation for this. It writes $\sqrt{23}=[4;(1,3,1,8)]$.</p>
+<ul>
+<li>The number before the semicolon is $a_0$.</li>
+<li>The numbers in round brackets are the repeating block. The block starts at $a_1$.</li>
+<li>The block is written as short as possible. For example, $\sqrt{2}$ gives the list 1, then 2, 2, 2, 2, ... Its block is $(2)$, not $(2,2)$.</li>
+</ul>
+<p>The <b>period</b> is how many numbers are in the repeating block. For $\sqrt{23}$ the block is $(1,3,1,8)$, so the period is 4.</p>
+<p>Perfect squares are left out. If $N$ is a perfect square, such as 4 or 9, then $\sqrt{N}$ is a whole number. There is no leftover, no repeating block and no period. Those values of $N$ are never counted.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>These are the continued fractions for the first 10 values of $N$ that are not perfect squares:</p>
+<p>
+$\quad \quad \sqrt{2}=[1;(2)]$, period=$1$<br>
+$\quad \quad \sqrt{3}=[1;(1,2)]$, period=$2$<br>
+$\quad \quad \sqrt{5}=[2;(4)]$, period=$1$<br>
+$\quad \quad \sqrt{6}=[2;(2,4)]$, period=$2$<br>
+$\quad \quad \sqrt{7}=[2;(1,1,1,4)]$, period=$4$<br>
+$\quad \quad \sqrt{8}=[2;(1,4)]$, period=$2$<br>
+$\quad \quad \sqrt{10}=[3;(6)]$, period=$1$<br>
+$\quad \quad \sqrt{11}=[3;(3,6)]$, period=$2$<br>
+$\quad \quad \sqrt{12}=[3;(2,6)]$, period=$2$<br>
+$\quad \quad \sqrt{13}=[3;(1,1,1,1,6)]$, period=$5$
+</p>
+<p>For $N \le 13$, exactly 4 of these have an odd period. They are $\sqrt{2}$, $\sqrt{5}$ and $\sqrt{10}$ with period 1, and $\sqrt{13}$ with period 5.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Go through every whole number $N$ from 1 to $10\,000$ (both 1 and $10\,000$ are included).</li>
+<li>Skip $N$ if it is a perfect square.</li>
+<li>For every other $N$, find the period of the continued fraction for $\sqrt{N}$.</li>
+<li>Count how many of those periods are odd numbers. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$\sqrt{N}$: the square root of $N$. It is the positive number that gives $N$ when multiplied by itself. In Python, <code>math.sqrt(23)</code> gives 4.795831523312719, which is a rounded value.</li>
+<li><b>Perfect square</b>: a whole number that is some whole number multiplied by itself, such as $1, 4, 9, 16, 25$. Its square root is a whole number.</li>
+<li><b>Irrational</b>: a number that cannot be written as one whole number divided by another. Its decimal digits go on forever without repeating. $\sqrt{N}$ is irrational exactly when $N$ is not a perfect square. The original says "(irrational) square roots" to mean "leave out the perfect squares".</li>
+<li><b>Continued fraction</b>: the stacked form shown at the top, or the list of numbers $a_0, a_1, a_2, \dots$ that it is built from.</li>
+<li>$a_0, a_1, a_2$: the numbers in the list. The small lowered number is a position label, not a multiplication.</li>
+<li>$\dfrac 1 x$: 1 divided by $x$. A long horizontal bar means "divided by".</li>
+<li><b>Periodic</b>: repeating the same block forever.</li>
+<li><b>Period</b>: the number of terms in the repeating block.</li>
+<li>$[4;(1,3,1,8)]$: $a_0 = 4$, followed by the block 1, 3, 1, 8 repeated forever.</li>
+<li><b>Odd</b>: not divisible by 2. The odd numbers are 1, 3, 5, 7, and so on. In Python, <code>p % 2 == 1</code> is true when <code>p</code> is odd.</li>
+<li>$N \le 13$: $N$ is at most 13.</li>
+<li>$10\,000$: ten thousand. The original writes it with a small gap instead of a comma.</li>
+<li>$\dots$: "and so on".</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=64">Project Euler problem 64</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Reproduce the worked example for the square root of 23 by hand before you write code.
+2. Work with whole numbers only. Decimal numbers lose accuracy long before a long period is finished.
+3. In the worked example, each step is described by a few whole numbers. The pattern repeats when those numbers come back. Which numbers are they?

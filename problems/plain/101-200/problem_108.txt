@@ -1,0 +1,59 @@
+Problem 108: Diophantine Reciprocals I
+
+<p><b>The setup</b></p>
+<p>This problem uses three positive whole numbers, $x$, $y$ and $n$, and this equation:</p>
+$$\dfrac{1}{x} + \dfrac{1}{y} = \dfrac{1}{n}$$
+<ul>
+<li>$n$ is fixed first.</li>
+<li>$x$ and $y$ are not given. They can be any positive whole numbers that make the equation true for that $n$.</li>
+</ul>
+<p>A <b>solution</b> for $n$ is a pair of numbers $x$ and $y$ that makes the equation true.</p>
+<p>Two rules decide how solutions are counted:</p>
+<ul>
+<li>Swapping $x$ and $y$ does not make a new solution. For $n = 4$, the pair 5 and 20 is the same solution as the pair 20 and 5. It is counted once.</li>
+<li>$x$ and $y$ are allowed to be equal. For $n = 4$, the pair 8 and 8 is a solution.</li>
+</ul>
+<p>The original problem calls solutions counted this way "distinct solutions".</p>
+
+<p><b>Example</b></p>
+<p>Take $n = 4$. There are exactly 3 distinct solutions:</p>
+$$\begin{align}
+\dfrac{1}{5} + \dfrac{1}{20} &amp;= \dfrac{1}{4}\\
+\dfrac{1}{6} + \dfrac{1}{12} &amp;= \dfrac{1}{4}\\
+\dfrac{1}{8} + \dfrac{1}{8} &amp;= \dfrac{1}{4}
+\end{align}
+$$
+<p>Checking each one:</p>
+<ul>
+<li>$\dfrac{1}{5} + \dfrac{1}{20} = \dfrac{4}{20} + \dfrac{1}{20} = \dfrac{5}{20} = \dfrac{1}{4}$</li>
+<li>$\dfrac{1}{6} + \dfrac{1}{12} = \dfrac{2}{12} + \dfrac{1}{12} = \dfrac{3}{12} = \dfrac{1}{4}$</li>
+<li>$\dfrac{1}{8} + \dfrac{1}{8} = \dfrac{2}{8} = \dfrac{1}{4}$</li>
+</ul>
+<p>No other pair of positive whole numbers works for $n = 4$. So the number of distinct solutions for $n = 4$ is 3.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For each positive whole number $n$, count the distinct solutions of the equation.</li>
+<li>Find the smallest $n$ for which that count is more than 1000. A count of exactly 1000 is not enough. The count must be 1001 or higher.</li>
+<li>That value of $n$ is the answer. The answer is $n$ itself, not the count.</li>
+</ol>
+
+<p><b>Note from the original problem</b></p>
+<p>This problem is an easier version of <a href="https://projecteuler.net/problem=110">Problem 110</a>. The original problem strongly advises solving this one first.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Positive integer</b>: a whole number that is 1 or larger: 1, 2, 3, and so on.</li>
+<li>$\dfrac{1}{x}$: 1 divided by $x$. This is called the reciprocal of $x$. The reciprocal of 5 is $\dfrac{1}{5}$, which is 0.2.</li>
+<li><b>Diophantine</b>: the word in the title. A Diophantine equation is an equation where only whole-number solutions are allowed.</li>
+<li><b>Distinct</b>: different from each other. Here, two solutions are the same when they use the same two numbers, in either order.</li>
+<li><b>Least value</b>: the smallest value.</li>
+<li><b>Exceeds</b>: is more than.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=108">Project Euler problem 108</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

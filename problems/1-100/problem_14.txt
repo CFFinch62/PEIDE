@@ -11,7 +11,6 @@ $$13 \to 40 \to 20 \to 10 \to 5 \to 16 \to 8 \to 4 \to 2 \to 1.$$</p>
 <p class="note"><b>NOTE:</b> Once the chain starts the terms are allowed to go above one million.</p>
 
 Hint:
-1. Create a function to generate the Collatz sequence for a given number
-2. Count the length of each sequence
-3. Keep track of the starting number that produces the longest sequence
-4. Consider using memoization to improve performance
+1. Check on the example: starting at 13 the chain has 10 terms, counting both the 13 and the final 1.
+2. The terms in a chain can grow much larger than one million before they come down. That is allowed.
+3. Many chains run into a number whose chain you have already worked out. Could you reuse that work?

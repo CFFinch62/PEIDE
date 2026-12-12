@@ -1,0 +1,95 @@
+Problem 68: Magic 5-gon Ring
+
+<p><b>The setup</b></p>
+<p>This problem is a number puzzle on a diagram called an $n$-gon ring. The original first shows a small one, the 3-gon ring, with all its solutions. The question is then asked about a larger one, the 5-gon ring.</p>
+
+<p><b>The 3-gon ring</b></p>
+<p class="center"><img src="resources/images/0068_1.png" class="dark_img" alt=""></p>
+<p>The picture shows 6 circles joined by straight lines. The circles are called nodes. Each node holds one number.</p>
+<ul>
+<li>3 nodes form a triangle in the middle. These are the inner nodes. In the picture they hold 3 (top), 2 (bottom right) and 1 (bottom left).</li>
+<li>3 nodes stick out from the triangle. These are the outer nodes. The original calls them external nodes. Each outer node is joined to exactly one inner node. In the picture, 4 is joined to 3, 6 is joined to 2, and 5 is joined to 1.</li>
+</ul>
+<p>The ring has 3 <b>lines</b>. Each line is 3 nodes in a straight row: an outer node, then the inner node it is joined to, then the next inner node going clockwise round the triangle. In the picture the 3 lines are:</p>
+<ul>
+<li>4, 3, 2 (from the upper left, down through the top of the triangle to its bottom right)</li>
+<li>6, 2, 1 (from the right, along the bottom of the triangle)</li>
+<li>5, 1, 3 (from the lower left, up to the top of the triangle)</li>
+</ul>
+<p>Each outer node is in 1 line. Each inner node is in 2 lines.</p>
+
+<p><b>What makes a ring "magic"</b></p>
+<p>A filled-in 3-gon ring is "magic" when both of these are true:</p>
+<ul>
+<li>The numbers 1 to 6 are each used exactly once, one number per node.</li>
+<li>The 3 numbers on each line add up to the same total, for every line.</li>
+</ul>
+<p>In the picture, $4 + 3 + 2 = 9$, $6 + 2 + 1 = 9$ and $5 + 1 + 3 = 9$. Every line adds to 9, so this ring is magic. The total does not have to be 9. Other ways of filling the ring give other totals.</p>
+
+<p><b>How a solution is written down</b></p>
+<p>Each magic ring is written as a list of groups, one group of 3 numbers for each line:</p>
+<ol>
+<li>Write each line as: the outer number first, then the inner number it is joined to, then the other inner number on the line.</li>
+<li>Start with the line whose outer number is the lowest of all the outer numbers.</li>
+<li>Then go clockwise round the ring, writing the next line, and the next, until every line is written.</li>
+</ol>
+<p>In the picture the outer numbers are 4, 6 and 5. The lowest is 4, so the first group is 4,3,2. Going clockwise, the next outer number is 6, which gives 6,2,1. The last is 5, which gives 5,1,3. So this solution is written 4,3,2; 6,2,1; 5,1,3.</p>
+<p>The last number of each group is the middle number of the next group, because those two lines share that inner node. The last number of the last group is the middle number of the first group.</p>
+<p>Written this way, each solution has exactly one description. Turning the whole ring round does not make a new solution.</p>
+
+<p><b>Example: every solution for the 3-gon ring</b></p>
+<p>The 3-gon ring can be made magic with 4 different totals: 9, 10, 11 and 12. There are 8 solutions altogether:</p>
+<div class="center">
+<table width="400" cellspacing="0" cellpadding="0"><tr><td width="100"><b>Total</b></td><td width="300"><b>Solution Set</b></td>
+</tr><tr><td>9</td><td>4,2,3; 5,3,1; 6,1,2</td>
+</tr><tr><td>9</td><td>4,3,2; 6,2,1; 5,1,3</td>
+</tr><tr><td>10</td><td>2,3,5; 4,5,1; 6,1,3</td>
+</tr><tr><td>10</td><td>2,5,3; 6,3,1; 4,1,5</td>
+</tr><tr><td>11</td><td>1,4,6; 3,6,2; 5,2,4</td>
+</tr><tr><td>11</td><td>1,6,4; 5,4,2; 3,2,6</td>
+</tr><tr><td>12</td><td>1,5,6; 2,6,4; 3,4,5</td>
+</tr><tr><td>12</td><td>1,6,5; 3,5,4; 2,4,6</td>
+</tr></table></div>
+<p>Now join the numbers of a solution together into one string of digits, in the order they are written. This is called concatenating. The solution 4,3,2; 6,2,1; 5,1,3 becomes 432621513. Every 3-gon solution gives a 9-digit string.</p>
+<p>Compare the 8 strings as numbers. The largest is 432621513. The original calls this the maximum string for a 3-gon ring.</p>
+
+<p><b>The 5-gon ring</b></p>
+<p class="center"><img src="resources/images/0068_2.png" class="dark_img" alt=""></p>
+<p>This picture shows an empty 5-gon ring. It has 10 nodes and is built the same way as the 3-gon ring:</p>
+<ul>
+<li>5 inner nodes form a five-sided shape (a pentagon). Each inner node is joined to the 2 inner nodes next to it.</li>
+<li>5 outer nodes stick out, one from each inner node.</li>
+<li>There are 5 lines. Each line is 3 nodes in a straight row: an outer node, then the inner node it is joined to, then the next inner node going clockwise round the pentagon.</li>
+</ul>
+<p>A filled-in 5-gon ring is "magic" when the numbers 1 to 10 are each used exactly once, one number per node, and all 5 lines add up to the same total. The total is not given. It can be different for different solutions.</p>
+<p>A solution is written down in the same way as for the 3-gon ring: 5 groups of 3 numbers, starting with the line whose outer number is the lowest, then going clockwise. Joining the 15 numbers together gives one string of digits. The number 10 is written with its 2 digits, 1 and 0.</p>
+<p>Depending on how the numbers are arranged, the string has either 16 digits or 17 digits.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every magic 5-gon ring that uses the numbers 1 to 10.</li>
+<li>Write each one as a string of digits, as described above.</li>
+<li>Keep only the strings that have exactly <b>16 digits</b>. Ignore the 17-digit strings.</li>
+<li>Compare the 16-digit strings as numbers. The largest one is the answer. The answer is that whole 16-digit string.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>$n$-gon</b>: a flat shape with $n$ straight sides. A 3-gon is a triangle. A 5-gon is a pentagon.</li>
+<li><b>Node</b>: one circle in the picture. It holds one number.</li>
+<li><b>External node</b>: an outer node, one that is not part of the inner triangle or pentagon.</li>
+<li><b>Line</b>: 3 nodes in a straight row, 1 outer node followed by 2 inner nodes.</li>
+<li><b>Clockwise</b>: the direction the hands of a clock move.</li>
+<li><b>Numerically lowest</b>: the smallest number.</li>
+<li><b>Solution set</b>: the original's name for the list of groups that describes one solution, such as 4,3,2; 6,2,1; 5,1,3.</li>
+<li><b>Concatenate</b>: join pieces of text end to end. In Python, <code>"43" + "2"</code> gives <code>"432"</code>.</li>
+<li><b>String</b>: a row of characters. Here every string is a row of digits.</li>
+<li><b>Maximum string</b>: the string that is the largest when read as a number.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=68">Project Euler problem 68</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Reproduce the eight solutions for the 3-gon ring first.
+2. The string starts at the outer node with the smallest number, so each arrangement gives only one string.
+3. For a 16-digit string, where must the number 10 be placed: on the outside or on the inside of the ring?

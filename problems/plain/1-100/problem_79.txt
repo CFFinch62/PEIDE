@@ -1,0 +1,60 @@
+Problem 79: Passcode Derivation
+
+<p><b>The setup</b></p>
+<p>A passcode is a secret row of characters, such as 531278. Some online banks use it like this:</p>
+<ol>
+<li>The bank picks 3 positions in the passcode, for example the 2nd, the 3rd and the 5th.</li>
+<li>The user types the characters that are at those 3 positions.</li>
+<li>If the 3 characters are right, the login succeeds.</li>
+</ol>
+<p>The 3 positions are always asked for in order, from left to right. So the 3 characters of a reply appear in the passcode in the same left-to-right order as in the reply. They do not have to be next to each other in the passcode.</p>
+
+<p><b>Example</b></p>
+<p>Suppose the passcode is 531278 and the bank asks for the 2nd, 3rd and 5th characters.</p>
+<ul>
+<li>The 2nd character is 3.</li>
+<li>The 3rd character is 1.</li>
+<li>The 5th character is 7.</li>
+</ul>
+<p>The expected reply is 317. In the passcode 531278, the 3 comes before the 1, and the 1 comes before the 7.</p>
+
+<p><b>What is given</b></p>
+<p>The text file <a href="https://projecteuler.net/resources/documents/0079_keylog.txt">keylog.txt</a> contains 50 successful login attempts. Each attempt is one 3-character reply, like the 317 in the example.</p>
+<ul>
+<li>All 50 replies are for the same secret passcode.</li>
+<li>All 50 logins succeeded, so every reply is correct for that passcode.</li>
+<li>The passcode is not given. Its length is not given either.</li>
+</ul>
+<p>The file is laid out like this:</p>
+<ul>
+<li>The file has 50 lines. Each line is one reply.</li>
+<li>Each line holds exactly 3 digits, written together, and nothing else. No letters or other symbols appear in the file.</li>
+<li>The first 3 lines of the file are <code>319</code>, then <code>680</code>, then <code>180</code>.</li>
+<li>Some replies appear on more than one line.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Read the 50 replies in keylog.txt.</li>
+<li>A passcode fits a reply when the 3 characters of the reply all appear in the passcode, in the same left-to-right order as in the reply. Other characters may sit between them.</li>
+<li>Find the shortest passcode that fits all 50 replies. "Shortest" means it has the fewest characters.</li>
+<li>That passcode is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Passcode</b>: a secret row of characters used to log in.</li>
+<li><b>Character</b>: one symbol in the passcode. In the example and in the file, every character is a digit.</li>
+<li><b>2nd, 3rd, 5th character</b>: positions are counted from the left, starting at 1. In 531278 the 1st character is 5 and the 2nd is 3.</li>
+<li><b>"Three random characters"</b>: the bank chooses the 3 positions. They can be different at every login.</li>
+<li><b>"Asked for in order"</b>: the 3 positions go from left to right, so the reply keeps the left-to-right order of the passcode.</li>
+<li><b>Successful login attempt</b>: a reply that was correct.</li>
+<li><b>Fifty</b>: 50. The original writes this number as a word.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=79">Project Euler problem 79</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Look at the file by eye first. It has only 50 short lines.
+2. Each line tells you which digits come before which. Collect those facts.
+3. Is there a digit that never has anything in front of it? What does that tell you?

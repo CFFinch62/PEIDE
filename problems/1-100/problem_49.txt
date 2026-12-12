@@ -5,21 +5,6 @@ Problem 49: Prime Permutations
 <p>What $12$-digit number do you form by concatenating the three terms in this sequence?</p>
 
 Hint:
-1. We need to find a 4-digit arithmetic sequence of primes that are permutations of each other
-2. Strategy:
-   - Generate all 4-digit primes
-   - For each prime, generate all its permutations
-   - Check if any three permutations form an arithmetic sequence
-3. Implementation:
-   - Use a sieve to generate all 4-digit primes
-   - For each prime, generate its permutations
-   - Check if any three permutations form an arithmetic sequence
-4. Optimization:
-   - Skip primes that can't be part of the sequence (e.g., primes with repeated digits)
-   - Only check permutations that are also prime
-   - Check for arithmetic sequences among the prime permutations
-5. Key points:
-   - All three numbers must be prime
-   - All three numbers must be permutations of each other
-   - The numbers must form an arithmetic sequence
-   - The sequence must be different from 1487, 4817, 8147
+1. Check that your tests accept the example: 1487, 4817 and 8147 are prime, use the same digits, and are 3330 apart.
+2. The problem does not say what the step between the terms of the other sequence is. Do not build 3330 into your search.
+3. A digit may appear more than once in a number. Do not leave out primes that have a repeated digit.

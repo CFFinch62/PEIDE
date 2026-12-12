@@ -1,0 +1,55 @@
+Problem 25: $1000$-digit Fibonacci Number
+
+<p><b>The setup</b></p>
+<p>The Fibonacci sequence is a list of numbers that follows one rule:</p>
+<ul>
+<li>The 1st term is 1.</li>
+<li>The 2nd term is 1.</li>
+<li>Every term after that is the sum of the two terms just before it.</li>
+</ul>
+<p>The term at position $n$ is written $F_n$. The position number $n$ is called the <b>index</b> of the term. The original problem writes the rule like this:</p>
+<p>$F_n = F_{n - 1} + F_{n - 2}$, where $F_1 = 1$ and $F_2 = 1$.</p>
+
+<p><b>Example</b></p>
+<p>The first 12 terms are:</p>
+$$\begin{align}
+F_1 &amp;= 1\\
+F_2 &amp;= 1\\
+F_3 &amp;= 2\\
+F_4 &amp;= 3\\
+F_5 &amp;= 5\\
+F_6 &amp;= 8\\
+F_7 &amp;= 13\\
+F_8 &amp;= 21\\
+F_9 &amp;= 34\\
+F_{10} &amp;= 55\\
+F_{11} &amp;= 89\\
+F_{12} &amp;= 144
+\end{align}$$
+<p>For example, $F_3 = F_2 + F_1 = 1 + 1 = 2$, and $F_{12} = F_{11} + F_{10} = 89 + 55 = 144$.</p>
+<p>The terms $F_1$ to $F_{11}$ each have 1 or 2 digits. $F_{12} = 144$ is the first term that has 3 digits. So for 3 digits, the index is 12.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Keep building the Fibonacci sequence, starting from $F_1 = 1$ and $F_2 = 1$.</li>
+<li>Find the first term that has 1000 digits when it is written as an ordinary whole number.</li>
+<li>The index of that term is the answer. The answer is the position number $n$. It is not the 1000-digit term itself.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Sequence</b>: a list of numbers in a fixed order.</li>
+<li><b>Term</b>: one number in a sequence.</li>
+<li><b>Index</b>: the position of a term in the sequence. The 1st term has index 1.</li>
+<li>$F_n$: the term at index $n$. The small lowered $n$ is a position number, not a multiplication.</li>
+<li>$F_{n - 1}$ and $F_{n - 2}$: the term 1 position before $F_n$ and the term 2 positions before $F_n$.</li>
+<li><b>Recurrence relation</b>: a rule that builds each new term from the terms before it.</li>
+<li><b>Contains 1000 digits</b>: the original problem's wording for "is 1000 digits long". In Python, <code>len(str(144))</code> gives 3.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=25">Project Euler problem 25</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: the first term with 3 digits is F12 = 144.
+2. The answer is the position of the term (its index), not the term itself.
+3. Python whole numbers have no size limit. How can you find out how many digits a number has?

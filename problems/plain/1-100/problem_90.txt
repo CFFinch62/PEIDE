@@ -1,0 +1,57 @@
+Problem 90: Cube Digit Pairs
+
+<p><b>The setup</b></p>
+<p>There are 2 cubes. A cube has 6 faces. Each face of a cube gets a digit from 0 to 9. The 6 digits on one cube must all be different. The same is done to the second cube.</p>
+<p>The digits are free. You choose which 6 digits go on each cube. The 2 cubes may have some digits in common.</p>
+<p>The 2 cubes are placed side by side to display a 2-digit number. One cube displays the left digit and the other cube displays the right digit.</p>
+<ul>
+<li>Each cube can be turned so that any one of its 6 faces is at the front.</li>
+<li>Either cube can be the left one.</li>
+<li>Every 2-digit number uses both cubes, 1 digit from each.</li>
+</ul>
+<div class="center">
+<img src="resources/images/0090.png" class="dark_img" alt=""><br></div>
+<p>The picture shows 2 cubes standing side by side. The front face of the left cube displays 6. The front face of the right cube displays 4. Together they display the square number 64.</p>
+
+<p><b>The square numbers</b></p>
+<p>There are 9 square numbers below 100. Written with 2 digits each, they are:</p>
+<p>01, 04, 09, 16, 25, 36, 49, 64 and 81.</p>
+<p>The first three have a leading 0. To display 01, one cube must display 0 and the other cube must display 1.</p>
+<p>The goal is to choose the digits on both cubes so that all 9 square numbers can be displayed, one at a time.</p>
+
+<p><b>Example</b></p>
+<p>One way is to put $\{0, 5, 6, 7, 8, 9\}$ on one cube and $\{1, 2, 3, 4, 8, 9\}$ on the other cube. All 9 square numbers can be displayed with these 2 cubes.</p>
+
+<p><b>The 6 and 9 rule</b></p>
+<p>In this problem a 6 can be turned upside down and used as a 9. A 9 can be turned upside down and used as a 6.</p>
+<p>With this rule, the cubes $\{0, 5, 6, 7, 8, 9\}$ and $\{1, 2, 3, 4, 6, 7\}$ can also display all 9 square numbers. Without the rule they could not display 09: the only 0 is on the first cube, and the second cube has no 9. With the rule, the 6 on the second cube is turned upside down and used as the 9.</p>
+
+<p><b>What counts as a distinct arrangement</b></p>
+<p>An arrangement is a choice of the 6 digits on one cube together with a choice of the 6 digits on the other cube.</p>
+<ul>
+<li>Only the digits on a cube matter, not the order in which they are listed or the faces they are on. $\{1, 2, 3, 4, 5, 6\}$ is equivalent to $\{3, 6, 4, 1, 2, 5\}$.</li>
+<li>Cubes with different digits are different cubes. $\{1, 2, 3, 4, 5, 6\}$ is distinct from $\{1, 2, 3, 4, 5, 9\}$. This holds even though the 6 and 9 rule lets both cubes display the same digits. For displaying numbers, both work like the extended set $\{1, 2, 3, 4, 5, 6, 9\}$.</li>
+<li>The original does not tell the 2 cubes apart. It calls them "one cube" and "the other cube", and either cube can be the left one. So an arrangement is a pair of cubes with no first cube and no second cube. Naming the same 2 cubes in the other order does not give a new arrangement.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Look at every distinct arrangement of the 2 cubes.</li>
+<li>Count the arrangements that can display all 9 square numbers (01, 04, 09, 16, 25, 36, 49, 64 and 81), using the 6 and 9 rule. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Digit</b>: one of 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.</li>
+<li><b>Square number</b>: a whole number multiplied by itself. $64 = 8 \times 8$. The 9 square numbers used here are $1 \times 1$ to $9 \times 9$.</li>
+<li>$\{0, 5, 6, 7, 8, 9\}$: a set. The curly brackets list the 6 digits on one cube. The order inside the brackets has no meaning.</li>
+<li><b>Distinct</b>: different. <b>Equivalent</b>: counted as the same.</li>
+<li><b>Extended set</b>: the digits a cube can display after the 6 and 9 rule is applied. A cube with a 6 or a 9 can display both 6 and 9.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=90">Project Euler problem 90</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. List the nine square numbers as pairs of digits first: 01, 04, 09, 16, 25, 36, 49, 64, 81.
+2. A cube has 6 different digits chosen from 10. How many such choices are there? Few enough to try every pair of cubes.
+3. A 6 can be turned to show a 9, and a 9 to show a 6. Decide how your program treats those two digits.

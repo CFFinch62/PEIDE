@@ -1,0 +1,60 @@
+Problem 161: Triominoes
+
+<p><b>The setup</b></p>
+<p><b>Triominoes</b></p>
+<p>A <b>triomino</b> is a flat shape made of three squares of equal size. The squares are joined to each other along whole edges.</p>
+<p>There are two basic forms:</p>
+<p class="center"><img src="resources/images/0161_trio1.gif" class="dark_img" alt=""></p>
+<p>The picture shows the two basic forms in red. On the left is an L-shape: two squares side by side, with a third square below the left one. On the right is a straight shape: three squares in a row.</p>
+<p>A triomino can be turned or flipped. Counting every possible orientation, there are six:</p>
+<p class="center"><img src="resources/images/0161_trio3.gif" class="dark_img" alt=""></p>
+<p>The picture shows the six orientations in a row, each in a different color:</p>
+<ul>
+<li>Four L-shapes. Each one fills three of the four squares of a 2 by 2 block. The empty square is at the bottom right (red), at the bottom left (green), at the top right (dark blue), or at the top left (orange).</li>
+<li>One straight shape standing upright, 1 square wide and 3 squares high (light blue).</li>
+<li>One straight shape lying flat, 3 squares wide and 1 square high (black).</li>
+</ul>
+
+<p><b>Tiling a grid</b></p>
+<p>A grid is a rectangle made of squares. Each square has the same size as one square of a triomino. An $n$ by $m$ grid has $n \times m$ squares.</p>
+<p>To <b>tile</b> a grid with triominoes means to cover it completely with triominoes:</p>
+<ul>
+<li>Every square of the grid is covered by exactly one triomino.</li>
+<li>No two triominoes overlap.</li>
+<li>No triomino sticks out over the edge of the grid.</li>
+<li>Any of the six orientations may be used, in any mix and as often as needed.</li>
+</ul>
+<p>The original problem states this fact: any $n$ by $m$ grid for which $n \times m$ is divisible by $3$ can be tiled with triominoes.</p>
+
+<p><b>When two tilings are different</b></p>
+<p>Two tilings are different when the triominoes do not lie in the same places. A tiling that can be obtained from another tiling by rotating it or by reflecting it (mirroring it) counts as a different tiling. Each one is counted separately.</p>
+<p>The colors in the pictures are not part of a tiling. Only the positions of the triominoes matter.</p>
+
+<p><b>Example</b></p>
+<p>A $2$ by $9$ grid can be tiled with triominoes in $41$ ways:</p>
+<p class="center"><img src="resources/images/0161_k9.gif" class="dark_img" alt=""></p>
+<p>The picture is an animation that goes through the tilings one at a time. Its first frame is labeled with the number 1. In that frame the grid is drawn 2 squares wide and 9 squares high. The tiling uses six upright straight triominoes: three in the left column and three in the right column.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take a $9$ by $12$ grid.</li>
+<li>Count the different ways to tile it with triominoes, using the same counting rule as in the example. Tilings that are rotations or reflections of each other are counted separately.</li>
+<li>That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Triomino</b>: a shape made of three equal squares joined along their edges.</li>
+<li><b>Orientation</b>: the way a shape is turned or flipped.</li>
+<li>$n$ by $m$ grid: a rectangle of squares with $n$ squares along one side and $m$ squares along the other.</li>
+<li><b>Divisible by 3</b>: can be divided by 3 with nothing left over. In Python, <code>18 % 3</code> gives 0, so 18 is divisible by 3.</li>
+<li><b>Tiling</b>: one complete covering of the grid.</li>
+<li><b>Rotation</b>: turning the whole tiling. <b>Reflection</b>: flipping the whole tiling over, as in a mirror.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=161">Project Euler problem 161</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

@@ -9,7 +9,6 @@ Problem 32: Pandigital Products
 <div class="note">HINT: Some products can be obtained in more than one way so be sure to only include it once in your sum.</div>
 
 Hint:
-1. Consider all possible combinations of multiplicand and multiplier lengths
-2. For each combination, check if the product and the concatenation of all three numbers is pandigital
-3. Store unique products to avoid duplicates
-4. Sum all unique products to get the final answer
+1. Check that your test accepts 39 x 186 = 7254.
+2. The three numbers together have exactly 9 digits. How many digits can the two numbers being multiplied have? Not many splits are possible.
+3. The same product can come from more than one multiplication. Add each product only once.

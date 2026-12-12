@@ -1,0 +1,118 @@
+Problem 124: Ordered Radicals
+
+<p><b>The setup</b></p>
+<p>This problem defines one operation, called the radical. It then sorts a list of numbers by their radicals.</p>
+<p><b>The radical of a number</b></p>
+<p>The radical of a whole number $n$ is written $\operatorname{rad}(n)$. To find it:</p>
+<ol>
+<li>Break $n$ down into its prime factors.</li>
+<li>List each different prime once, no matter how many times it appears.</li>
+<li>Multiply the primes in that list together.</li>
+</ol>
+<p>For example, $504 = 2^3 \times 3^2 \times 7$. The different primes are 2, 3 and 7. So $\operatorname{rad}(504) = 2 \times 3 \times 7 = 42$.</p>
+<p>The number 1 has no prime factors. Its radical is 1, as the table below shows.</p>
+
+<p><b>The sorted list and $E(k)$</b></p>
+<p>Take every whole number $n$ in some range and work out $\operatorname{rad}(n)$ for each one. Then sort the numbers $n$ with these two rules:</p>
+<ol>
+<li>The number with the smaller radical comes first.</li>
+<li>When two numbers have the same radical, the smaller number $n$ comes first.</li>
+</ol>
+<p>Number the positions in the sorted list 1, 2, 3, and so on. The position is called $k$. The number $n$ that sits at position $k$ is called $E(k)$.</p>
+
+<p><b>Example</b></p>
+<p>The table below does this for $n$ from 1 to 10. The left half lists $n$ from 1 to 10 in counting order, each with its radical. The right half shows the same 10 rows after sorting, with the position $k$ added.</p>
+<table class="center">
+<tr>
+   <th colspan="2">Unsorted</th>
+   <td class="w25"> </td>
+   <th colspan="3">Sorted</th>
+</tr>
+<tr>
+   <th class="w50"><i>n</i></th>
+   <th class="w50">rad(<i>n</i>)</th>
+   <td> </td>
+   <th class="w50"><i>n</i></th>
+   <th class="w50">rad(<i>n</i>)</th>
+   <th class="w50">k</th>
+</tr>
+<tr>
+   <td>1</td><td>1</td>
+   <td> </td>
+   <td>1</td><td>1</td><td>1</td>
+</tr>
+<tr>
+   <td>2</td><td>2</td>
+   <td> </td>
+   <td>2</td><td>2</td><td>2</td>
+</tr>
+<tr>
+   <td>3</td><td>3</td>
+   <td> </td>
+   <td>4</td><td>2</td><td>3</td>
+</tr>
+<tr>
+   <td>4</td><td>2</td>
+   <td> </td>
+   <td>8</td><td>2</td><td>4</td>
+</tr>
+<tr>
+   <td>5</td><td>5</td>
+   <td> </td>
+   <td>3</td><td>3</td><td>5</td>
+</tr>
+<tr>
+   <td>6</td><td>6</td>
+   <td> </td>
+   <td>9</td><td>3</td><td>6</td>
+</tr>
+<tr>
+   <td>7</td><td>7</td>
+   <td> </td>
+   <td>5</td><td>5</td><td>7</td>
+</tr>
+<tr>
+   <td>8</td><td>2</td>
+   <td> </td>
+   <td>6</td><td>6</td><td>8</td>
+</tr>
+<tr>
+   <td>9</td><td>3</td>
+   <td> </td>
+   <td>7</td><td>7</td><td>9</td>
+</tr>
+<tr>
+   <td>10</td><td>10</td>
+   <td> </td>
+   <td>10</td><td>10</td><td>10</td>
+</tr>
+</table>
+<p>In the sorted half, the numbers 2, 4 and 8 all have radical 2. They are placed in the order 2, 4, 8 because of rule 2. The numbers 3 and 9 both have radical 3, and 3 is placed before 9.</p>
+<p>Read $E(k)$ from the sorted $n$ column. At position $k = 4$ the number is 8, so $E(4) = 8$. At position $k = 6$ the number is 9, so $E(6) = 9$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Work out $\operatorname{rad}(n)$ for every whole number $n$ from 1 to 100000 (both 1 and 100000 are included).</li>
+<li>Sort these 100000 numbers $n$ by the two rules above.</li>
+<li>Number the positions in the sorted list starting from 1.</li>
+<li>Find the number $n$ at position 10000. This is $E(10000)$. That number is the answer. The answer is the number $n$ itself, not its radical.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Prime factors</b>: the primes that multiply together to make a number. $504 = 2 \times 2 \times 2 \times 3 \times 3 \times 7$.</li>
+<li><b>Distinct</b>: different. The "distinct prime factors" of 504 are 2, 3 and 7, each listed once.</li>
+<li><b>Product</b>: the result of multiplying.</li>
+<li>$2^3$: 2 multiplied by itself, using 2 a total of 3 times. $2^3 = 2 \times 2 \times 2 = 8$.</li>
+<li>$\operatorname{rad}(n)$: the radical of $n$, as defined above.</li>
+<li>$1 \le n \le 100000$: $n$ is at least 1 and at most 100000.</li>
+<li>$E(k)$: the number $n$ at position $k$ of the sorted list. The original problem calls this "the $k$-th element in the sorted $n$ column".</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=124">Project Euler problem 124</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

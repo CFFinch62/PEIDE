@@ -1,0 +1,46 @@
+Problem 178: Step Numbers
+
+<p><b>The setup</b></p>
+<p>This problem defines two properties that a whole number can have. Both are about its digits, written in the usual decimal way. A number is written without leading zeros, so its first digit is not 0.</p>
+
+<p><b>Step number</b></p>
+<p>Look at each pair of digits that sit directly next to each other in the number. A number is a <b>step number</b> when the two digits of every such pair have a difference of one. That means the second digit of the pair is either 1 more or 1 less than the first.</p>
+<p>The difference is the difference between the digit values. The digits 9 and 0 have a difference of 9, not 1.</p>
+
+<p><b>Pandigital number</b></p>
+<p>In this problem, a number is <b>pandigital</b> when it contains every decimal digit from $0$ to $9$ at least once. Digits may appear more than once.</p>
+
+<p><b>Example</b></p>
+<p>Take the number $45656$. Its pairs of neighboring digits are:</p>
+<ul>
+<li>4 and 5: difference 1</li>
+<li>5 and 6: difference 1</li>
+<li>6 and 5: difference 1</li>
+<li>5 and 6: difference 1</li>
+</ul>
+<p>Every pair has a difference of one. So $45656$ is a step number.</p>
+<p>$45656$ is not pandigital. It contains only the digits 4, 5 and 6. The digits 0, 1, 2, 3, 7, 8 and 9 are missing.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every positive whole number that is less than $10^{40}$. The number $10^{40}$ is 1 followed by 40 zeros. So these are the numbers that have 40 digits or fewer. $10^{40}$ itself is not included.</li>
+<li>Keep the numbers that are both a step number and pandigital.</li>
+<li>Count the numbers you kept. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Digit</b>: one of the symbols 0 to 9 that a number is written with.</li>
+<li><b>Pair of consecutive digits</b>: 2 digits directly next to each other in the number. The number 45656 has 4 such pairs.</li>
+<li><b>Difference</b>: the larger value minus the smaller value. The difference of 6 and 5 is 1. In Python, <code>abs(6 - 5)</code> gives 1.</li>
+<li><b>Step number</b>: a number in which every pair of neighboring digits has a difference of one.</li>
+<li><b>Pandigital</b>: here, containing each of the ten digits 0 to 9 at least once.</li>
+<li>$10^{40}$: 40 tens multiplied together. It is written as 1 followed by 40 zeros. In Python, <code>10 ** 40</code>.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=178">Project Euler problem 178</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

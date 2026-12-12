@@ -1,0 +1,42 @@
+Problem 164: Three Consecutive Digital Sum Limit
+
+<p><b>The setup</b></p>
+<p>This problem is about whole numbers that have exactly 20 digits, written in the usual decimal way. The original problem calls such a number $n$.</p>
+<ul>
+<li>The first digit is not 0. A number is not written with a leading zero.</li>
+<li>Each of the other 19 digits can be any digit from 0 to 9.</li>
+</ul>
+<p>The problem puts one rule on the digits:</p>
+<ul>
+<li>Take any 3 digits that sit directly next to each other in the number. Add those 3 digits together. The sum must not be greater than 9.</li>
+</ul>
+<p>The rule must hold for every group of 3 neighboring digits in the number. A 20-digit number has 18 such groups: the digits in positions 1 to 3, the digits in positions 2 to 4, and so on up to the digits in positions 18 to 20. The groups overlap.</p>
+<p>A sum of exactly 9 is allowed. A sum of 10 or more is not allowed.</p>
+<p>The original problem gives no example. Here is the rule shown on two shorter numbers, only to make the rule clear:</p>
+<ul>
+<li>12340 follows the rule. Its groups are 1, 2, 3 (sum 6), then 2, 3, 4 (sum 9), then 3, 4, 0 (sum 7). No sum is greater than 9.</li>
+<li>12350 breaks the rule. Its groups are 1, 2, 3 (sum 6), then 2, 3, 5 (sum 10), then 3, 5, 0 (sum 8). One sum is greater than 9.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every 20-digit number. The first digit is 1 to 9.</li>
+<li>Keep the numbers in which every group of 3 neighboring digits has a sum of 9 or less.</li>
+<li>Count the numbers you kept. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Digit</b>: one of the symbols 0 to 9 that a number is written with. The number 12340 has 5 digits.</li>
+<li><b>Leading zero</b>: a 0 written in front of a number, as in 0123. The numbers in this problem have none, so the first of the 20 digits is 1 to 9.</li>
+<li><b>Three consecutive digits</b>: 3 digits in a row inside the number, with no other digit between them. It does not mean digits whose values follow each other, like 4, 5, 6.</li>
+<li><b>Digital sum</b>: the title's words for a sum of digits.</li>
+<li>$n$: the name the original problem gives to the 20-digit number.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=164">Project Euler problem 164</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

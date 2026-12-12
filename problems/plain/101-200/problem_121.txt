@@ -1,0 +1,70 @@
+Problem 121: Disc Game Prize Fund
+
+<p><b>The setup</b></p>
+<p>This problem is about a game of chance between a player and a banker. The banker runs the game and pays the prize.</p>
+
+<p><b>The bag</b></p>
+<p>At the start of a game, a bag holds 1 red disc and 1 blue disc. A game is made of a fixed number of turns. In each turn:</p>
+<ol>
+<li>The player takes 1 disc from the bag at random. Every disc in the bag is equally likely to be taken.</li>
+<li>The color of that disc is noted.</li>
+<li>The disc is put back in the bag.</li>
+<li>One extra red disc is added to the bag.</li>
+</ol>
+<p>So the bag changes from turn to turn:</p>
+<ul>
+<li>Turn 1: the bag holds 1 red disc and 1 blue disc.</li>
+<li>Turn 2: the bag holds 2 red discs and 1 blue disc.</li>
+<li>Turn 3: the bag holds 3 red discs and 1 blue disc.</li>
+<li>The pattern continues. There is always exactly 1 blue disc.</li>
+</ul>
+
+<p><b>Winning</b></p>
+<p>At the end of the game, count how many times the player took a blue disc and how many times the player took a red disc. The player wins when the blue count is larger than the red count. Equal counts are not a win.</p>
+
+<p><b>The money</b></p>
+<ul>
+<li>The player pays £1 to the banker to play one game.</li>
+<li>If the player loses, the banker keeps the £1 and pays nothing.</li>
+<li>If the player wins, the banker pays the player a prize. The original problem calls this amount the prize fund.</li>
+<li>The prize is a whole number of pounds.</li>
+<li>The prize includes the £1 that the player paid to play. A prize of £10 means the player gets £10 back after paying £1, and so gains £9.</li>
+</ul>
+<p>The banker must decide how large the prize is. Suppose the game is played a very large number of times. On average, the banker receives £1 for each game. On average, the banker pays out the prize multiplied by the probability that the player wins. The banker expects to incur a loss when that average payout is more than £1.</p>
+<p>The <b>maximum prize fund</b> is the largest whole number of pounds the prize can be without the banker expecting a loss.</p>
+
+<p><b>Example</b></p>
+<p>Take a game of 4 turns. The player wins by taking 3 or 4 blue discs. Taking 2 blue discs and 2 red discs is not a win.</p>
+<p>For 4 turns, the probability that the player wins is exactly 11/120.</p>
+<ul>
+<li>With a prize of £10, the average payout for each game is $10 \times \dfrac{11}{120} = \dfrac{110}{120}$ of a pound. That is less than £1. The banker does not expect a loss.</li>
+<li>With a prize of £11, the average payout for each game is $11 \times \dfrac{11}{120} = \dfrac{121}{120}$ of a pound. That is more than £1. The banker expects a loss.</li>
+</ul>
+<p>So for a game of 4 turns the maximum prize fund is £10. A player who wins is paid £10. That includes the £1 paid to play, so the player actually wins £9.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take a single game of 15 turns. It starts with 1 red disc and 1 blue disc in the bag, as before.</li>
+<li>Work out the probability that the player wins. The player wins by taking more blue discs than red discs over the 15 turns.</li>
+<li>Find the maximum prize fund for that game: the largest whole number of pounds for which the prize multiplied by that probability is not more than 1.</li>
+<li>That whole number of pounds is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Disc</b>: a small flat round counter.</li>
+<li><b>At random</b>: by chance, with every disc in the bag equally likely to be taken.</li>
+<li><b>Probability</b>: a number from 0 to 1 that says how likely something is. A probability of 11/120 means that, over a very large number of games, the player wins about 11 games in every 120.</li>
+<li><b>11/120</b>: the fraction 11 divided by 120.</li>
+<li><b>Banker</b>: the person who runs the game, collects the £1 from each player and pays the prizes.</li>
+<li><b>Prize fund</b>: the amount the banker pays to a player who wins one game.</li>
+<li><b>Expect to incur a loss</b>: pay out more than is received, on average over a very large number of games.</li>
+<li><b>£</b>: pounds, the British currency.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=121">Project Euler problem 121</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

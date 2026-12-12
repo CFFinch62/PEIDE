@@ -8,21 +8,6 @@ $$12496 \to 14288 \to 15472 \to 14536 \to 14264 (\to 12496 \to \cdots)$$</p>
 <p>Find the smallest member of the longest amicable chain with no element exceeding one million.</p>
 
 Hint:
-1. We need to find amicable chains
-2. Strategy:
-   - Calculate proper divisor sums
-   - Track chain lengths
-   - Find longest chain
-3. Implementation:
-   - Divisor sum calculator
-   - Chain generator
-   - Cycle detector
-4. Optimization:
-   - Use sieve for divisor sums
-   - Cache intermediate results
-   - Skip numbers in known chains
-5. Key points:
-   - Proper divisors only
-   - Chain must return to start
-   - No element > 1 million
-   - Find smallest member
+1. Check on the example: starting at 12496 the chain has five members and returns to 12496.
+2. A chain only counts if it returns to its own starting number, and no member may be above one million.
+3. You need the sum of proper divisors for every number up to one million. Working them out one number at a time is slow. Could every number hand itself to all of its multiples instead?

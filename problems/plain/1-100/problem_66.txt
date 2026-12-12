@@ -1,0 +1,75 @@
+Problem 66: Diophantine Equation
+
+<p><b>The setup</b></p>
+<p>This problem is about one equation:</p>
+$$x^2 - Dy^2 = 1$$
+<p>It contains three whole numbers: $D$, $x$ and $y$.</p>
+<ul>
+<li>$D$ is given to you. It is a positive whole number.</li>
+<li>$x$ and $y$ are not given. You must search for them. Both must be positive whole numbers, so each is 1 or more.</li>
+</ul>
+<p>In words, the equation says: multiply $x$ by itself. Multiply $y$ by itself, and multiply that result by $D$. The first result minus the second result must be exactly 1.</p>
+<p>A pair of values for $x$ and $y$ that makes the equation true is called a solution.</p>
+
+<p><b>The minimal solution in $x$</b></p>
+<p>For one value of $D$, more than one solution can exist. The <b>minimal solution in $x$</b> is the solution with the smallest $x$. This problem only cares about that solution, and only about its $x$ value.</p>
+
+<p><b>When $D$ is a perfect square</b></p>
+<p>When $D$ is a perfect square (1, 4, 9, 16, and so on), the equation has no solution in positive whole numbers. The original tells you to assume this. Leave those values of $D$ out.</p>
+
+<p><b>Example</b></p>
+<p>Take $D = 13$. The minimal solution in $x$ is $x = 649$, $y = 180$:</p>
+<ul>
+<li>$649^2 = 421201$</li>
+<li>$180^2 = 32400$, and $13 \times 32400 = 421200$</li>
+<li>$421201 - 421200 = 1$</li>
+</ul>
+<p>The original writes this as $649^2 - 13 \times 180^2 = 1$. No smaller positive whole number $x$ works for $D = 13$, whatever $y$ you try.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>Here are the minimal solutions in $x$ for $D = 2, 3, 5, 6$ and $7$. The value $D = 4$ is left out because 4 is a perfect square.</p>
+$$\begin{align}
+3^2 - 2 \times 2^2 &amp;= 1\\
+2^2 - 3 \times 1^2 &amp;= 1\\
+{\color{red}{\mathbf 9}}^2 - 5 \times 4^2 &amp;= 1\\
+5^2 - 6 \times 2^2 &amp;= 1\\
+8^2 - 7 \times 3^2 &amp;= 1
+\end{align}$$
+<p>Each line has the form $x^2 - D \times y^2 = 1$. Reading off the $x$ values:</p>
+<ul>
+<li>$D = 2$: $x = 3$ (with $y = 2$)</li>
+<li>$D = 3$: $x = 2$ (with $y = 1$)</li>
+<li>$D = 5$: $x = 9$ (with $y = 4$)</li>
+<li>$D = 6$: $x = 5$ (with $y = 2$)</li>
+<li>$D = 7$: $x = 8$ (with $y = 3$)</li>
+</ul>
+<p>The largest of these $x$ values is 9, shown in red. It belongs to $D = 5$. So if the question were asked for $D \le 7$, the answer would be 5.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Go through every whole number $D$ from 1 to 1000 (both 1 and 1000 are included). Skip every $D$ that is a perfect square.</li>
+<li>For each remaining $D$, find the minimal solution in $x$. That is the smallest positive whole number $x$ for which some positive whole number $y$ makes $x^2 - Dy^2 = 1$ true.</li>
+<li>Compare those smallest $x$ values across all the values of $D$. Find the $D$ whose smallest $x$ is the largest.</li>
+<li>That $D$ is the answer. The answer is the value of $D$, not the value of $x$.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$x^2$: $x \times x$. In Python, <code>x ** 2</code>.</li>
+<li>$Dy^2$: $D \times y \times y$. Symbols written side by side are multiplied. Only $y$ is squared, not $D$.</li>
+<li><b>Equation</b>: a statement that two things are equal. Here the two things are $x^2 - Dy^2$ and 1.</li>
+<li><b>Diophantine equation</b>: an equation where only whole-number solutions are wanted.</li>
+<li><b>Quadratic</b>: the equation contains squares ($x^2$ and $y^2$) and no higher powers.</li>
+<li><b>Positive integer</b>: a whole number that is 1 or more.</li>
+<li><b>Perfect square</b>: a whole number that is some whole number multiplied by itself, such as 1, 4, 9, 16, 25. The original says "$D$ is square".</li>
+<li><b>Minimal solution in $x$</b>: for one $D$, the solution whose $x$ is the smallest.</li>
+<li>$D = \{2, 3, 5, 6, 7\}$: the original uses curly brackets to list the values of $D$ it tries: 2, 3, 5, 6 and 7.</li>
+<li>$D \le 7$: $D$ is at most 7. $D \le 1000$: $D$ is at most 1000.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=66">Project Euler problem 66</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small cases: D = 2 gives x = 3, and D = 13 gives x = 649.
+2. Trying x = 2, 3, 4 and so on works for small D, but for some D the smallest x is enormous. A direct search will not finish.
+3. This equation has a name and a long history, and it is closely tied to the square root of D. It is worth reading about before you go further.

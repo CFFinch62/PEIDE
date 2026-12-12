@@ -7,17 +7,6 @@ $$0.12345678910{\color{red}\mathbf 1}112131415161718192021\cdots$$</p>
 $$d_1 \times d_{10} \times d_{100} \times d_{1000} \times d_{10000} \times d_{100000} \times d_{1000000}$$</p>
 
 Hint:
-1. The Champernowne's constant is formed by concatenating all positive integers in order
-2. To find the nth digit:
-   - First determine which number range contains the nth digit
-   - 1-digit numbers: 1-9 (9 digits)
-   - 2-digit numbers: 10-99 (180 digits)
-   - 3-digit numbers: 100-999 (2700 digits)
-   - And so on...
-3. For each target position (1, 10, 100, 1000, 10000, 100000, 1000000):
-   - Calculate which number contains that digit
-   - Extract the specific digit from that number
-4. Multiply all the found digits together
-5. Optimization:
-   - Pre-calculate the ranges and their digit counts
-   - Use integer division to find the exact number containing the target digit
+1. Check on the small case: the 12th digit is 1.
+2. The positions asked for go up to one million. Building a piece of text that long is within reach of a program.
+3. If you would rather not build the whole text: how many digits do the 1-digit numbers use up? And the 2-digit numbers?

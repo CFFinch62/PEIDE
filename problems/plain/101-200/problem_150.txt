@@ -1,0 +1,99 @@
+Problem 150: Sub-triangle Sums
+
+<p><b>The setup</b></p>
+<p><b>Triangular arrays and sub-triangles</b></p>
+<p>A triangular array is a set of whole numbers arranged in rows. Row 1 has 1 number, row 2 has 2 numbers, row 3 has 3 numbers, and so on. The numbers can be positive or negative.</p>
+<p>The rows are drawn centered, so the array looks like a triangle with its point at the top. Every number has two numbers directly below it in the next row: one below to the left and one below to the right. Counting along the rows, the number at position $j$ of a row has below it the numbers at positions $j$ and $j + 1$ of the next row.</p>
+<p>A <b>sub-triangle</b> is a smaller triangle of numbers inside the array. To make one:</p>
+<ol>
+<li>Choose any number of the array as the top of the sub-triangle.</li>
+<li>Decide how many rows the sub-triangle has. It can stop at its top number, or go down any number of rows, as far as the bottom row of the array.</li>
+<li>The sub-triangle contains its top number, then the 2 numbers directly below it, then the 3 numbers directly below those, and so on, until the chosen number of rows is reached.</li>
+</ol>
+<p>A sub-triangle always has its point at the top. Its smallest size is 1 number. Its largest size is the whole array.</p>
+<p>The <b>sum of a sub-triangle</b> is the sum of all the numbers it contains.</p>
+
+<p><b>Example</b></p>
+<div class="center">
+<img src="resources/images/0150.gif" class="dark_img" alt=""></div>
+<p>The picture shows a triangular array with 6 rows:</p>
+<ul>
+<li>Row 1: 15</li>
+<li>Row 2: −14, −7</li>
+<li>Row 3: 20, −13, −5</li>
+<li>Row 4: −3, 8, 23, −26</li>
+<li>Row 5: 1, −4, −5, −18, 5</li>
+<li>Row 6: −16, 31, 2, 9, 28, 3</li>
+</ul>
+<p>A red triangle marks one sub-triangle. Its top is the −7 in row 2. It has 4 rows:</p>
+<ul>
+<li>−7, which adds up to −7</li>
+<li>−13, −5, which add up to −18</li>
+<li>8, 23, −26, which add up to 5</li>
+<li>−4, −5, −18, 5, which add up to −22</li>
+</ul>
+<p>The sum of this sub-triangle is −7 − 18 + 5 − 22 = −42.</p>
+<p>No other sub-triangle of this array has a smaller sum. So for this array, the smallest possible sub-triangle sum is −42.</p>
+
+<p><b>The large array</b></p>
+<p>The real task uses a triangular array with one thousand rows. It holds 500500 numbers. The numbers are named <span style="font-style:italic;">s<sub>1</sub></span>, <span style="font-style:italic;">s<sub>2</sub></span>, <span style="font-style:italic;">s<sub>3</sub></span> and so on up to <span style="font-style:italic;">s<sub>500500</sub></span>. The small lowered number is the position, called <i>k</i>.</p>
+<p>The numbers come from a fixed procedure. They look random, but the procedure always produces the same ones. Numbers like this are called pseudo-random. The original problem calls this procedure a "Linear Congruential Generator". Every number it produces is in the range ±2<sup>19</sup>, which means between −524288 and +524288.</p>
+<p>This is the procedure, exactly as the original problem gives it:</p>
+<p class="margin_left"><span style="font-style:italic;">t</span> := 0
+<br>
+for k = 1 up to k = 500500:
+<br>
+    <span style="font-style:italic;">t</span> := (615949*<span style="font-style:italic;">t</span> + 797807) modulo 2<sup>20</sup><br>
+    <span style="font-style:italic;">s<sub>k</sub></span> := <span style="font-style:italic;">t</span>−2<sup>19</sup></p>
+<p>Read it like this:</p>
+<ul>
+<li>The procedure uses a working value called <i>t</i>. It starts at 0.</li>
+<li>For each <i>k</i>, first update <i>t</i>: multiply the current <i>t</i> by 615949, add 797807, divide the result by 2<sup>20</sup> (which is 1048576) and keep only the remainder. That remainder is the new <i>t</i>.</li>
+<li>Then <span style="font-style:italic;">s<sub>k</sub></span> is the new <i>t</i> minus 2<sup>19</sup> (which is 524288).</li>
+<li>The value of <i>t</i> carries over to the next <i>k</i>. It is <i>t</i> that goes into the next step, not <span style="font-style:italic;">s<sub>k</sub></span>.</li>
+</ul>
+<p>Here is the step for <i>k</i> = 1. The new <i>t</i> is 615949 × 0 + 797807 = 797807. This is less than 1048576, so the remainder is 797807. Then <span style="font-style:italic;">s<sub>1</sub></span> = 797807 − 524288 = 273519.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>The original problem gives the first three numbers: <span style="font-style:italic;">s<sub>1</sub></span> = 273519, <span style="font-style:italic;">s<sub>2</sub></span> = −153582, <span style="font-style:italic;">s<sub>3</sub></span> = 450905.</p>
+
+<p><b>Filling the array</b></p>
+<p>The numbers go into the array in order. Each row is filled from left to right, and then the next row starts:</p>
+<div style="text-align:center;font-style:italic;">
+s<sub>1</sub><br>
+s<sub>2</sub>  s<sub>3</sub><br>
+s<sub>4</sub>  s<sub>5</sub>  s<sub>6</sub>  
+<br>
+s<sub>7</sub>  s<sub>8</sub>  s<sub>9</sub>  s<sub>10</sub><br>
+...
+</div>
+<p>So row 1 holds <span style="font-style:italic;">s<sub>1</sub></span>. Row 2 holds <span style="font-style:italic;">s<sub>2</sub></span> and <span style="font-style:italic;">s<sub>3</sub></span>. Row 3 holds <span style="font-style:italic;">s<sub>4</sub></span>, <span style="font-style:italic;">s<sub>5</sub></span> and <span style="font-style:italic;">s<sub>6</sub></span>. This continues until row 1000 is full.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Produce the 500500 numbers with the procedure.</li>
+<li>Place them in the triangular array with one thousand rows.</li>
+<li>Look at every sub-triangle of this array: every possible top number, with every possible number of rows.</li>
+<li>Find the smallest sum that any sub-triangle has. That sum is the answer.</li>
+</ol>
+<p>"Smallest" means lowest in value. A negative number is smaller than a positive number, and −42 is smaller than −7.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Integer</b>: a whole number. It can be positive, negative or zero.</li>
+<li><b>Element</b>: one number of the array.</li>
+<li><span style="font-style:italic;">s<sub>k</sub></span>: the number at position <i>k</i> in the list. The small lowered <i>k</i> is a position number, not a multiplication.</li>
+<li><b>:=</b> means "set the value on the left to the result on the right". In Python this is a plain <code>=</code>.</li>
+<li><b>*</b> means multiply.</li>
+<li>2<sup>19</sup> and 2<sup>20</sup>: 2 multiplied by itself 19 times and 20 times. 2<sup>19</sup> = 524288 and 2<sup>20</sup> = 1048576. In Python, <code>2**19</code> and <code>2**20</code>.</li>
+<li><b>modulo</b>: divide and keep only the remainder. 17 modulo 5 is 2. In Python, <code>17 % 5</code> gives 2.</li>
+<li><b>±2<sup>19</sup></b>: from −2<sup>19</sup> up to +2<sup>19</sup>.</li>
+<li><b>Pseudo-random numbers</b>: numbers that look random but come from a fixed procedure.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=150">Project Euler problem 150</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

@@ -16,21 +16,6 @@ $$\begin{align}
 <p>Find the value of $D \le 1000$ in minimal solutions of $x$ for which the largest value of $x$ is obtained.</p>
 
 Hint:
-1. We need to find the value of D that gives the largest minimal solution x
-2. Strategy:
-   - For each non-square D up to 1000:
-     - Find the minimal solution using continued fractions
-     - Keep track of the largest x found
-3. Implementation:
-   - Use continued fraction expansion to find solutions
-   - Implement Chakravala method or similar for finding minimal solution
-   - Handle large numbers carefully
-4. Optimization:
-   - Skip perfect squares
-   - Use efficient methods for continued fraction calculation
-   - Store intermediate results to avoid recalculation
-5. Key points:
-   - Known as Pell's equation
-   - Only consider non-square values of D
-   - Need to find minimal solution for each D
-   - Want D that gives largest x value
+1. Check on the small cases: D = 2 gives x = 3, and D = 13 gives x = 649.
+2. Trying x = 2, 3, 4 and so on works for small D, but for some D the smallest x is enormous. A direct search will not finish.
+3. This equation has a name and a long history, and it is closely tied to the square root of D. It is worth reading about before you go further.

@@ -1,0 +1,42 @@
+Problem 36: Double-base Palindromes
+
+<p><b>The setup</b></p>
+<p>A <b>palindrome</b> is a row of digits that reads the same from left to right and from right to left. 585 is a palindrome. A number that is a palindrome is called palindromic.</p>
+<p>The same number can be written in different bases:</p>
+<ul>
+<li><b>Base 10</b> (decimal) is the ordinary way of writing numbers, with the digits 0 to 9.</li>
+<li><b>Base 2</b> (binary) uses only the digits 0 and 1.</li>
+</ul>
+<p>This problem is about numbers that are palindromes when written in base 10 and are also palindromes when written in base 2.</p>
+<p><b>Note from the original problem</b></p>
+<p>In either base, the number may not include leading zeros. Write the number in the normal way, starting with a digit that is not 0. For example, 6 in binary is 110. You may not write it as 0110 to make it a palindrome.</p>
+
+<p><b>Example</b></p>
+<p>The decimal number 585 is 1001001001 in binary. The original writes this as $585 = 1001001001_2$.</p>
+<ul>
+<li>585 reads the same in both directions.</li>
+<li>1001001001 reads the same in both directions.</li>
+</ul>
+<p>So 585 is palindromic in both bases.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find every positive whole number less than 1000000 (one million) that is a palindrome in base 10 and also a palindrome in base 2. The largest number to test is 999999.</li>
+<li>Add up all the numbers you found, using their ordinary base 10 values. That total is the answer.</li>
+</ol>
+<p>A number written with a single digit reads the same in both directions, so it is a palindrome.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Base 2, binary</b>: a way of writing numbers where each place is worth 2 times the place to its right. In Python, <code>bin(585)</code> gives <code>'0b1001001001'</code>. The <code>0b</code> at the front is a marker Python adds. It is not part of the number.</li>
+<li>$1001001001_2$: the small lowered 2 says that the digits are in base 2.</li>
+<li><b>Leading zeros</b>: zeros written in front of a number, as in 0110.</li>
+<li><b>Double-base</b> (in the title): in two bases.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=36">Project Euler problem 36</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the example: 585 is 1001001001 in binary.
+2. Python can write a number in base 2 for you. Look up how.
+3. A binary number is written without leading zeros. What does that say about the last binary digit of any number that qualifies?

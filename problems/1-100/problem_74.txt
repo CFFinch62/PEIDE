@@ -18,21 +18,6 @@ $$\begin{align}
 <p>How many chains, with a starting number below one million, contain exactly sixty non-repeating terms?</p>
 
 Hint:
-1. We need to count numbers that produce chains of exactly 60 non-repeating terms
-2. Strategy:
-   - Generate chains for each starting number
-   - Track length until repetition
-   - Count those with exactly 60 terms
-3. Implementation:
-   - Calculate factorial sums of digits
-   - Detect loops in chains
-   - Store chain lengths for reuse
-4. Optimization:
-   - Pre-calculate digit factorials
-   - Cache chain lengths
-   - Use patterns to skip numbers
-5. Key points:
-   - Need to detect loops
-   - Want exactly 60 terms
-   - Consider caching results
-   - Handle factorial calculations efficiently
+1. Check on the examples: 69 gives a chain of 5 non-repeating terms, and 78 gives 4.
+2. Remember that 0! is 1.
+3. Many chains run into a number whose chain you have already followed. Could you reuse that work?

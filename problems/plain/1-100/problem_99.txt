@@ -1,0 +1,34 @@
+Problem 99: Largest Exponential
+
+<p><b>The setup</b></p>
+<p>A number in index form is written as a base with an exponent, like $2^{11}$. Here 2 is the base and 11 is the exponent. The value of the number is the base multiplied by itself, using the base as many times as the exponent says.</p>
+<p>The task is to compare the values of numbers that are given in index form.</p>
+
+<p><b>Example</b></p>
+<p>Comparing $2^{11}$ and $3^7$ is not difficult. Any calculator shows that $2^{11} = 2048$ and $3^7 = 2187$. So $2^{11}$ is the smaller number. The original writes this as $2^{11} = 2048 \lt 3^7 = 2187$.</p>
+<p>Comparing large numbers is much more difficult. The original states that $632382^{518061} \gt 519432^{525806}$. Both of these numbers contain over three million digits.</p>
+
+<p><b>What to find</b></p>
+<p>The file <a href="https://projecteuler.net/resources/documents/0099_base_exp.txt">base_exp.txt</a> (right click and 'Save Link/Target As...') is a 22K text file. It contains 1000 lines. Each line holds one base/exponent pair: 2 whole numbers, a base and an exponent. The base comes first. A comma separates it from the exponent. There are no spaces.</p>
+<p><b>Note from the original problem</b>: The first two lines in the file represent the numbers in the example given above. In the file they come in the opposite order to the example. Line 1 is <code>519432,525806</code>: the base 519432 and the exponent 525806. Line 2 is <code>632382,518061</code>: the base 632382 and the exponent 518061.</p>
+<ol>
+<li>Each line stands for one number: its base raised to its exponent.</li>
+<li>Find the line whose number has the greatest value of all 1000 lines.</li>
+<li>The line number of that line is the answer. Lines are numbered from the top of the file. The first line is line 1.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Index form</b>: a number written as a base with a raised exponent, such as $3^7$.</li>
+<li><b>Base</b> and <b>exponent</b>: in $3^7$, the base is 3 and the exponent is 7. $3^7 = 3 \times 3 \times 3 \times 3 \times 3 \times 3 \times 3 = 2187$. In Python, <code>3 ** 7</code>.</li>
+<li>$\lt$: "is less than". $\gt$: "is greater than".</li>
+<li><b>Greatest numerical value</b>: the largest number.</li>
+<li><b>22K</b>: the size of the file, about 22 kilobytes.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=99">Project Euler problem 99</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the example: 632382^518061 is larger than 519432^525806.
+2. Each of these numbers has over three million digits. Working them all out exactly is slow. You only need to know which is largest.
+3. Is there a function that turns a power into a multiplication and still keeps larger numbers larger?

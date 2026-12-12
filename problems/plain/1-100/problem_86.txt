@@ -1,0 +1,58 @@
+Problem 86: Cuboid Route
+
+<p><b>The setup</b></p>
+<p>A room has the shape of a cuboid. A cuboid is a box with 6 flat rectangular sides. In a room these are the floor, the ceiling and 4 walls.</p>
+<p>A spider, S, sits in one corner of the room. A fly, F, sits in the opposite corner. The opposite corner is the corner farthest from S. It is at the other end of the room in all 3 directions.</p>
+<p>The spider walks to the fly. It must travel on the surfaces of the room: the floor, the walls and the ceiling. It cannot cross the open space inside the room.</p>
+<p>The <b>shortest route</b> is the shortest path from S to F that stays on the surfaces. The original calls its length the shortest "straight line" distance from S to F.</p>
+<p>The original states 2 facts about these routes:</p>
+<ul>
+<li>For any given cuboid there are up to 3 candidates for the shortest path.</li>
+<li>The shortest route does not always have a whole-number length.</li>
+</ul>
+
+<p><b>Example</b></p>
+<p>The room measures 6 by 5 by 3. The shortest route from S to F has length 10.</p>
+<div class="center">
+<img src="resources/images/0086.png" class="dark_img" alt=""><br></div>
+<p>The picture shows the room as a box drawn in outline. Its edges are marked 6 (the length), 5 (the depth) and 3 (the height). S is the bottom front left corner. F is the top back right corner. A thick line shows the shortest route. It goes in a straight line across the floor, from S to a point on the edge where the floor meets the back wall. From that point it goes in a straight line up the back wall to F.</p>
+
+<p><b>What is counted</b></p>
+<p>Choose a whole number $M$. Look at every cuboid whose 3 measurements are whole numbers from 1 to $M$. The largest of these cuboids measures $M$ by $M$ by $M$.</p>
+<ul>
+<li>Rotations are ignored. A cuboid measuring 6 by 5 by 3 and a cuboid measuring 3 by 6 by 5 are the same cuboid. They are counted once.</li>
+<li>Two or all three of the measurements may be equal.</li>
+</ul>
+<p>For each cuboid, take the shortest route from one corner to the opposite corner. If the length of that route is a whole number, the cuboid is counted. The original calls each counted cuboid a solution.</p>
+<p>The number of solutions for $M$ covers all cuboids with measurements up to $M$, the small ones as well as the large ones.</p>
+
+<p><b>A known result you can test against</b></p>
+<ul>
+<li>When $M = 99$, the number of solutions is 1975.</li>
+<li>When $M = 100$, the number of solutions is 2060.</li>
+</ul>
+<p>So $M = 100$ is the least value of $M$ for which the number of solutions is more than 2000.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For a value of $M$, count the solutions as described above.</li>
+<li>Find the least value of $M$ for which the number of solutions is more than 1,000,000 (one million). That value of $M$ is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Cuboid</b>: a box shape. Every side is a rectangle and every corner is square.</li>
+<li><b>6 by 5 by 3</b>: the 3 measurements of the cuboid: its length, its depth and its height.</li>
+<li><b>Integer</b>: a whole number. "Integer dimensions" means that all 3 measurements are whole numbers. "Integer length" means that the length of the route is a whole number.</li>
+<li><b>Distinct cuboids, ignoring rotations</b>: cuboids that differ in their measurements, not only in the order of the measurements.</li>
+<li>$M$: the largest value allowed for each measurement.</li>
+<li><b>Least</b>: smallest.</li>
+<li><b>Exceeds</b>: is more than. A count of exactly 1,000,000 does not exceed one million.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=86">Project Euler problem 86</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the example: the 6 by 5 by 3 room has a shortest route of length 10.
+2. Check your count on the two values given: 1975 for M = 99 and 2060 for M = 100.
+3. Imagine unfolding the room so that the surfaces the route crosses lie flat. The route becomes a straight line. There is more than one way to unfold. Which gives the shortest line?

@@ -1,0 +1,57 @@
+Problem 81: Path Sum: Two Ways
+
+<p><b>The setup</b></p>
+<p>You are given a square grid of whole numbers. The original problem calls this grid a matrix. Each position in the grid is called a cell.</p>
+<p>A path is a route through the grid. It follows these rules:</p>
+<ul>
+<li>The path starts in the top left cell.</li>
+<li>Each move goes 1 cell to the right or 1 cell down. No other move is allowed: not left, not up, not diagonal.</li>
+<li>The path ends in the bottom right cell.</li>
+</ul>
+<p>The start cell and the end cell are fixed. The route between them is free. Many different routes are possible.</p>
+<p>The path sum is the total of the numbers in all the cells the path visits. The start cell and the end cell are both included.</p>
+<p>The minimal path sum is the smallest path sum that any allowed path has.</p>
+
+<p><b>Example</b></p>
+<p>Here is a grid with 5 rows and 5 columns:</p>
+<div class="center">
+$$
+\begin{pmatrix}
+\color{red}{131} &amp; 673 &amp; 234 &amp; 103 &amp; 18\\
+\color{red}{201} &amp; \color{red}{96} &amp; \color{red}{342} &amp; 965 &amp; 150\\
+630 &amp; 803 &amp; \color{red}{746} &amp; \color{red}{422} &amp; 111\\
+537 &amp; 699 &amp; 497 &amp; \color{red}{121} &amp; 956\\
+805 &amp; 732 &amp; 524 &amp; \color{red}{37} &amp; \color{red}{331}
+\end{pmatrix}
+$$
+</div>
+<p>The cells marked in red form the allowed path with the smallest path sum in this grid. The path visits these 9 cells, in this order:</p>
+<p>131, 201, 96, 342, 746, 422, 121, 37, 331</p>
+<p>Its 8 moves are: down, right, right, down, right, down, down, right.</p>
+<p>Its path sum is $131 + 201 + 96 + 342 + 746 + 422 + 121 + 37 + 331 = 2427$.</p>
+<p>So the minimal path sum for this grid is 2427.</p>
+
+<p><b>What to find</b></p>
+<p>The file <a href="https://projecteuler.net/resources/documents/0081_matrix.txt">matrix.txt</a> (right click and "Save Link/Target As...") is a 31K text file. It contains a grid with 80 rows and 80 columns.</p>
+<p>The file has 80 lines. Each line is 1 row of the grid. The first line is the top row. Each line holds 80 whole numbers separated by commas, with no spaces. The first number on a line is in the left column. The first line starts <code>4445,2697,5115,718</code>. Every number in the file is a whole number from 1 to 9999.</p>
+<ol>
+<li>Read the 80 by 80 grid from the file.</li>
+<li>Use the same rules as above. Start in the top left cell. End in the bottom right cell. Move only right or down.</li>
+<li>Find the smallest path sum that any allowed path has. That number is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Matrix</b>: a rectangular grid of numbers arranged in rows and columns. The large round brackets around the example grid are the usual way to write a matrix. They are not part of the data.</li>
+<li><b>5 by 5</b>, <b>80 by 80</b>: the number of rows and the number of columns. A 5 by 5 matrix has 25 cells.</li>
+<li><b>Path sum</b>: the total of the numbers in the cells a path visits.</li>
+<li><b>Minimal</b>: smallest.</li>
+<li><b>31K</b>: the size of the file, about 31 kilobytes.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=81">Project Euler problem 81</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the 5 by 5 example: the smallest total is 2427.
+2. Trying every path through an 80 by 80 grid is impossible. There are far too many.
+3. To arrive at a cell you must have come from the cell above it or the cell to its left. What does the best total for a cell depend on?

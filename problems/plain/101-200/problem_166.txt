@@ -1,0 +1,55 @@
+Problem 166: Criss Cross
+
+<p><b>The setup</b></p>
+<p>Take a grid with 4 rows and 4 columns. It has 16 cells. Put one digit in each cell.</p>
+<ul>
+<li>Each digit can be any of 0, 1, 2, 3, 4, 5, 6, 7, 8 or 9.</li>
+<li>The same digit may be used in more than one cell.</li>
+</ul>
+<p>The grid has 10 lines of 4 cells each:</p>
+<ul>
+<li>the 4 rows,</li>
+<li>the 4 columns,</li>
+<li>the 2 diagonals. One diagonal runs from the top left corner to the bottom right corner. The other runs from the top right corner to the bottom left corner.</li>
+</ul>
+<p>For each line, add up its 4 digits. This gives 10 sums. The problem is about grids in which all 10 sums are equal.</p>
+<p>The value of the shared sum is not fixed in advance. It can be any value, as long as all 10 lines of that grid have it. Different grids may have different shared sums.</p>
+
+<p><b>Example</b></p>
+$$\begin{matrix}
+6 &amp; 3 &amp; 3 &amp; 0\\
+5 &amp; 0 &amp; 4 &amp; 3\\
+0 &amp; 7 &amp; 1 &amp; 4\\
+1 &amp; 2 &amp; 4 &amp; 5
+\end{matrix}$$
+<p>In this grid every one of the 10 sums is $12$:</p>
+<ul>
+<li>Rows: $6 + 3 + 3 + 0 = 12$, $5 + 0 + 4 + 3 = 12$, $0 + 7 + 1 + 4 = 12$, $1 + 2 + 4 + 5 = 12$.</li>
+<li>Columns: $6 + 5 + 0 + 1 = 12$, $3 + 0 + 7 + 2 = 12$, $3 + 4 + 1 + 4 = 12$, $0 + 3 + 4 + 5 = 12$.</li>
+<li>Diagonal from top left to bottom right: $6 + 0 + 1 + 5 = 12$.</li>
+<li>Diagonal from top right to bottom left: $0 + 4 + 7 + 1 = 12$.</li>
+</ul>
+<p>The value 12 belongs to this example only. Other grids can have a different shared sum.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every way to fill the 16 cells with digits from 0 to 9.</li>
+<li>Keep the filled grids in which all 4 rows, all 4 columns and both diagonals have the same sum.</li>
+<li>Count the filled grids you kept. Two filled grids are different when at least one cell holds a different digit. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$4 \times 4$ grid: a grid with 4 rows and 4 columns.</li>
+<li><b>Digit</b>: one of the ten symbols 0 to 9.</li>
+<li>$d$, $0 \le d \le 9$: the original problem calls a digit $d$. $0 \le d \le 9$ means $d$ is at least 0 and at most 9.</li>
+<li><b>Diagonal</b>: a line of 4 cells that runs from one corner of the grid to the opposite corner.</li>
+<li><b>Sum</b>: the result of adding numbers together.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=166">Project Euler problem 166</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

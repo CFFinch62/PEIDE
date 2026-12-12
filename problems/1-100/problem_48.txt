@@ -4,19 +4,6 @@ Problem 48: Self Powers
 <p>Find the last ten digits of the series, $1^1 + 2^2 + 3^3 + \cdots + 1000^{1000}$.</p>
 
 Hint:
-1. We need to calculate the sum of n^n for n from 1 to 1000 and find the last 10 digits
-2. Strategy:
-   - Calculate each term n^n
-   - Sum all terms
-   - Take the last 10 digits of the result
-3. Implementation:
-   - Use modular arithmetic to keep only the last 10 digits during calculations
-   - For each n, calculate n^n mod 10^10
-   - Sum the results mod 10^10
-4. Optimization:
-   - Use fast exponentiation (binary exponentiation) to calculate large powers
-   - Keep only the last 10 digits at each step to avoid dealing with very large numbers
-5. Key points:
-   - Need to handle very large numbers efficiently
-   - Only the last 10 digits matter
-   - Can use modular arithmetic to simplify calculations
+1. Check on the small case: 1^1 + 2^2 + ... + 10^10 = 10405071317.
+2. Python whole numbers have no size limit, so the whole sum can be calculated directly.
+3. Only the last ten digits are asked for. Which digits of the numbers you add can affect the last ten digits of the total?

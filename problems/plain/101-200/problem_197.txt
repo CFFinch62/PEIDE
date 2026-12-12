@@ -1,0 +1,63 @@
+Problem 197: A Recursively Defined Sequence
+
+<p><b>The setup</b></p>
+<p><b>The function $f$</b></p>
+<p>The problem gives a function called $f$. It takes one number $x$ and produces one number $f(x)$:</p>
+<p>$f(x) = \lfloor 2^{30.403243784 - x^2}\rfloor \times 10^{-9}$</p>
+<p>To work out $f(x)$, do these steps in this order:</p>
+<ol>
+<li>Multiply $x$ by itself. This is $x^2$.</li>
+<li>Subtract the result from 30.403243784.</li>
+<li>Raise 2 to that power. The power is usually not a whole number, and neither is the result.</li>
+<li>Round the result down to a whole number. This is what the brackets $\lfloor \, \rfloor$ mean.</li>
+<li>Multiply by $10^{-9}$. This is the same as dividing by 1000000000.</li>
+</ol>
+<p>The rounding in step 4 happens before the multiplication in step 5.</p>
+<p><b>The sequence $u$</b></p>
+<p>The problem then builds a sequence of numbers $u_0, u_1, u_2$ and so on:</p>
+<ul>
+<li>The first number is fixed: $u_0 = -1$.</li>
+<li>Every later number is $f$ applied to the number before it: $u_{n + 1} = f(u_n)$. So $u_1 = f(u_0)$, $u_2 = f(u_1)$, $u_3 = f(u_2)$, and so on.</li>
+</ul>
+<p>Nothing in this problem is free to choose. Every number in the sequence is fixed by these rules.</p>
+
+<p><b>Example</b></p>
+<p>The original gives no example. Here are the first two steps, so that you can test your code for $f$.</p>
+<p>$u_1 = f(-1)$:</p>
+<ol>
+<li>$(-1)^2 = 1$</li>
+<li>$30.403243784 - 1 = 29.403243784$</li>
+<li>$2^{29.403243784} = 710000000.1396\dots$</li>
+<li>Rounded down: 710000000</li>
+<li>$710000000 \times 10^{-9} = 0.710000000$</li>
+</ol>
+<p>So $u_1 = 0.710000000$. In the same way, $u_2 = f(0.71) = 1.001242148$.</p>
+<p>Because of steps 4 and 5, every $u_n$ after $u_0$ is a whole number divided by 1000000000. It has at most 9 digits after the decimal point. The sum of two such numbers also has at most 9 digits after the decimal point.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Use $n = 10^{12}$, which is 1000000000000.</li>
+<li>Find the two numbers of the sequence at positions $n$ and $n + 1$. These are $u_{1000000000000}$ and $u_{1000000000001}$.</li>
+<li>Add those two numbers.</li>
+<li>Write the sum with exactly 9 digits after the decimal point. That number is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Function</b>: a rule that takes a number in and gives a number out. $f(x)$ is what $f$ gives out when $x$ goes in.</li>
+<li>$x^2$: $x \times x$.</li>
+<li>$2^y$: 2 raised to the power $y$. Here $y$ can be a number that is not whole. In Python, <code>2**y</code>.</li>
+<li>$\lfloor y \rfloor$: the floor of $y$. It is the largest whole number that is not larger than $y$. $\lfloor 710000000.1396 \rfloor = 710000000$. In Python, <code>math.floor(y)</code>.</li>
+<li>$10^{-9}$: 1 divided by 1000000000, which is 0.000000001.</li>
+<li>$u_n$: the number at position $n$ of the sequence $u$. The small lowered $n$ is a position number, not a multiplication. Positions start at 0.</li>
+<li><b>Recursively defined</b>: each number in the sequence is made from the number before it.</li>
+<li>$u_{n + 1} = f(u_n)$: the number at position $n + 1$ is $f$ applied to the number at position $n$.</li>
+<li>$10^{12}$: 1 followed by 12 zeros. In Python, <code>10**12</code>.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=197">Project Euler problem 197</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

@@ -14,18 +14,6 @@ $$\begin{align}
 <p>Find the first four consecutive integers to have four distinct prime factors each. What is the first of these numbers?</p>
 
 Hint:
-1. We need to find four consecutive numbers that each have exactly four distinct prime factors
-2. Strategy:
-   - Generate numbers in order
-   - For each number, count its distinct prime factors
-   - Check if the next three numbers also have exactly four distinct prime factors
-3. Implementation:
-   - Use a sieve to pre-compute the number of distinct prime factors for each number
-   - For each number, check if it and the next three numbers have exactly four distinct prime factors
-4. Optimization:
-   - Use a modified sieve of Eratosthenes to count distinct prime factors
-   - Skip numbers that can't be part of the sequence (e.g., numbers with fewer than 4 prime factors)
-5. Key points:
-   - Need to count distinct prime factors, not total prime factors
-   - The numbers must be consecutive
-   - Each number must have exactly four distinct prime factors
+1. Check on the small cases: 14 and 15 for two factors, and 644, 645, 646 for three.
+2. Count each different prime once: 644 = 2^2 x 7 x 23 has 3 distinct prime factors, not 4.
+3. You need this count for a long run of numbers in a row. Time your counting step, and think about whether counting them one number at a time is fast enough.

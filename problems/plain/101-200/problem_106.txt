@@ -1,0 +1,81 @@
+Problem 106: Special Subset Sums: Meta-testing
+
+<p><b>The setup</b></p>
+<p>This problem defines a special kind of set of numbers, called a special sum set. It then asks how much checking is needed to confirm that a set is one.</p>
+
+<p><b>What a special sum set is</b></p>
+<p>A set is a collection of numbers in which no number appears twice. The numbers in a set are called its elements. In this problem every element is a positive whole number.</p>
+<p>Call the set $A$. The number of elements in $A$ is called $n$. $S(A)$ means the sum of all the elements of $A$.</p>
+<p>Now choose some elements of $A$ and call that group $B$. Choose some other elements of $A$ and call that group $C$. The choice must follow these conditions:</p>
+<ul>
+<li>$B$ has at least 1 element, and $C$ has at least 1 element.</li>
+<li>No element is in both $B$ and $C$.</li>
+<li>$B$ and $C$ do not have to use every element of $A$. Some elements can be left out of both.</li>
+</ul>
+<p>$S(B)$ is the sum of the elements of $B$. $S(C)$ is the sum of the elements of $C$.</p>
+<p>$A$ is called a <b>special sum set</b> when both of these rules are true for every possible choice of $B$ and $C$:</p>
+<ol>
+<li>$S(B)$ is not equal to $S(C)$.</li>
+<li>If $B$ has more elements than $C$, then $S(B)$ is larger than $S(C)$.</li>
+</ol>
+
+<p><b>What this problem assumes</b></p>
+<p>This problem does not give you a set of actual numbers. It is about any set $A$ with $n$ elements for which these two facts are known:</p>
+<ol>
+<li>The elements are listed in strictly increasing order. Call them $a_1, a_2, \dots, a_n$. Each element is larger than the one before it.</li>
+<li>The set already satisfies rule 2.</li>
+</ol>
+<p>Nothing else is known about the numbers. The open question is whether the set also satisfies rule 1.</p>
+
+<p><b>Subset pairs</b></p>
+<p>One choice of $B$ and $C$ is called a <b>subset pair</b>. A subset pair is described by positions, not by values. For example: "$B$ is $a_1$ and $a_2$, and $C$ is $a_3$".</p>
+<p>Swapping the names $B$ and $C$ does not make a new subset pair. Each subset pair is counted once.</p>
+<p>To test a subset pair for equality means to work out $S(B)$ and $S(C)$ and see whether they are equal. Rule 1 says they must not be equal.</p>
+
+<p><b>Which subset pairs need to be tested</b></p>
+<p>For some subset pairs, the two known facts already guarantee that $S(B)$ and $S(C)$ are different, whatever the actual numbers are. Such a pair does <b>not</b> need to be tested. Here are 2 such pairs:</p>
+<ul>
+<li>$B = \{a_1\}$ and $C = \{a_2\}$. The elements are strictly increasing, so $a_1$ is smaller than $a_2$. The two sums cannot be equal.</li>
+<li>$B = \{a_1, a_2\}$ and $C = \{a_3\}$. $B$ has more elements than $C$, and the set satisfies rule 2. So $S(B)$ is larger than $S(C)$. The two sums cannot be equal.</li>
+</ul>
+<p>A subset pair <b>needs to be tested</b> when the two known facts are not enough to guarantee that $S(B)$ and $S(C)$ are different. For such a pair there are sets, with both known facts true, in which $S(B)$ and $S(C)$ are equal.</p>
+<p>Whether a subset pair needs to be tested depends only on which positions are in $B$ and which are in $C$. It does not depend on actual numbers.</p>
+
+<p><b>A known result you can test against</b></p>
+<ul>
+<li>For $n = 4$ there are 25 subset pairs. Only 1 of them needs to be tested.</li>
+<li>For $n = 7$ there are 966 subset pairs. Only 70 of them need to be tested.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take $n = 12$. There are 261625 subset pairs.</li>
+<li>Count how many of those 261625 subset pairs need to be tested. That count is the answer.</li>
+</ol>
+
+<p><b>Note from the original problem</b></p>
+<p>This problem is related to <a href="https://projecteuler.net/problem=103">Problem 103</a> and <a href="https://projecteuler.net/problem=105">Problem 105</a>.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Set</b>: a collection of different numbers.</li>
+<li>$\{a_1, a_2\}$: curly brackets list the elements of a set.</li>
+<li><b>Element</b>: one of the numbers in a set.</li>
+<li><b>Subset</b>: a group of elements taken from a set. In this text, $B$ and $C$ are subsets of $A$.</li>
+<li><b>Non-empty</b>: having at least 1 element.</li>
+<li><b>Disjoint</b>: two subsets are disjoint when no element is in both of them.</li>
+<li><b>Subset pair</b>: two non-empty disjoint subsets, $B$ and $C$, taken together.</li>
+<li>$S(A)$: the sum of all the elements of the set $A$. In Python, <code>sum(A)</code>.</li>
+<li>$S(B) \ne S(C)$: the two sums are not equal. This is rule 1 in the original problem, which it also calls the first rule.</li>
+<li>$S(B) \gt S(C)$: $S(B)$ is larger than $S(C)$. This is rule 2 in the original problem, which it also calls the second rule.</li>
+<li>$a_1, a_2, \dots, a_n$: names for the $n$ elements of the set, from smallest to largest. The small lowered number is a position in the list, not a multiplication.</li>
+<li><b>Strictly increasing</b>: each number is larger than the one before it. No two are equal.</li>
+<li><b>Tested for equality</b>: checked to see whether two sums are equal.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=106">Project Euler problem 106</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

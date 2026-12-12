@@ -38,21 +38,6 @@ Problem 61: Cyclical Figurate Numbers
 </ol><p>Find the sum of the only ordered set of six cyclic $4$-digit numbers for which each polygonal type: triangle, square, pentagonal, hexagonal, heptagonal, and octagonal, is represented by a different number in the set.</p>
 
 Hint:
-1. We need to find six 4-digit numbers that form a cyclic set and represent different figurate numbers
-2. Strategy:
-   - Generate all 4-digit figurate numbers for each type
-   - Find numbers that can be connected cyclically
-   - Check if a complete cycle of six numbers exists
-3. Implementation:
-   - Create functions to generate each type of figurate number
-   - Build a graph of numbers that can be connected
-   - Use backtracking to find valid cycles
-4. Optimization:
-   - Pre-compute all 4-digit figurate numbers
-   - Store numbers in sets for quick lookup
-   - Use adjacency lists for number connections
-5. Key points:
-   - Numbers must be 4 digits
-   - Last two digits of each number must match first two of next
-   - Each number must be a different figurate type
-   - The set must be cyclic
+1. Check on the example: 8128, 2882 and 8281 are triangle, pentagonal and square, and each one ends with the 2 digits the next one starts with.
+2. There are not many 4-digit numbers of each type. List them all first.
+3. Build the chain one number at a time. A partly built chain that cannot be continued can be dropped at once.

@@ -1,0 +1,44 @@
+Problem 113: Non-bouncy Numbers
+
+<p><b>The setup</b></p>
+<p>This problem sorts positive whole numbers into three kinds by looking at their digits from left to right.</p>
+<ul>
+<li>A number is <b>increasing</b> when no digit is smaller than the digit to its left. The digits never go down. Equal neighbors are allowed. Example: 134468.</li>
+<li>A number is <b>decreasing</b> when no digit is larger than the digit to its left. The digits never go up. Equal neighbors are allowed. Example: 66420.</li>
+<li>A number is <b>bouncy</b> when it is neither increasing nor decreasing. Somewhere its digits go up, and somewhere they go down. Example: 155349.</li>
+</ul>
+<p>A number that is not bouncy is called <b>non-bouncy</b>. So a non-bouncy number is increasing, or decreasing, or both.</p>
+<p>A number can be both increasing and decreasing. This happens when all its digits are the same, as in 7777, or when it has only 1 digit. Such a number is non-bouncy. It is counted once, not twice.</p>
+<p>Nothing is free to choose in this problem. It asks for a count over a fixed range.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>As numbers get larger, bouncy numbers become more common and non-bouncy numbers become rarer.</p>
+<ul>
+<li>Below one million there are only 12951 non-bouncy numbers. These are the non-bouncy numbers from 1 to 999999.</li>
+<li>Below $10^{10}$ there are only 277032 non-bouncy numbers. These are the non-bouncy numbers from 1 to 9999999999.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take every positive whole number below $10^{100}$. The smallest is 1. The largest is the number written as one hundred 9s. The number $10^{100}$ itself is not included.</li>
+<li>Count how many of those numbers are non-bouncy. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Positive integer</b>: a whole number that is 1 or larger.</li>
+<li><b>Digit</b>: one of the characters 0 to 9 that a number is written with.</li>
+<li><b>"No digit is exceeded by the digit to its left"</b>: the original problem's wording for increasing. It means every digit is at least as large as the digit before it.</li>
+<li><b>"No digit is exceeded by the digit to its right"</b>: the original problem's wording for decreasing. It means every digit is at least as large as the digit after it.</li>
+<li>$10^{10}$: 10 multiplied by itself, using 10 a total of 10 times. It is 1 followed by 10 zeros. In Python, <code>10**10</code>.</li>
+<li><b>Googol</b>: the name of the number $10^{100}$. It is 1 followed by 100 zeros.</li>
+<li><b>Proportion</b>: a part divided by the whole. The original problem says the proportion of bouncy numbers below $n$ increases as $n$ increases.</li>
+<li><b>Below</b>: less than. "Below one million" does not include one million.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=113">Project Euler problem 113</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

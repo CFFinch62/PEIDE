@@ -20,21 +20,6 @@ Problem 65: Convergents of $e$
 <p>Find the sum of digits in the numerator of the $100$<sup>th</sup> convergent of the continued fraction for $e$.</p>
 
 Hint:
-1. We need to find the 100th convergent of e and sum its numerator digits
-2. Strategy:
-   - Generate the sequence of terms in e's continued fraction
-   - Calculate convergents using recurrence relations
-   - Extract and sum digits of the 100th convergent's numerator
-3. Implementation:
-   - Use the pattern [2; 1,2,1, 1,4,1, 1,6,1, ...] to generate terms
-   - Use arbitrary precision arithmetic for large numbers
-   - Calculate numerator and denominator separately
-4. Optimization:
-   - Use recurrence relations for convergents
-   - Only need to track the last two convergents
-   - Focus on numerator since we don't need denominator
-5. Key points:
-   - Pattern in e's continued fraction
-   - Need to handle large numbers
-   - Only need the numerator of final convergent
-   - Sum individual digits of the result
+1. Check on the list in the problem: the 10th convergent is 1457/536.
+2. Keep the top and the bottom of each fraction as whole numbers. Python whole numbers have no size limit.
+3. Work one convergent out by hand, starting from its last term and going backwards. Then compare the convergents in the list: can each one be found from the two before it?

@@ -1,0 +1,136 @@
+Problem 84: Monopoly Odds
+
+<p><b>The idea</b></p>
+<p>This problem is about the board game <strong>Monopoly</strong>. One player moves around the board by rolling dice. Some squares send the player on to a different square. Because of this, the player finishes a roll on some squares more often than on others. The task is to find the 3 squares where the player finishes most often.</p>
+
+<p><b>The board</b></p>
+<div class="center">
+<img src="resources/images/0084_monopoly_board.png" alt="0084_monopoly_board.png">
+</div>
+<p>The picture shows the standard board. It is a square ring of 40 squares, 11 along each side, counting the corner squares. Each square has a short label. GO is the top left corner. JAIL is the top right corner. FP is the bottom right corner. G2J is the bottom left corner.</p>
+<p>The squares are numbered from 00 to 39. GO is square 00. The numbers go up in the clockwise direction: along the top from left to right, down the right side, along the bottom from right to left, and up the left side. After square 39 comes square 00 again.</p>
+<table border="1">
+<tr><td>Top side, left to right</td><td>00<br>GO</td><td>01<br>A1</td><td>02<br>CC1</td><td>03<br>A2</td><td>04<br>T1</td><td>05<br>R1</td><td>06<br>B1</td><td>07<br>CH1</td><td>08<br>B2</td><td>09<br>B3</td></tr>
+<tr><td>Right side, top to bottom</td><td>10<br>JAIL</td><td>11<br>C1</td><td>12<br>U1</td><td>13<br>C2</td><td>14<br>C3</td><td>15<br>R2</td><td>16<br>D1</td><td>17<br>CC2</td><td>18<br>D2</td><td>19<br>D3</td></tr>
+<tr><td>Bottom side, right to left</td><td>20<br>FP</td><td>21<br>E1</td><td>22<br>CH2</td><td>23<br>E2</td><td>24<br>E3</td><td>25<br>R3</td><td>26<br>F1</td><td>27<br>F2</td><td>28<br>U2</td><td>29<br>F3</td></tr>
+<tr><td>Left side, bottom to top</td><td>30<br>G2J</td><td>31<br>G1</td><td>32<br>G2</td><td>33<br>CC3</td><td>34<br>G3</td><td>35<br>R4</td><td>36<br>CH3</td><td>37<br>H1</td><td>38<br>T2</td><td>39<br>H2</td></tr>
+</table>
+<p>The labels that matter in this problem are:</p>
+<ul>
+<li><b>GO</b>: square 00, where the player starts.</li>
+<li><b>JAIL</b>: square 10.</li>
+<li><b>G2J</b> (Go To Jail): square 30.</li>
+<li><b>CC</b> (community chest): CC1 (02), CC2 (17), CC3 (33).</li>
+<li><b>CH</b> (chance): CH1 (07), CH2 (22), CH3 (36).</li>
+<li><b>R</b> (railway company): R1 (05), R2 (15), R3 (25), R4 (35).</li>
+<li><b>U</b> (utility company): U1 (12), U2 (28).</li>
+</ul>
+<p>All other squares have no special effect in this problem. A player who lands on one of them stays there.</p>
+
+<p><b>How a roll works</b></p>
+<p>The player starts on GO and then rolls again and again. Each roll works like this:</p>
+<ol>
+<li>The player rolls 2 dice and adds the 2 scores.</li>
+<li>The player advances that many squares in the clockwise direction.</li>
+<li>If the player lands on G2J, a CC square or a CH square, the rule for that square is applied. It may move the player to another square.</li>
+<li>The square where the player is now is the square the player <b>finishes</b> on for this roll.</li>
+</ol>
+<p>The next roll starts from the square where the last roll finished.</p>
+
+<p><b>G2J</b></p>
+<p>A player who lands on G2J goes directly to JAIL and finishes the roll there.</p>
+
+<p><b>Three doubles in a row</b></p>
+<p>A double is a roll where both dice show the same score. If a player rolls three consecutive doubles, they do not advance the result of their 3rd roll. Instead they go directly to JAIL and finish the roll there.</p>
+
+<p><b>CC and CH cards</b></p>
+<p>There are 2 piles of cards: one pile for the CC squares and one pile for the CH squares. Each pile has 16 cards. At the beginning of the game both piles are shuffled.</p>
+<p>A player who lands on a CC square takes the card from the top of the CC pile. A player who lands on a CH square takes the card from the top of the CH pile. The player follows the instruction on the card. Then the card is returned to the bottom of its pile.</p>
+<p>This problem only cares about cards that order a movement. Any other card is ignored: the player stays on the CC or CH square and finishes the roll there.</p>
+<p>Community Chest: 2 of the 16 cards order a movement.</p>
+<ol>
+<li>Advance to GO</li>
+<li>Go to JAIL</li>
+</ol>
+<p>Chance: 10 of the 16 cards order a movement.</p>
+<ol>
+<li>Advance to GO</li>
+<li>Go to JAIL</li>
+<li>Go to C1</li>
+<li>Go to E3</li>
+<li>Go to H2</li>
+<li>Go to R1</li>
+<li>Go to next R (railway company)</li>
+<li>Go to next R</li>
+<li>Go to next U (utility company)</li>
+<li>Go back 3 squares.</li>
+</ol>
+<p>Cards 7 and 8 of the Chance list are 2 separate cards with the same instruction.</p>
+<p>"Next" means the first square of that kind that the player reaches by going on clockwise from the CH square. "Go back 3 squares" means 3 squares in the opposite direction. This table shows where those cards lead from each CH square:</p>
+<table border="1">
+<tr><th>Card drawn on</th><th>Go to next R</th><th>Go to next U</th><th>Go back 3 squares</th></tr>
+<tr><td>CH1 (square 07)</td><td>R2 (square 15)</td><td>U1 (square 12)</td><td>T1 (square 04)</td></tr>
+<tr><td>CH2 (square 22)</td><td>R3 (square 25)</td><td>U2 (square 28)</td><td>D3 (square 19)</td></tr>
+<tr><td>CH3 (square 36)</td><td>R1 (square 05)</td><td>U1 (square 12)</td><td>CC3 (square 33)</td></tr>
+</table>
+
+<p><b>Rules about JAIL</b></p>
+<ul>
+<li>This problem makes no distinction between "Just Visiting" (reaching square 10 by an ordinary move) and being sent to JAIL. Both count as finishing on square 10.</li>
+<li>The real game requires a double to "get out of jail". This problem ignores that rule. It assumes that the player pays to get out on their next turn. So the next roll after JAIL is an ordinary roll that starts from square 10.</li>
+</ul>
+
+<p><b>Two details the original does not state</b></p>
+<ul>
+<li>From CH3, the card "Go back 3 squares" puts the player on CC3. The original does not say whether the player then takes a CC card.</li>
+<li>The original does not say whether the count of doubles in a row starts again from zero when the player is sent to JAIL.</li>
+</ul>
+<p>Each detail can be read in 2 ways. Every combination of these readings leads to the same answer to this problem.</p>
+
+<p><b>The probability of a square</b></p>
+<p>The probability of a square is the likelihood that a roll finishes on that square. Only the square where each roll finishes is counted. A square that the player lands on and is then moved away from is not counted for that roll.</p>
+<p>The original states these facts:</p>
+<ul>
+<li>Without any of the special rules, every square would have the same probability: 2.5%.</li>
+<li>The probability of finishing on G2J is zero.</li>
+<li>Apart from G2J, the CH squares have the lowest probabilities. The reason is that 5/8 of the Chance cards (10 of the 16) order a movement to another square.</li>
+</ul>
+
+<p><b>The modal string</b></p>
+<p>Write every square number with 2 digits, from 00 to 39. Take the 3 squares with the highest probabilities and put them in order, highest probability first. Write their 2-digit numbers one after another with nothing between them. The result has 6 digits. The original calls it the six-digit modal string.</p>
+
+<p><b>Example</b></p>
+<p>With two 6-sided dice, the three most popular squares are, in order:</p>
+<ol>
+<li>JAIL, with probability 6.24%. This is square 10.</li>
+<li>E3, with probability 3.18%. This is square 24.</li>
+<li>GO, with probability 3.09%. This is square 00.</li>
+</ol>
+<p>Writing 10, then 24, then 00 gives the six-digit modal string 102400.</p>
+
+<p><b>What to find</b></p>
+<p>Replace the two 6-sided dice with two 4-sided dice. A 4-sided die shows 1, 2, 3 or 4. All the other rules stay the same.</p>
+<ol>
+<li>Find the probability of each of the 40 squares.</li>
+<li>Take the 3 squares with the highest probabilities, in order, highest probability first.</li>
+<li>Write their 2-digit square numbers one after another. That six-digit modal string is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>6-sided dice</b>: ordinary dice. Each die shows a whole number from 1 to 6, and each score is equally likely.</li>
+<li><b>4-sided dice</b>: each die shows a whole number from 1 to 4, and each score is equally likely.</li>
+<li><b>Clockwise</b>: the direction in which the square numbers go up.</li>
+<li><b>Probability</b>: how likely something is, written here as a percentage. 2.5% means 2.5 times out of every 100, which is 1 time out of every 40.</li>
+<li><b>Most popular square</b>: the square with the highest probability.</li>
+<li><b>Modal</b>: a word from statistics. The mode is the value that occurs most often.</li>
+<li><b>Concatenate</b>: write one after another to make a longer string. Concatenating 10, 24 and 00 gives 102400.</li>
+<li><b>2/16</b>, <b>10/16</b>, <b>5/8</b>: fractions. 10/16 means 10 out of 16, which is the same as 5 out of 8.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=84">Project Euler problem 84</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Start without the special squares: with two dice and no special rules, every square is visited equally often in the long run. Check that your program shows this.
+2. Add the rules one at a time: Go To Jail, then the cards, then three doubles in a row.
+3. Check on the 6-sided case before you change the dice: the three most popular squares should give 102400. Third and fourth place are very close, so a simulation needs tens of millions of rolls to separate them.

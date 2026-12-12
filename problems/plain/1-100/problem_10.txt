@@ -1,0 +1,26 @@
+Problem 10: Summation of Primes
+
+<p><b>The setup</b></p>
+<p>This problem uses prime numbers and a limit. List every prime that is below the limit. "Below" means smaller than. Then add up the primes in the list.</p>
+
+<p><b>Example</b></p>
+<p>The limit is 10. The primes below 10 are 2, 3, 5 and 7. Adding them gives $2 + 3 + 5 + 7 = 17$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>The limit is 2000000 (two million). List every prime that is smaller than 2000000.</li>
+<li>Add up all the primes in the list. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The number 1 is not a prime.</li>
+<li><b>Sum</b>: the result of adding numbers together. The title's word "summation" means adding up.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=10">Project Euler problem 10</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: the primes below 10 should add up to 17.
+2. Testing every number below two million one at a time works, but it can be slow. Time your method on a smaller limit first.
+3. Twice a prime, three times a prime, and so on are never prime. Could you rule out many numbers at once instead of testing each one separately?

@@ -1,0 +1,55 @@
+Problem 181: Grouping Two Different Coloured Objects
+
+<p><b>The setup</b></p>
+<p>You have a number of black objects and a number of white objects. A black object is written B. A white object is written W.</p>
+<ul>
+<li>All black objects are alike. You cannot tell one B from another B.</li>
+<li>All white objects are alike. You cannot tell one W from another W.</li>
+</ul>
+<p>The objects are put into groups. The rules for a grouping are:</p>
+<ul>
+<li>Every object goes into exactly one group.</li>
+<li>Every group holds at least 1 object.</li>
+<li>The number of groups is free. It can be 1 group that holds everything, or more groups, up to one group for each object.</li>
+</ul>
+<p>The only thing that describes a group is how many B and how many W it holds. The order of the objects inside a group does not matter. The order of the groups does not matter either. Two groupings are the same when they are made of the same groups.</p>
+
+<p><b>Example</b></p>
+<p>Three black objects and one white object can be grouped in 7 ways:</p>
+<table cellpadding="10" align="center"><tr><td>(BBBW)</td><td>(B,BBW)</td><td>(B,B,BW)</td><td>(B,B,B,W)</td>
+<td>(B,BB,W)</td><td>(BBB,W)</td><td>(BB,BW)</td>
+</tr></table>
+<p>Each pair of brackets is one way. Inside the brackets, commas separate the groups. Read them like this:</p>
+<ul>
+<li>(BBBW): 1 group. It holds 3 B and 1 W.</li>
+<li>(B,BBW): 2 groups. One holds 1 B. The other holds 2 B and 1 W.</li>
+<li>(B,B,BW): 3 groups. Two of them hold 1 B each. The third holds 1 B and 1 W.</li>
+<li>(B,B,B,W): 4 groups. Three of them hold 1 B each. The fourth holds 1 W.</li>
+<li>(B,BB,W): 3 groups. One holds 1 B, one holds 2 B, and one holds 1 W.</li>
+<li>(BBB,W): 2 groups. One holds 3 B. The other holds 1 W.</li>
+<li>(BB,BW): 2 groups. One holds 2 B. The other holds 1 B and 1 W.</li>
+</ul>
+<p>There are no other ways. For example, (BBW,B) is not a new way. It has the same groups as (B,BBW), written in a different order.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take 60 black objects B and 40 white objects W. That is 100 objects.</li>
+<li>Count the different ways to group all of them, following the same rules as in the example.</li>
+<li>That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>B</b>, <b>W</b>: one black object, one white object.</li>
+<li><b>Group</b>: a collection of 1 or more objects that are put together.</li>
+<li><b>Grouping</b>: one way of dividing all the objects into groups.</li>
+<li>(B,BBW): one grouping. The commas separate its groups. Letters written together, like BBW, are in the same group.</li>
+<li><b>Thus grouped</b>: the original problem's words for "grouped in the same way as in the example".</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=181">Project Euler problem 181</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

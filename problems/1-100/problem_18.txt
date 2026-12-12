@@ -24,7 +24,6 @@ Problem 18: Maximum Path Sum I
 <p class="smallest"><b>NOTE:</b> As there are only $16384$ routes, it is possible to solve this problem by trying every route. However, <a href="https://projecteuler.net/problem=67">Problem 67</a>, is the same challenge with a triangle containing one-hundred rows; it cannot be solved by brute force, and requires a clever method! (c;</p>
 
 Hint:
-1. Use dynamic programming
-2. Start from the bottom of the triangle
-3. For each cell, add the maximum of the two cells below it
-4. The top cell will contain the maximum path sum
+1. Check on the small triangle first: the best total is 23.
+2. Always stepping to the larger of the two numbers below does not always give the best total. Can you build a small triangle where it fails?
+3. This triangle has 16384 routes, which is few enough to try them all. Problem 67 will need a better idea, so it is worth looking for one now.

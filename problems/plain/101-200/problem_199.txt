@@ -1,0 +1,63 @@
+Problem 199: Iterative Circle Packing
+
+<p><b>The setup</b></p>
+<p>Start with one large circle. Call it the outer circle. Place 3 smaller circles of equal radius inside it, so that:</p>
+<ul>
+<li>each of the 3 inner circles touches the other 2 inner circles,</li>
+<li>each of the 3 inner circles touches the outer circle from the inside,</li>
+<li>no two circles overlap.</li>
+</ul>
+<p>The 3 inner circles do not cover the whole outer circle. They leave 4 uncovered regions, called <b>gaps</b>:</p>
+<ul>
+<li>1 gap in the middle, between the 3 inner circles.</li>
+<li>3 gaps at the rim. Each of them lies between the outer circle and 2 inner circles.</li>
+</ul>
+<p>Every gap is enclosed by 3 circles that touch each other in pairs.</p>
+<p><b>One iteration</b></p>
+<p>An iteration is one round of filling. In one iteration, do this for every gap that exists at the start of the iteration:</p>
+<ul>
+<li>Place the largest circle that fits inside the gap. This circle touches all 3 circles that enclose the gap.</li>
+</ul>
+<p>The new circle does not fill its gap completely. It splits the gap into 3 smaller gaps. Those smaller gaps are filled in the next iteration, not in the current one.</p>
+<p>Placing the 3 inner circles at the start is not an iteration. Iteration 1 fills the 4 gaps that the 3 inner circles leave.</p>
+<p><b>The fraction that is not covered</b></p>
+<p>After any number of iterations, add up the areas of all circles that have been placed inside the outer circle. This includes the 3 inner circles and every circle placed in every iteration so far. Subtract that sum from the area of the outer circle. The result is the area that is not covered. Divide it by the area of the outer circle. This gives the fraction of the area that is not covered. It is a number between 0 and 1.</p>
+
+<p><b>Example</b></p>
+<div class="center">
+<img src="resources/images/0199_circles_in_circles.gif" class="dark_img" alt=""></div>
+<p>The picture shows the situation after 3 iterations. It shows the outer circle with these circles inside:</p>
+<ul>
+<li>the 3 inner circles, in a pale tan color: 1 at the top and 2 below it, side by side,</li>
+<li>the 4 circles placed in iteration 1, in green: 1 in the middle and 3 at the rim,</li>
+<li>the circles placed in iteration 2, in light blue-green,</li>
+<li>the circles placed in iteration 3, in yellow.</li>
+</ul>
+<p>After 3 iterations there are 108 gaps. The fraction of the area that is not covered is then 0.06790342, rounded to 8 decimal places.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Start with the outer circle and the 3 inner circles.</li>
+<li>Carry out 10 iterations.</li>
+<li>Find the fraction of the area of the outer circle that is not covered by any circle.</li>
+<li>Round it to 8 decimal places. Write it in the format x.xxxxxxxx, which is one digit, a decimal point, and 8 digits. That number is the answer.</li>
+</ol>
+<p>The size of the outer circle is not given. It does not need to be, because the answer is a fraction of its area.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Radius</b>: the distance from the center of a circle to the circle itself.</li>
+<li><b>Tangent</b>: two circles are tangent when they touch at exactly one point and do not cross.</li>
+<li><b>Gap</b>: a region inside the outer circle that no circle covers, enclosed by 3 circles.</li>
+<li><b>Iteration</b>: one round of a repeated process. <b>Iteratively</b>: round after round.</li>
+<li><b>Maximally sized circle</b>: the largest circle that fits.</li>
+<li><b>Area</b>: the amount of flat surface inside a shape.</li>
+<li><b>Rounded to eight decimal places</b>: written with 8 digits after the decimal point, where the 8th digit is rounded up if the 9th digit is 5 or more.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=199">Project Euler problem 199</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

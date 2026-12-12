@@ -1,0 +1,99 @@
+Problem 103: Special Subset Sums: Optimum
+
+<p><b>The setup</b></p>
+<p>This problem defines a special kind of set of numbers, called a special sum set. It then asks for a special sum set of a given size that has the smallest possible sum.</p>
+
+<p><b>What a special sum set is</b></p>
+<p>A set is a collection of numbers in which no number appears twice. The numbers in a set are called its elements. In this problem every element is a positive whole number.</p>
+<p>Call the set $A$. The number of elements in $A$ is called $n$. $S(A)$ means the sum of all the elements of $A$.</p>
+<p>Now choose some elements of $A$ and call that group $B$. Choose some other elements of $A$ and call that group $C$. The choice must follow these conditions:</p>
+<ul>
+<li>$B$ has at least 1 element, and $C$ has at least 1 element.</li>
+<li>No element is in both $B$ and $C$.</li>
+<li>$B$ and $C$ do not have to use every element of $A$. Some elements can be left out of both.</li>
+</ul>
+<p>$S(B)$ is the sum of the elements of $B$. $S(C)$ is the sum of the elements of $C$.</p>
+<p>$A$ is called a <b>special sum set</b> when both of these rules are true for every possible choice of $B$ and $C$:</p>
+<ol>
+<li>$S(B)$ is not equal to $S(C)$.</li>
+<li>If $B$ has more elements than $C$, then $S(B)$ is larger than $S(C)$.</li>
+</ol>
+
+<p><b>What an optimum special sum set is</b></p>
+<p>Fix the number of elements, $n$. Many different special sum sets have $n$ elements. Among all of them, a set whose sum $S(A)$ is as small as possible is called an <b>optimum special sum set</b> for that $n$.</p>
+<p>The elements are not given. You are free to choose them. That choice is the whole problem.</p>
+<p>The original problem gives the optimum special sum sets for $n = 1$ to $n = 6$:</p>
+<ul>
+<li>$n = 1$: $\{1\}$</li>
+<li>$n = 2$: $\{1, 2\}$</li>
+<li>$n = 3$: $\{2, 3, 4\}$</li>
+<li>$n = 4$: $\{3, 5, 6, 7\}$</li>
+<li>$n = 5$: $\{6, 9, 11, 12, 13\}$</li>
+<li>$n = 6$: $\{11, 18, 19, 20, 22, 25\}$, with $S(A) = 115$</li>
+</ul>
+
+<p><b>What a set string is</b></p>
+<p>To make the set string of a set, write its elements from smallest to largest and join them together with nothing in between.</p>
+<p>The set $\{11, 18, 19, 20, 22, 25\}$ has the set string 111819202225.</p>
+
+<p><b>Example</b></p>
+<p>Take the set $\{2, 3, 4\}$. There are 6 possible choices of $B$ and $C$:</p>
+<ul>
+<li>2 against 3. The sums are different.</li>
+<li>2 against 4. The sums are different.</li>
+<li>3 against 4. The sums are different.</li>
+<li>$2 + 3 = 5$ against 4. The sums are different, and the group with more elements has the larger sum.</li>
+<li>$2 + 4 = 6$ against 3. The sums are different, and the group with more elements has the larger sum.</li>
+<li>$3 + 4 = 7$ against 2. The sums are different, and the group with more elements has the larger sum.</li>
+</ul>
+<p>Both rules hold for every choice, so $\{2, 3, 4\}$ is a special sum set. Its sum is $2 + 3 + 4 = 9$. No special sum set with 3 elements has a smaller sum, so $\{2, 3, 4\}$ is the optimum special sum set for $n = 3$.</p>
+<p>The set $\{1, 2, 3\}$ has a smaller sum, but it is not a special sum set. Choose $B = \{1, 2\}$ and $C = \{3\}$. Then $S(B) = 3$ and $S(C) = 3$. The sums are equal, which breaks rule 1.</p>
+
+<p><b>A pattern that does not always work</b></p>
+<p>The original problem describes a pattern in the list of optimum sets. The pattern builds a set with one more element from the optimum set before it:</p>
+<ol>
+<li>Take the optimum set for the previous $n$. Call its elements $a_1, a_2, \dots, a_n$.</li>
+<li>Pick its "middle" element and call it $b$.</li>
+<li>The new set is $b$ itself, followed by every old element with $b$ added to it: $\{b, a_1 + b, a_2 + b, \dots, a_n + b\}$.</li>
+</ol>
+<p>This is how the pattern runs on the list above:</p>
+<ul>
+<li>From $\{1\}$ with $b = 1$: the new set is $\{1, 2\}$. This is the optimum set for $n = 2$.</li>
+<li>From $\{1, 2\}$ with $b = 2$: the new set is $\{2, 3, 4\}$. This is the optimum set for $n = 3$.</li>
+<li>From $\{2, 3, 4\}$ with $b = 3$: the new set is $\{3, 5, 6, 7\}$. This is the optimum set for $n = 4$.</li>
+<li>From $\{3, 5, 6, 7\}$ with $b = 6$: the new set is $\{6, 9, 11, 12, 13\}$. This is the optimum set for $n = 5$.</li>
+<li>From $\{6, 9, 11, 12, 13\}$ with $b = 11$: the new set is $\{11, 17, 20, 22, 23, 24\}$, with $S(A) = 117$. This is <b>not</b> the optimum set for $n = 6$.</li>
+</ul>
+<p>The set $\{11, 17, 20, 22, 23, 24\}$ is a special sum set, but its sum is 117. The optimum set for $n = 6$ is $\{11, 18, 19, 20, 22, 25\}$, and its sum is 115. So the pattern only gives a set that is close to the optimum. It does not always give the optimum set.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find an optimum special sum set for $n = 7$. That is a set of 7 different positive whole numbers that is a special sum set and has the smallest possible sum.</li>
+<li>Write the set string of that set: its 7 elements from smallest to largest, joined together with nothing in between. That number is the answer.</li>
+</ol>
+
+<p><b>Note from the original problem</b></p>
+<p>This problem is related to <a href="https://projecteuler.net/problem=105">Problem 105</a> and <a href="https://projecteuler.net/problem=106">Problem 106</a>.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Set</b>: a collection of different numbers. The order in which they are written does not matter.</li>
+<li>$\{2, 3, 4\}$: curly brackets list the elements of a set.</li>
+<li><b>Element</b>: one of the numbers in a set.</li>
+<li><b>Subset</b>: a group of elements taken from a set. In this text, $B$ and $C$ are subsets of $A$.</li>
+<li><b>Non-empty</b>: having at least 1 element.</li>
+<li><b>Disjoint</b>: two subsets are disjoint when no element is in both of them.</li>
+<li>$S(A)$: the sum of all the elements of the set $A$. In Python, <code>sum(A)</code>.</li>
+<li>$S(B) \ne S(C)$: the two sums are not equal. This is rule 1 in the original problem.</li>
+<li>$S(B) \gt S(C)$: $S(B)$ is larger than $S(C)$. This is rule 2 in the original problem.</li>
+<li>$a_1, a_2, \dots, a_n$: names for the $n$ elements of a set. The small lowered number is a position in the list, not a multiplication.</li>
+<li><b>Minimised</b>: made as small as possible.</li>
+<li><b>Optimum</b>: best. Here it means having the smallest sum.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=103">Project Euler problem 103</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

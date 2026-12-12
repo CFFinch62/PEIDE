@@ -1,0 +1,55 @@
+Problem 98: Anagramic Squares
+
+<p><b>The setup</b></p>
+<p><b>Turning a word into a number</b></p>
+<p>Take a word. Replace each of its letters with a digit. The digits, in the same order as the letters, form a number. The original calls this a digital substitution. These rules apply:</p>
+<ul>
+<li>The same letter always gets the same digit.</li>
+<li>Different letters get different digits.</li>
+<li>Leading zeroes are not permitted. The number may not start with 0.</li>
+</ul>
+<p>Which digit each letter gets is free, within these rules.</p>
+
+<p><b>Square anagram word pairs</b></p>
+<p>An anagram of a word is another word made of exactly the same letters in a different order. RACE is an anagram of CARE.</p>
+<p>Take 2 words that are anagrams of each other. Use one digital substitution for both words, so that each letter gets the same digit in both words. If both of the numbers formed are square numbers, the 2 words are called a <b>square anagram word pair</b>. Neither number may have a leading zero.</p>
+
+<p><b>Example</b></p>
+<p>Take the word CARE. Replace C with 1, A with 2, R with 9 and E with 6.</p>
+<ul>
+<li>CARE becomes 1296. This is a square number: $1296 = 36^2$.</li>
+<li>RACE, with the same substitution, becomes 9216. This is also a square number: $9216 = 96^2$.</li>
+</ul>
+<p>So CARE and RACE are a square anagram word pair. The 2 square numbers they form are 1296 and 9216.</p>
+
+<p><b>What to find</b></p>
+<p>The file <a href="https://projecteuler.net/resources/documents/0098_words.txt">words.txt</a> (right click and 'Save Link/Target As...') is a 16K text file. It contains nearly two-thousand common English words.</p>
+<p>The whole file is 1 line. It holds 1786 words. Each word is written in capital letters inside double quotes. Commas separate the words. There are no spaces. The file starts <code>"A","ABILITY","ABLE"</code>.</p>
+<ol>
+<li>Find all the square anagram word pairs in which both words are in the file.</li>
+<li>Each pair, together with a substitution that works for it, forms 2 square numbers, one for each word. If more than one substitution works for a pair, all of them count.</li>
+<li>Find the largest of all these square numbers. That number is the answer.</li>
+</ol>
+<p>Two more rules from the original:</p>
+<ul>
+<li>A palindromic word is NOT considered to be an anagram of itself. A pair is always made of 2 different words.</li>
+<li><b>Note from the original problem</b>: All anagrams formed must be contained in the given text file.</li>
+</ul>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Square number</b>: a whole number multiplied by itself. $36^2 = 36 \times 36 = 1296$. In Python, <code>36 ** 2</code>.</li>
+<li><b>Anagram</b>: a word formed by rearranging all the letters of another word.</li>
+<li><b>Digital substitution</b>: replacing each letter with a digit. "Digital value" means the digit a letter is replaced with.</li>
+<li><b>Leading zero</b>: a 0 as the first digit of a number.</li>
+<li><b>Palindromic word</b>: a word that reads the same forwards and backwards.</li>
+<li><b>Member of a pair</b>: one of the 2 words in the pair.</li>
+<li><b>16K</b>: the size of the file, about 16 kilobytes.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=98">Project Euler problem 98</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the example: CARE = 1296 and RACE = 9216.
+2. First find the pairs of words in the file that use exactly the same letters. There are not many.
+3. The words of a pair can only match squares that have as many digits as the words have letters. Different letters need different digits, and no number may start with 0.

@@ -1,0 +1,44 @@
+Problem 169: Sums of Powers of Two
+
+<p><b>The setup</b></p>
+<p>The powers of 2 used in this problem are the whole numbers $1, 2, 4, 8, 16, 32, \dots$ Each one is 2 times the one before it. The list has no end. Fractions such as $\frac{1}{2}$ are not used.</p>
+<p>A whole number $n$ can be written as a sum of powers of 2. This problem only allows sums that follow one rule:</p>
+<ul>
+<li>Each power of 2 is used no more than twice. So each power appears 0 times, 1 time or 2 times in the sum.</li>
+</ul>
+<p>The order in which the powers are written does not matter. $2 + 8$ and $8 + 2$ are the same way of writing 10.</p>
+<p>$f(n)$ is the number of different ways to write $n$ as such a sum.</p>
+<p>The value for $n = 0$ is set by definition: $f(0) = 1$.</p>
+
+<p><b>Example</b></p>
+<p>$f(10) = 5$, because there are exactly 5 ways to write 10:</p>
+$$\begin{align}
+&amp; 1 + 1 + 8\\
+&amp; 1 + 1 + 4 + 4\\
+&amp; 1 + 1 + 2 + 2 + 4\\
+&amp; 2 + 4 + 4\\
+&amp; 2 + 8
+\end{align}$$
+<p>In each of these sums, no power of 2 appears more than twice. A sum such as $2 + 2 + 2 + 4$ also adds up to 10, but it does not count, because it uses the power 2 three times.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take $n = 10^{25}$. That is the number written as 1 followed by 25 zeros.</li>
+<li>Count the different ways to write this $n$ as a sum of powers of 2, with each power used no more than twice.</li>
+<li>That count is $f(10^{25})$, and it is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Power of 2</b>: a number made by multiplying 2s together: $2$, $2 \times 2 = 4$, $2 \times 2 \times 2 = 8$, and so on. The number 1 also counts as a power of 2. In Python, <code>2 ** 3</code> gives 8 and <code>2 ** 0</code> gives 1.</li>
+<li><b>Integer powers of 2</b>: the wording of the original problem. Its example shows which numbers are meant: the whole numbers 1, 2, 4, 8 and so on.</li>
+<li>$f(n)$: the number of different ways to write $n$ as a sum of powers of 2, using each power no more than twice. $f(10)$ is that number for $n = 10$.</li>
+<li>$10^{25}$: 25 tens multiplied together. It is written as 1 followed by 25 zeros. In Python, <code>10 ** 25</code>.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=169">Project Euler problem 169</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

@@ -1,0 +1,68 @@
+Problem 184: Triangles Containing the Origin
+
+<p><b>The setup</b></p>
+<p>This problem takes place on a flat grid with an $x$ axis and a $y$ axis. The point $(0,0)$, where the axes cross, is called the origin.</p>
+<p><b>The points, $I_r$</b></p>
+<p>Draw a circle of radius $r$ with its center at the origin. The radius $r$ is given to you. Now collect every point $(x,y)$ that follows both of these rules:</p>
+<ul>
+<li>$x$ and $y$ are both whole numbers. They can be positive, negative or 0.</li>
+<li>The point is inside the circle. As a formula: $x^2 + y^2 \lt r^2$. A point that is exactly on the circle is not inside it and is left out.</li>
+</ul>
+<p>This collection of points is called $I_r$.</p>
+<p><b>The triangles</b></p>
+<p>Pick 3 different points from $I_r$ and join them with straight lines. The 3 points are the corners of a triangle. The problem counts a triangle only when the origin is inside it. "Inside" is strict:</p>
+<ul>
+<li>The origin is not one of the 3 corners.</li>
+<li>The origin is not on one of the 3 sides.</li>
+</ul>
+<p>Three points that all lie on one straight line do not form a triangle and are never counted.</p>
+<p>A triangle is fixed by its 3 corners. The order in which you list the corners does not matter. The same 3 corners are 1 triangle, counted once.</p>
+
+<p><b>Example</b></p>
+<p>Take $r = 2$. Then $I_2$ has 9 points: $(0,0)$, $(1,0)$, $(1,1)$, $(0,1)$, $(-1,1)$, $(-1,0)$, $(-1,-1)$, $(0,-1)$ and $(1,-1)$.</p>
+<p>The point $(2,0)$ is not in $I_2$. It is exactly on the circle, because $2^2 + 0^2 = 4$ and 4 is not less than $2^2 = 4$.</p>
+<p>Exactly 8 triangles with all 3 corners in $I_2$ have the origin inside them. The picture shows 2 of the 8.</p>
+<p class="center"><img src="resources/images/0184.gif" class="dark_img" alt=""></p>
+<p>The picture shows the circle of radius 2, the two axes, the 9 points of $I_2$ as dots, and two triangles:</p>
+<ul>
+<li>A blue triangle with corners $(-1,1)$, $(1,1)$ and $(0,-1)$.</li>
+<li>A red triangle with corners $(0,1)$, $(-1,0)$ and $(1,-1)$.</li>
+</ul>
+<p>The other 6 triangles come from turning the blue triangle and the red triangle around the origin by a quarter turn, a half turn and a three-quarter turn. Here are all 8, listed by their corners:</p>
+<ul>
+<li>From the blue triangle: $(-1,1), (1,1), (0,-1)$ and $(-1,-1), (-1,1), (1,0)$ and $(1,-1), (-1,-1), (0,1)$ and $(1,1), (1,-1), (-1,0)$.</li>
+<li>From the red triangle: $(0,1), (-1,0), (1,-1)$ and $(-1,0), (0,-1), (1,1)$ and $(0,-1), (1,0), (-1,1)$ and $(1,0), (0,1), (-1,-1)$.</li>
+</ul>
+
+<p><b>Known results you can test against</b></p>
+<ul>
+<li>For $r = 3$, the collection $I_3$ has 25 points. There are 360 triangles with all 3 corners in $I_3$ and the origin inside.</li>
+<li>For $r = 5$, the collection $I_5$ has 69 points. There are 10600 triangles with all 3 corners in $I_5$ and the origin inside.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Use $r = 105$. Build $I_{105}$: every point with whole-number $x$ and $y$ for which $x^2 + y^2 \lt 105^2$.</li>
+<li>Consider every triangle whose 3 corners are 3 different points of $I_{105}$.</li>
+<li>Count the triangles that have the origin strictly inside. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Integer co-ordinates</b>: the two numbers $x$ and $y$ of a point are its co-ordinates. "Integer" means they are whole numbers.</li>
+<li><b>Origin</b>: the point $(0,0)$.</li>
+<li><b>Radius</b>: the distance from the center of a circle to the circle itself.</li>
+<li><b>Interior</b>: the inside of a shape, not including its edge.</li>
+<li><b>Vertex</b> (plural <b>vertices</b>): a corner of a triangle.</li>
+<li><b>Set</b>: a collection of things, each included once.</li>
+<li>$I_r$: the collection of whole-number points inside the circle of radius $r$. The small lowered $r$ says which radius it belongs to. $I_2$ is for radius 2 and $I_{105}$ is for radius 105.</li>
+<li>$x^2$: $x \times x$.</li>
+<li>$x^2 + y^2 \lt r^2$: the test for "inside the circle". $\lt$ means "is less than".</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=184">Project Euler problem 184</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

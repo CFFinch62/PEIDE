@@ -1,0 +1,50 @@
+Problem 85: Counting Rectangles
+
+<p><b>The setup</b></p>
+<p>A rectangular grid is a rectangle that is divided into equal square cells by straight lines. A grid measuring 3 by 2 is 3 cells wide and 2 cells high. It has 6 cells.</p>
+<p>A rectangle in the grid is any rectangle whose 4 sides all lie on lines of the grid. It can be 1 cell, a block of several cells, or the whole grid. These rules apply when counting:</p>
+<ul>
+<li>A square counts as a rectangle.</li>
+<li>Two rectangles of the same size in different positions count as 2 rectangles.</li>
+<li>Rectangles may overlap.</li>
+</ul>
+
+<p><b>Example</b></p>
+<p>A grid measuring 3 by 2 contains 18 rectangles.</p>
+<div class="center">
+<img src="resources/images/0085.png" class="dark_img" alt=""></div>
+<p>The picture shows the 3 by 2 grid 6 times. Each copy has one size of rectangle outlined in its top left corner. The number below each copy says in how many positions a rectangle of that size fits in the grid.</p>
+<table border="1">
+<tr><th>Size of rectangle (cells wide by cells high)</th><th>Number of positions</th></tr>
+<tr><td>1 by 1</td><td>6</td></tr>
+<tr><td>2 by 1</td><td>4</td></tr>
+<tr><td>3 by 1</td><td>2</td></tr>
+<tr><td>1 by 2</td><td>3</td></tr>
+<tr><td>2 by 2</td><td>2</td></tr>
+<tr><td>3 by 2</td><td>1</td></tr>
+</table>
+<p>The total is $6 + 4 + 2 + 3 + 2 + 1 = 18$.</p>
+
+<p><b>What to find</b></p>
+<p>The size of the grid is free. The width can be any whole number of cells, and so can the height.</p>
+<p>No rectangular grid contains exactly 2,000,000 (two million) rectangles.</p>
+<ol>
+<li>Find the grid whose number of rectangles is nearest to 2,000,000. Nearest means that the difference between the number of rectangles and 2,000,000 is as small as possible. The number of rectangles may be below 2,000,000 or above it.</li>
+<li>Multiply the width of that grid by its height. This is the area of the grid. That number is the answer.</li>
+</ol>
+<p>A grid and the same grid turned on its side are one grid. For example, a 3 by 2 grid and a 2 by 3 grid contain the same number of rectangles and have the same area.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Rectangular grid</b>: a rectangle divided into rows and columns of equal square cells.</li>
+<li><b>3 by 2</b>: 3 cells wide and 2 cells high.</li>
+<li><b>Area</b>: the number of cells in the grid. It is the width multiplied by the height. A 3 by 2 grid has area 6.</li>
+<li><b>Nearest solution</b>: the original's name for the grid whose number of rectangles is nearest to two million.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=85">Project Euler problem 85</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: a 3 by 2 grid contains 18 rectangles.
+2. No grid contains exactly two million rectangles. Look for the closest count, which may be a little under or a little over.
+3. A rectangle is fixed by choosing its left and right edges and its top and bottom edges. How many ways are there to choose the left and right edges in a grid that is 3 wide?

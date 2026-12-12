@@ -1,0 +1,57 @@
+Problem 43: Sub-string Divisibility
+
+<p><b>The setup</b></p>
+<p>This problem is about numbers written with 10 digits, where each of the digits 0, 1, 2, 3, 4, 5, 6, 7, 8 and 9 is used exactly once. The digits can be in any order. The original problem calls such a number a "0 to 9 pandigital number".</p>
+<p><b>Naming the digits</b></p>
+<p>Number the digits of such a number from left to right. $d_1$ is the 1st digit, $d_2$ is the 2nd digit, and so on up to $d_{10}$, the 10th and last digit.</p>
+<p><b>Three digits read as one number</b></p>
+<p>$d_2d_3d_4$ means: take the 2nd, 3rd and 4th digits, keep them in that order, and read them as one 3-digit number. It is not a multiplication. If the group begins with 0, read it as a number in the usual way: 063 is the number 63.</p>
+<p><b>The property</b></p>
+<p>A 0 to 9 pandigital number has the "sub-string divisibility property" when all 7 of these rules are true:</p>
+<ol>
+<li>$d_2d_3d_4$ is divisible by 2</li>
+<li>$d_3d_4d_5$ is divisible by 3</li>
+<li>$d_4d_5d_6$ is divisible by 5</li>
+<li>$d_5d_6d_7$ is divisible by 7</li>
+<li>$d_6d_7d_8$ is divisible by 11</li>
+<li>$d_7d_8d_9$ is divisible by 13</li>
+<li>$d_8d_9d_{10}$ is divisible by 17</li>
+</ol>
+<p>The 7 groups and the 7 divisors are fixed. Only the number itself varies.</p>
+
+<p><b>Example</b></p>
+<p>The number 1406357289 uses each of the digits 0 to 9 exactly once. Its digits are $d_1 = 1$, $d_2 = 4$, $d_3 = 0$, $d_4 = 6$, $d_5 = 3$, $d_6 = 5$, $d_7 = 7$, $d_8 = 2$, $d_9 = 8$, $d_{10} = 9$. Checking each rule:</p>
+<ol>
+<li>$d_2d_3d_4=406$ is divisible by 2, because $406 = 2 \times 203$.</li>
+<li>$d_3d_4d_5=063$ is divisible by 3, because $63 = 3 \times 21$.</li>
+<li>$d_4d_5d_6=635$ is divisible by 5, because $635 = 5 \times 127$.</li>
+<li>$d_5d_6d_7=357$ is divisible by 7, because $357 = 7 \times 51$.</li>
+<li>$d_6d_7d_8=572$ is divisible by 11, because $572 = 11 \times 52$.</li>
+<li>$d_7d_8d_9=728$ is divisible by 13, because $728 = 13 \times 56$.</li>
+<li>$d_8d_9d_{10}=289$ is divisible by 17, because $289 = 17 \times 17$.</li>
+</ol>
+<p>All 7 rules are true, so 1406357289 has the property.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find every 0 to 9 pandigital number for which all 7 rules are true. The example, 1406357289, is one of them.</li>
+<li>Add all of those numbers together. That total is the answer.</li>
+</ol>
+<p>The original problem does not say whether the 1st digit, $d_1$, is allowed to be 0. The answer is the same either way.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Digit</b>: one of the single symbols 0 to 9 used to write a number.</li>
+<li><b>0 to 9 pandigital</b>: made up of each of the digits 0 to 9 exactly once, in some order.</li>
+<li><b>Divisible by</b>: can be divided with no remainder. 406 is divisible by 2. In Python, <code>406 % 2</code> gives 0.</li>
+<li>$d_1, d_2, \dots, d_{10}$: the digits of the number, counted from the left. The small lowered number is a position, not a multiplication.</li>
+<li>$d_2d_3d_4$: the 3-digit number made from the 2nd, 3rd and 4th digits, in that order.</li>
+<li><b>Sub-string</b>: a run of neighboring characters taken from a longer string. 406 is a sub-string of 1406357289.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=43">Project Euler problem 43</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check that your test accepts 1406357289.
+2. There are 3628800 arrangements of the digits 0 to 9. A program can test them all, though it takes a little while.
+3. To be faster: many arrangements fail at the very first rule. Could you build the number a few digits at a time and give up on a start as soon as it breaks a rule?

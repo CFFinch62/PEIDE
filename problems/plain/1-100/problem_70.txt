@@ -1,0 +1,61 @@
+Problem 70: Totient Permutation
+
+<p><b>The setup</b></p>
+<p>This problem uses Euler's totient function, written $\phi(n)$, and asks when $\phi(n)$ has the same digits as $n$. Here $n$ is a positive whole number.</p>
+
+<p><b>Relatively prime</b></p>
+<p>Two whole numbers are relatively prime when no whole number larger than 1 divides both of them evenly. In other words, their greatest common divisor is 1. The number 1 is relatively prime to every positive number.</p>
+
+<p><b>The totient function $\phi(n)$</b></p>
+<p>To find $\phi(n)$:</p>
+<ol>
+<li>List the whole numbers from 1 to $n$ (both 1 and $n$ are included).</li>
+<li>Keep only the numbers that are relatively prime to $n$.</li>
+<li>Count the numbers you kept. That count is $\phi(n)$.</li>
+</ol>
+<p>For example, take $n = 9$. Of the numbers from 1 to 9, the ones that are relatively prime to 9 are 1, 2, 4, 5, 7 and 8. There are 6 of them, so $\phi(9)=6$.</p>
+<p>Because 1 is relatively prime to every positive number, $\phi(1)=1$.</p>
+
+<p><b>What "is a permutation of" means</b></p>
+<p>One number is a permutation of another when it is made of exactly the same digits in a different order. Every digit must appear the same number of times in both numbers.</p>
+
+<p><b>The ratio $n/\phi(n)$</b></p>
+<p>The ratio is $n$ divided by $\phi(n)$. The result does not have to be a whole number.</p>
+
+<p><b>Example</b></p>
+<p>$\phi(87109)=79180$.</p>
+<ul>
+<li>The digits of $87109$ are 8, 7, 1, 0, 9.</li>
+<li>The digits of $79180$ are 7, 9, 1, 8, 0.</li>
+<li>Both numbers use the digits 0, 1, 7, 8, 9 once each. So $79180$ is a permutation of $87109$.</li>
+</ul>
+<p>For this $n$, the ratio $n/\phi(n)$ is $87109 / 79180$, which is about 1.1001.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Go through every whole number $n$ from 2 to 9,999,999 (both 2 and 9,999,999 are included). The original writes this range as $1 \lt n \lt 10^7$.</li>
+<li>Keep only the values of $n$ for which $\phi(n)$ is a permutation of $n$.</li>
+<li>For each $n$ you kept, work out the ratio $n/\phi(n)$.</li>
+<li>Find the $n$ whose ratio is the smallest. That $n$ is the answer. The answer is $n$ itself, not $\phi(n)$ and not the ratio.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$\phi$: the Greek letter phi. $\phi(n)$ is read "phi of $n$". The original says it is "sometimes called the phi function".</li>
+<li><b>Euler's totient function</b>: the name of the function $\phi(n)$ defined above. Euler is the mathematician it is named after.</li>
+<li><b>Relatively prime</b>: sharing no common factor larger than 1. In Python, <code>math.gcd(8, 9)</code> gives 1, so 8 and 9 are relatively prime. <code>math.gcd(6, 9)</code> gives 3, so 6 and 9 are not.</li>
+<li><b>Greatest common divisor</b>: the largest whole number that divides both of two numbers evenly.</li>
+<li><b>Permutation</b>: a rearrangement. Here it means a rearrangement of the digits of a number.</li>
+<li><b>Ratio</b>: one number divided by another.</li>
+<li>$n/\phi(n)$: $n$ divided by $\phi(n)$.</li>
+<li>$10^7$: 1 followed by 7 zeros, which is 10,000,000 (ten million).</li>
+<li>$1 \lt n \lt 10^7$: $n$ is larger than 1 and smaller than $10^7$. Neither end is included.</li>
+<li><b>Minimum</b>: the smallest value. The original says the ratio "produces a minimum".</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=70">Project Euler problem 70</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the example: phi(87109) = 79180.
+2. n/phi(n) is small when phi(n) is close to n. What kinds of numbers have phi(n) close to n?
+3. For a prime p, phi(p) = p - 1. Can p - 1 ever use exactly the same digits as p? If not, what is the next best kind of number?

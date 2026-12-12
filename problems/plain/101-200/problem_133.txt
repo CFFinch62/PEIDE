@@ -1,0 +1,54 @@
+Problem 133: Repunit Nonfactors
+
+<p><b>The setup</b></p>
+<p>This problem defines a kind of number called a repunit, written $R(k)$. It asks which primes can never divide a repunit whose length is a power of 10.</p>
+<p><b>Repunits and $R(k)$</b></p>
+<p>A repunit is a whole number whose digits are all 1. The repunit with $k$ digits is written $R(k)$. The number $k$ is called the length of the repunit. So $R(1) = 1$, $R(2) = 11$, $R(3) = 111$ and $R(6) = 111111$.</p>
+<p><b>Repunits whose length is a power of 10</b></p>
+<p>This problem only uses the repunits $R(10)$, $R(100)$, $R(1000)$, $R(10000)$, and so on. Their lengths are 10, 100, 1000, 10000, and so on. Together they are written $R(10^n)$.</p>
+<ul>
+<li>$n$ is not given. It can be any positive whole number: 1, 2, 3, 4, and so on, with no upper limit.</li>
+<li>$10^n$ is the length of the repunit. $R(10^n)$ is the repunit with $10^n$ digits.</li>
+</ul>
+<p><b>Primes that can be a factor, and primes that never are</b></p>
+<p>Take a prime $p$. Every prime falls into exactly one of two groups:</p>
+<ul>
+<li>$p$ <b>can be a factor</b> of $R(10^n)$: there is at least one $n$ for which $R(10^n)$ is divisible by $p$.</li>
+<li>$p$ <b>will never be a factor</b> of $R(10^n)$: there is no $n$ at all for which $R(10^n)$ is divisible by $p$.</li>
+</ul>
+
+<p><b>Example</b></p>
+<ul>
+<li>The prime 17 can be a factor. $R(10)$, $R(100)$ and $R(1000)$ are not divisible by 17, but $R(10000)$ is divisible by 17. One value of $n$ that works is enough. Here it is $n = 4$, because $10^4 = 10000$.</li>
+<li>The prime 19 will never be a factor. No value of $n$ makes $R(10^n)$ divisible by 19.</li>
+</ul>
+
+<p><b>A known result you can test against</b></p>
+<p>There are 25 primes below 100. Only four of them can be a factor of $R(10^n)$: 11, 17, 41 and 73.</p>
+<p>The other 21 primes below 100 will never be a factor. They are 2, 3, 5, 7, 13, 19, 23, 29, 31, 37, 43, 47, 53, 59, 61, 67, 71, 79, 83, 89 and 97. The primes 2, 3 and 5 are part of this group. The total of these 21 primes is 918.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Look at every prime below one-hundred thousand. That is every prime less than 100000.</li>
+<li>For each one, decide whether it will never be a factor of $R(10^n)$, as defined above.</li>
+<li>Add up all the primes that will never be a factor. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Repunit</b>: a whole number written with the digit 1 only, such as 1, 11 or 111.</li>
+<li>$R(k)$: the repunit with $k$ digits. $k$ is its length.</li>
+<li><b>Divisible</b>: "$x$ is divisible by $y$" means $x$ divided by $y$ leaves remainder 0. It is the same as "$x$ can be divided evenly by $y$" and "$y$ divides $x$". In Python, <code>x % y == 0</code> is true.</li>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Factor</b>: "$p$ is a factor of $x$" means $x$ is divisible by $p$.</li>
+<li>$10^n$: a 1 followed by $n$ zeros. $10^1 = 10$, $10^2 = 100$, $10^3 = 1000$.</li>
+<li>$R(10^n)$: the repunit with $10^n$ digits. $R(10^1) = R(10) = 1111111111$.</li>
+<li><b>Nonfactor</b>: the word in the original problem's title. It means a prime that will never be a factor of $R(10^n)$.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=133">Project Euler problem 133</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

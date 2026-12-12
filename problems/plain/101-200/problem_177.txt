@@ -1,0 +1,70 @@
+Problem 177: Integer Angled Quadrilaterals
+
+<p><b>The setup</b></p>
+<p>This problem is about four-sided shapes and the angles inside them.</p>
+
+<p><b>The quadrilateral and its eight corner angles</b></p>
+<p>A quadrilateral is a flat shape with 4 straight sides and 4 corners. Name the corners $A$, $B$, $C$ and $D$, in order around the shape. The sides are $AB$, $BC$, $CD$ and $DA$.</p>
+<p>The quadrilateral must be convex. That means no corner is pushed inward. Every inside angle at a corner is less than 180 degrees.</p>
+<p>A diagonal is a straight line between two corners that are not next to each other. The quadrilateral has 2 diagonals: $AC$ and $BD$. In a convex quadrilateral both diagonals lie inside the shape and cross each other.</p>
+<p>At each corner, one diagonal ends. It splits the angle at that corner into two smaller angles: one between the diagonal and the first side at that corner, and one between the diagonal and the second side. With 4 corners, this gives 8 angles. The original problem calls them the eight corner angles.</p>
+<p class="center"><img src="resources/images/0177_quad.gif" class="dark_img" alt=""></p>
+<p>The image shows a convex quadrilateral. Corner $A$ is at the bottom left, $B$ at the bottom right, $C$ at the right, and $D$ at the top. Both diagonals are drawn. $AC$ runs from the bottom left to the right. $BD$ runs from the bottom right to the top. They cross inside the shape.</p>
+<p>An angle is named with three letters. The middle letter is the corner where the angle sits. The other two letters are the corners that its two arms point to. So $CAD$ is the angle at $A$ between the diagonal $AC$ and the side $AD$. The same angle can also be written $DAC$. The order of the two outer letters does not matter.</p>
+<p>The eight corner angles are:</p>
+<ul>
+<li>at corner $A$: $CAD$ and $CAB$</li>
+<li>at corner $B$: $ABD$ and $CBD$</li>
+<li>at corner $C$: $BCA$ and $DCA$</li>
+<li>at corner $D$: $CDB$ and $ADB$</li>
+</ul>
+
+<p><b>What an integer angled quadrilateral is</b></p>
+<p>Measure all eight corner angles in degrees. If every one of the eight is a whole number of degrees, the quadrilateral is called an <b>integer angled quadrilateral</b>.</p>
+
+<p><b>What non-similar means</b></p>
+<p>Two quadrilaterals are similar when they have the same shape. One can be turned into the other by making it larger or smaller, moving it, rotating it, or flipping it over into its mirror image. Giving the letters $A$, $B$, $C$, $D$ to the corners in a different way also does not make a new shape.</p>
+<p>Two quadrilaterals are non-similar when they do not have the same shape. The problem counts shapes. All quadrilaterals that are similar to each other count as 1.</p>
+
+<p><b>Example</b></p>
+<p>A square is an integer angled quadrilateral. Each of its eight corner angles is $45^\circ$.</p>
+<p>Another integer angled quadrilateral has these eight corner angles:</p>
+<ul>
+<li>at corner $A$: $DAC = 20^\circ$ and $BAC = 60^\circ$</li>
+<li>at corner $B$: $ABD = 50^\circ$ and $CBD = 30^\circ$</li>
+<li>at corner $C$: $BCA = 40^\circ$ and $DCA = 30^\circ$</li>
+<li>at corner $D$: $CDB = 80^\circ$ and $ADB = 50^\circ$</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every convex quadrilateral whose eight corner angles are all whole numbers of degrees.</li>
+<li>Treat quadrilaterals that are similar to each other as one and the same.</li>
+<li>Count the different shapes. That count is the answer.</li>
+</ol>
+
+<p><b>Note from the original problem</b></p>
+<p>In your calculations you may assume that a calculated angle is a whole number if it is within a tolerance of $10^{-9}$ of a whole number value. Here $10^{-9}$ is 0.000000001 degrees.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Quadrilateral</b>: a flat shape with 4 straight sides and 4 corners.</li>
+<li><b>Vertex</b>: a corner of the shape. The original problem says "at each vertex".</li>
+<li><b>Convex</b>: with no corner pushed inward. Every inside angle at a corner is less than 180 degrees.</li>
+<li><b>Diagonal</b>: a straight line joining two corners that are not next to each other.</li>
+<li>$ABCD$: the quadrilateral with corners $A$, $B$, $C$, $D$ in that order around the shape.</li>
+<li>$AC$: the straight line from corner $A$ to corner $C$.</li>
+<li>$CAD$: the angle at corner $A$ between the lines $AC$ and $AD$. The middle letter names the corner.</li>
+<li>$45^\circ$: 45 degrees. A full turn is 360 degrees. A square corner is 90 degrees.</li>
+<li><b>Integer</b>, <b>integral</b>: a whole number, being a whole number.</li>
+<li><b>Similar</b>: having the same shape, possibly at a different size, in a different position, rotated or mirrored.</li>
+<li><b>Tolerance</b>: the largest difference that is still accepted. Computed angles come out with tiny rounding errors, so the note allows a computed value such as 29.9999999999 to be taken as 30.</li>
+<li>$10^{-9}$: 1 divided by 1000000000, which is 0.000000001. In Python, <code>1e-9</code>.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=177">Project Euler problem 177</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

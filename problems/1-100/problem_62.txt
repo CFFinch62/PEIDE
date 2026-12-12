@@ -4,21 +4,6 @@ Problem 62: Cubic Permutations
 <p>Find the smallest cube for which exactly five permutations of its digits are cube.</p>
 
 Hint:
-1. We need to find the smallest cube that has exactly five permutations that are also cubes
-2. Strategy:
-   - Generate cubes in order
-   - For each cube, find all its digit permutations
-   - Check which permutations are also perfect cubes
-3. Implementation:
-   - Generate cubes by cubing consecutive integers
-   - Sort digits of each cube to create a signature
-   - Group cubes by their digit signatures
-4. Optimization:
-   - Use a dictionary to group cubes by sorted digits
-   - Only store the smallest cube for each permutation group
-   - Stop when a group with exactly five cubes is found
-5. Key points:
-   - Need to handle large numbers
-   - All permutations must be perfect cubes
-   - Want exactly five permutations
-   - Need the smallest such cube
+1. Check on the example: 41063625, 56623104 and 66430125 are cubes that use the same digits.
+2. Exactly five means five cubes in the group, counting the cube itself. A group with six does not qualify.
+3. Trying every rearrangement of a cube's digits is far too slow. Is there something that is the same for all numbers made from the same digits?

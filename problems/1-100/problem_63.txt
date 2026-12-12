@@ -4,20 +4,6 @@ Problem 63: Powerful Digit Counts
 <p>How many $n$-digit positive integers exist which are also an $n$th power?</p>
 
 Hint:
-1. We need to count numbers that have the same number of digits as their power
-2. Strategy:
-   - For each base (1-9), find powers that have the correct number of digits
-   - Count all such numbers
-3. Implementation:
-   - For each base number:
-     - Calculate powers until the digit count exceeds the power
-     - Count cases where digit count equals power
-4. Optimization:
-   - Only need to check bases 1-9 (10^n always has n+1 digits)
-   - Can use logarithms to find digit counts
-   - Stop when digit count exceeds power
-5. Key points:
-   - Need to handle large numbers
-   - Number of digits must equal the power
-   - Consider the relationship between base size and digit count
-   - Base 10 and higher can't work (too many digits)
+1. Check on the examples: 7^5 = 16807 has 5 digits, and 8^9 = 134217728 has 9 digits.
+2. 10^n always has n + 1 digits. What does that say about which numbers can be raised to the power?
+3. For one base, watch how the digit count compares with n as n grows. Once the digit count falls behind n, can it catch up again?

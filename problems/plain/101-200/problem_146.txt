@@ -1,0 +1,50 @@
+Problem 146: Investigating a Prime Pattern 
+
+<p><b>The setup</b></p>
+<p>Take a positive whole number $n$. Multiply it by itself to get $n^2$. Then make these 6 numbers:</p>
+<ol>
+<li>$n^2 + 1$</li>
+<li>$n^2 + 3$</li>
+<li>$n^2 + 7$</li>
+<li>$n^2 + 9$</li>
+<li>$n^2 + 13$</li>
+<li>$n^2 + 27$</li>
+</ol>
+<p>The number $n$ fits the pattern when the 6 numbers are <b>consecutive primes</b>. That needs both of these rules to be true:</p>
+<ul>
+<li>Each of the 6 numbers is a prime.</li>
+<li>No other prime lies between them. Every whole number from $n^2 + 1$ to $n^2 + 27$ that is not one of the 6 numbers must not be a prime.</li>
+</ul>
+
+<p><b>Example</b></p>
+<p>Take $n = 10$. Then $n^2 = 100$, and the 6 numbers are 101, 103, 107, 109, 113 and 127.</p>
+<ul>
+<li>All 6 are primes.</li>
+<li>The primes from 101 to 127 are 101, 103, 107, 109, 113 and 127. There are no others in between.</li>
+</ul>
+<p>So $n = 10$ fits the pattern. It is the smallest positive whole number that does.</p>
+<p>Now take $n = 2$. Then $n^2 = 4$, and the 6 numbers are 5, 7, 11, 13, 17 and 31. All 6 are primes. But 19, 23 and 29 are primes too, and they lie between 17 and 31. So the 6 numbers are not consecutive primes, and $n = 2$ does not fit the pattern.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>Find every $n$ below one-million (from 1 to 999,999) that fits the pattern. Adding up those values of $n$ gives $1242490$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Find every whole number $n$ from 1 to 149,999,999 that fits the pattern. This is every positive whole number below $150$ million. The number 150,000,000 itself is not included.</li>
+<li>Add up those values of $n$. Add the values of $n$, not the primes. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Consecutive primes</b>: primes that follow one another in the list of all primes, with no prime skipped. 7, 11 and 13 are consecutive primes. 7 and 13 are not, because 11 lies between them.</li>
+<li>$n^2$: $n$ multiplied by itself. $10^2 = 10 \times 10 = 100$. In Python, <code>n**2</code>.</li>
+<li><b>Below</b>: less than. "Below one-million" means 999,999 or less.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=146">Project Euler problem 146</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

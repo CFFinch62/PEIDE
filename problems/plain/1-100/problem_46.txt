@@ -1,0 +1,52 @@
+Problem 46: Goldbach's Other Conjecture
+
+<p><b>The setup</b></p>
+<p>Christian Goldbach proposed this claim:</p>
+<p>Every odd composite number can be written as the sum of a prime and twice a square.</p>
+<p>The terms in the claim mean the following.</p>
+<ul>
+<li>An <b>odd composite number</b> is an odd whole number larger than 1 that is not prime. The first few are 9, 15, 21, 25, 27, 33, 35 and 39.</li>
+<li>A <b>square</b> is a whole number multiplied by itself. The whole number is 1 or larger. The squares are $1^2 = 1$, $2^2 = 4$, $3^2 = 9$, $4^2 = 16$, and so on.</li>
+<li><b>Twice a square</b> is 2 times a square: 2, 8, 18, 32, and so on.</li>
+</ul>
+<p>An odd composite number "can be written as the sum of a prime and twice a square" when at least one prime and at least one square exist that make this true:</p>
+<p class="center">number = prime + 2 &times; square</p>
+<p>The prime and the square are not given. Any prime and any square may be used. One way of writing the number is enough.</p>
+<p>Goldbach's claim is false. Some odd composite numbers cannot be written this way, whatever prime and square are tried.</p>
+
+<p><b>Example</b></p>
+<p>The original problem shows the first six odd composite numbers written this way:</p>
+$$\begin{align}
+9 = 7 + 2 \times 1^2\\
+15 = 7 + 2 \times 2^2\\
+21 = 3 + 2 \times 3^2\\
+25 = 7 + 2 \times 3^2\\
+27 = 19 + 2 \times 2^2\\
+33 = 31 + 2 \times 1^2
+\end{align}$$
+<p>Reading the fourth line step by step: $3^2 = 9$. Twice 9 is 18. The prime is 7. $7 + 18 = 25$.</p>
+<p>Some numbers can be written in more than one way. For example, 15 is $7 + 2 \times 2^2$ and it is also $13 + 2 \times 1^2$. This makes no difference. A number passes if it can be written in at least one way.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Look at the odd composite numbers: 9, 15, 21, 25, 27, 33, and so on.</li>
+<li>For each one, decide whether it can be written as a prime plus twice a square.</li>
+<li>Find the smallest odd composite number that cannot be written this way. That number is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Composite</b>: a whole number larger than 1 that is not prime. 9 is composite because $9 = 3 \times 3$. The number 1 is neither prime nor composite.</li>
+<li><b>Odd</b>: not divisible by 2. In Python, <code>n % 2</code> gives 1 for an odd number.</li>
+<li>$3^2$: 3 squared, which is $3 \times 3 = 9$. In Python, <code>3 ** 2</code>.</li>
+<li><b>Twice</b>: 2 times.</li>
+<li><b>Conjecture</b>: a claim that someone believes is true but has not proved. The title calls this claim Goldbach's other conjecture.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=46">Project Euler problem 46</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the examples: 9 = 7 + 2 x 1^2 and 33 = 31 + 2 x 1^2.
+2. For one odd composite number there are only a few squares small enough to try. What has to be true of the part that is left over?
+3. The answer is the first odd composite number for which every attempt fails.

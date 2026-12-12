@@ -4,6 +4,6 @@ Problem 7: 10 001st Prime
 <p>What is the $10\,001$st prime number?</p>
 
 Hint:
-1. Generate prime numbers in sequence
-2. Count them until you reach the 10,001st one
-3. Consider using the Sieve of Eratosthenes or trial division
+1. Check on the small case: the 6th prime should be 13.
+2. How can you decide whether one number is prime? Which possible divisors do you really need to try?
+3. You do not know in advance how large the answer is, so plan a method that can keep going until the count is reached.

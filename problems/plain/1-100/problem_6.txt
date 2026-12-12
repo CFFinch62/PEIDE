@@ -1,0 +1,42 @@
+Problem 6: Sum Square Difference
+
+<p><b>The setup</b></p>
+<p>The "first ten natural numbers" are the whole numbers 1, 2, 3, and so on up to 10. The "first one hundred natural numbers" are the whole numbers 1 up to 100.</p>
+<p>The problem does two different calculations on the same list of numbers:</p>
+<ul>
+<li><b>Sum of the squares</b>: square each number first. Then add up all the squares.</li>
+<li><b>Square of the sum</b>: add up all the numbers first. Then square that one total.</li>
+</ul>
+<p>The two results are different numbers. The "difference" the problem asks for is the square of the sum minus the sum of the squares.</p>
+
+<p><b>Example</b></p>
+<p>Use the numbers 1 to 10.</p>
+<ol>
+<li>Sum of the squares: $1^2 + 2^2 + ... + 10^2 = 385.$ Written out, that is $1 + 4 + 9 + 16 + 25 + 36 + 49 + 64 + 81 + 100 = 385$.</li>
+<li>Square of the sum: $(1 + 2 + ... + 10)^2 = 55^2 = 3025.$ The numbers 1 to 10 add up to 55, and $55 \times 55 = 3025$.</li>
+<li>Difference: $3025 - 385 = 2640$.</li>
+</ol>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Use the whole numbers from 1 to 100 (both 1 and 100 are included).</li>
+<li>Work out the sum of the squares of these numbers.</li>
+<li>Work out the square of the sum of these numbers.</li>
+<li>Subtract the result of step 2 from the result of step 3. That number is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Natural numbers</b>: the positive whole numbers 1, 2, 3, and so on.</li>
+<li><b>Square</b>: a number multiplied by itself. The square of 7 is $7 \times 7 = 49$. It is written $7^2$. In Python, <code>7 ** 2</code> gives 49.</li>
+<li><b>Sum</b>: the result of adding numbers together.</li>
+<li><b>Difference</b>: the result of subtracting one number from another.</li>
+<li>$...$ inside a formula: the pattern continues through all the numbers in between. $1 + 2 + ... + 10$ means $1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10$.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=6">Project Euler problem 6</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: for 1 to 10 the two values are 385 and 3025.
+2. Be careful which is which. "Sum of the squares": square each number, then add. "Square of the sum": add the numbers, then square the total.
+3. One hundred numbers is a small amount of work. A direct calculation is enough.

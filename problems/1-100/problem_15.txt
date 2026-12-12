@@ -6,7 +6,6 @@ Problem 15: Lattice Paths
 <p>How many such routes are there through a $20 \times 20$ grid?</p>
 
 Hint:
-1. This is a combinatorics problem
-2. For an n×n grid, the number of paths is the central binomial coefficient C(2n, n)
-3. Consider using dynamic programming or mathematical formula
-4. Be careful with large numbers and integer overflow
+1. Count the routes for a 1 x 1 grid and for a 3 x 3 grid by hand, to go with the 6 routes given for 2 x 2.
+2. Every route is made of the same number of moves right and moves down. Only their order differs.
+3. The number of routes to any crossing point depends on the number of routes to the points you could have come from.

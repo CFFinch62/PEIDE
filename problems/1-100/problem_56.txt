@@ -4,20 +4,6 @@ Problem 56: Powerful Digit Sum
 <p>Considering natural numbers of the form, $a^b$, where $a, b \lt 100$, what is the maximum digital sum?</p>
 
 Hint:
-1. We need to find the largest sum of digits for numbers of the form a^b where a,b < 100
-2. Strategy:
-   - Generate all numbers a^b where a,b < 100
-   - Calculate the sum of digits for each number
-   - Keep track of the maximum sum found
-3. Implementation:
-   - Use arbitrary-precision arithmetic for large numbers
-   - Convert numbers to strings to sum digits
-   - Try all combinations of a and b
-4. Optimization:
-   - Skip a=1 and b=1 as they give trivial results
-   - Consider that larger values of a and b tend to give larger sums
-   - Use efficient methods for digit sum calculation
-5. Key points:
-   - Need to handle very large numbers
-   - Consider all valid combinations of a and b
-   - Look for patterns that might give large digit sums
+1. There are fewer than 10000 pairs of a and b. Every one can be tried.
+2. The answer is the largest digit sum, not the values of a and b.
+3. Python whole numbers have no size limit, so each power can be calculated exactly.

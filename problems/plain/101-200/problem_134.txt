@@ -1,0 +1,49 @@
+Problem 134: Prime Pair Connection
+
+<p><b>The setup</b></p>
+<p>This problem uses pairs of consecutive primes. Two primes are consecutive when one comes directly after the other in the list of primes, with no prime between them. The smaller prime of the pair is called $p_1$ and the larger is called $p_2$. So $p_2$ is the next prime after $p_1$.</p>
+<p>The list of primes starts 2, 3, 5, 7, 11, 13. So (5, 7), (7, 11) and (11, 13) are pairs of consecutive primes. A prime can be $p_2$ in one pair and $p_1$ in the next pair.</p>
+<p>For one pair, look for a positive whole number $n$ that passes both of these tests:</p>
+<ol>
+<li>The last digits of $n$ are the digits of $p_1$. If $p_1$ has 1 digit, the last digit of $n$ is $p_1$. If $p_1$ has 2 digits, the last 2 digits of $n$ are $p_1$. The same goes for longer primes.</li>
+<li>$n$ is divisible by $p_2$.</li>
+</ol>
+<p>$n$ is not given. Many values of $n$ pass both tests. The smallest one is called $S$. Each pair has its own $S$.</p>
+<p>The original problem states this fact: such values of $n$ exist for every pair of consecutive primes except the pair $p_1 = 3$, $p_2 = 5$.</p>
+
+<p><b>Example</b></p>
+<p>Take $p_1 = 19$ and $p_2 = 23$. These are consecutive primes.</p>
+<ul>
+<li>The numbers whose last digits are 19 are 19, 119, 219, 319, and so on.</li>
+<li>The first of them that is divisible by 23 is 1219, because $1219 = 23 \times 53$.</li>
+</ul>
+<p>So for this pair, $S = 1219$.</p>
+<p>A second example, with a 1-digit prime: take $p_1 = 5$ and $p_2 = 7$. The numbers whose last digit is 5 are 5, 15, 25, 35, and so on. The first of them that is divisible by 7 is 35. So for this pair, $S = 35$.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take every prime $p_1$ from 5 to 1000000. The prime 5 is included. The number 1000000 is not a prime, so the largest $p_1$ is 999983.</li>
+<li>For each $p_1$, let $p_2$ be the next prime after it. The limit of 1000000 applies to $p_1$ only. For $p_1 = 999983$, the next prime is $p_2 = 1000003$, and this pair is included.</li>
+<li>For each pair, find $S$. That is the smallest positive whole number whose last digits are $p_1$ and which is divisible by $p_2$.</li>
+<li>Add up the $S$ values of all the pairs. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Consecutive primes</b>: two primes with no other prime between them, such as 19 and 23.</li>
+<li>$p_1$, $p_2$: the smaller and the larger prime of a pair. The small lowered 1 and 2 are labels, not multiplications. Here $p_1$ does not mean "the first prime".</li>
+<li>$p_2 \gt p_1$: $p_2$ is larger than $p_1$.</li>
+<li><b>Divisible</b>: "$x$ is divisible by $y$" means $x$ divided by $y$ leaves remainder 0. In Python, <code>x % y == 0</code> is true.</li>
+<li>"The last digits are formed by $p_1$": the original problem's words for test 1. Written out in ordinary base-10 digits, $n$ ends with the digits of $p_1$.</li>
+<li>$S$: for one pair, the smallest $n$ that passes both tests.</li>
+<li>$\sum S$: "add up the $S$ values", one for each pair.</li>
+<li>$5 \le p_1 \le 1000000$: $p_1$ is at least 5 and at most 1000000.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=134">Project Euler problem 134</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

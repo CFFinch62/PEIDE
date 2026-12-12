@@ -7,7 +7,6 @@ Problem 23: Non-Abundant Sums
 <p>Find the sum of all the positive integers which cannot be written as the sum of two abundant numbers.</p>
 
 Hint:
-1. Find all abundant numbers up to 28123
-2. Create a set of numbers that can be written as the sum of two abundant numbers
-3. Find all numbers not in this set
-4. Sum these numbers
+1. Check your abundant test: 12 is the smallest abundant number, because 1 + 2 + 3 + 4 + 6 = 16.
+2. The problem tells you that every number above 28123 can be written as the sum of two abundant numbers. So where can your search stop?
+3. It is easier to mark every number that IS a sum of two abundant numbers than to test each number separately.

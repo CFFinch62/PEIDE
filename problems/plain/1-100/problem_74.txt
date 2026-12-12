@@ -1,0 +1,75 @@
+Problem 74: Digit Factorial Chains
+
+<p><b>The setup</b></p>
+<p>This problem builds chains of numbers. Each chain starts from a number you choose, and every later number is worked out from the one before it by one fixed rule.</p>
+
+<p><b>The rule: add the factorials of the digits</b></p>
+<p>To get from one number to the next:</p>
+<ol>
+<li>Write down the digits of the number.</li>
+<li>Replace each digit by its factorial. The factorial of a digit is written with an exclamation mark, for example $5!$. The factorials of the digits 0 to 9 are 1, 1, 2, 6, 24, 120, 720, 5040, 40320 and 362880. The factorial of 0 is 1.</li>
+<li>Add those factorials together. The total is the next number.</li>
+</ol>
+<p>For example, the number $145$ gives</p>
+$$1! + 4! + 5! = 1 + 24 + 120 = 145.$$
+<p>So the rule turns 145 into 145 again.</p>
+
+<p><b>Chains and loops</b></p>
+<p>A chain is the list of numbers you get by starting from one number and applying the rule again and again. Each number in the chain is called a term. The starting number is the 1st term. The arrow $\to$ means "the rule turns this number into the next one".</p>
+<p>A loop is a chain that comes back to a number it has already visited and then goes round the same numbers forever. Exactly three loops with more than one number exist:</p>
+$$\begin{align}
+&amp;169 \to 363601 \to 1454 \to 169\\
+&amp;871 \to 45361 \to 871\\
+&amp;872 \to 45362 \to 872
+\end{align}$$
+<p>The first loop holds 3 different numbers. The other two hold 2 different numbers each. A number can also lead straight back to itself, as 145 does.</p>
+<p>The original states this as a fact: every starting number eventually gets stuck in a loop.</p>
+
+<p><b>Counting the non-repeating terms</b></p>
+<p>Follow a chain from its starting number. Stop as soon as the rule produces a number that is already in the chain. The numbers you listed before stopping are the non-repeating terms. All of them are different. The starting number is counted. The repeated number is not counted a second time.</p>
+
+<p><b>Example</b></p>
+<p>The original gives three chains. The number in brackets at the end is the first repeat. It is not counted.</p>
+$$\begin{align}
+&amp;69 \to 363600 \to 1454 \to 169 \to 363601 (\to 1454)\\
+&amp;78 \to 45360 \to 871 \to 45361 (\to 871)\\
+&amp;540 \to 145 (\to 145)
+\end{align}$$
+<p>The first chain, step by step:</p>
+<ol>
+<li>Start: $69$.</li>
+<li>$6! + 9! = 720 + 362880 = 363600$.</li>
+<li>$3! + 6! + 3! + 6! + 0! + 0! = 6 + 720 + 6 + 720 + 1 + 1 = 1454$.</li>
+<li>$1! + 4! + 5! + 4! = 1 + 24 + 120 + 24 = 169$.</li>
+<li>$1! + 6! + 9! = 1 + 720 + 362880 = 363601$.</li>
+<li>$3! + 6! + 3! + 6! + 0! + 1! = 6 + 720 + 6 + 720 + 1 + 1 = 1454$. This number is already in the chain, so stop.</li>
+</ol>
+<p>The non-repeating terms are $69$, $363600$, $1454$, $169$ and $363601$. So starting with $69$ gives a chain of 5 non-repeating terms.</p>
+<p>In the same way, starting with $78$ gives 4 non-repeating terms ($78$, $45360$, $871$, $45361$). Starting with $540$ gives 2 non-repeating terms ($540$, $145$). Starting with $145$ gives 1 non-repeating term.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>Among all starting numbers below one million, the longest chain has 60 non-repeating terms. No starting number below one million gives more than 60.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For every starting number from 1 to 999,999 (both included), build its chain and count its non-repeating terms.</li>
+<li>Count how many starting numbers give exactly 60 non-repeating terms. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Factorial</b>, written $n!$: multiply together all the whole numbers from 1 up to $n$. $5! = 1 \times 2 \times 3 \times 4 \times 5 = 120$. By definition, $0! = 1$. In Python, <code>math.factorial(5)</code> gives 120.</li>
+<li><b>Term</b>: one number in a chain.</li>
+<li>$\to$: "leads to". $69 \to 363600$ means the rule turns 69 into 363600.</li>
+<li><b>Loop</b>: a group of numbers that the rule cycles through forever.</li>
+<li><b>Non-repeating terms</b>: the terms of a chain from the starting number up to, but not including, the first number that has appeared before.</li>
+<li><b>Below one million</b>: less than 1,000,000. The largest starting number is 999,999.</li>
+<li><b>Sixty</b>: 60. The original writes several numbers as words.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=74">Project Euler problem 74</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the examples: 69 gives a chain of 5 non-repeating terms, and 78 gives 4.
+2. Remember that 0! is 1.
+3. Many chains run into a number whose chain you have already followed. Could you reuse that work?

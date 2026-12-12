@@ -29,21 +29,6 @@ Problem 84: Monopoly Odds
 <p>If, instead of using two 6-sided dice, two 4-sided dice are used, find the six-digit modal string.</p>
 
 Hint:
-1. We need to simulate Monopoly board movement and calculate probabilities
-2. Strategy:
-   - Model board as Markov chain
-   - Simulate dice rolls and card draws
-   - Track landing probabilities
-3. Implementation:
-   - Create board representation
-   - Handle special squares (CC, CH, G2J)
-   - Simulate many turns
-4. Optimization:
-   - Use efficient probability calculation
-   - Consider mathematical properties
-   - Store transition probabilities
-5. Key points:
-   - Handle all special rules
-   - Consider card shuffling
-   - Track landing frequencies
-   - Use statistical analysis
+1. Start without the special squares: with two dice and no special rules, every square is visited equally often in the long run. Check that your program shows this.
+2. Add the rules one at a time: Go To Jail, then the cards, then three doubles in a row.
+3. Check on the 6-sided case before you change the dice: the three most popular squares should give 102400. Third and fourth place are very close, so a simulation needs tens of millions of rolls to separate them.

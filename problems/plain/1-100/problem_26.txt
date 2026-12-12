@@ -1,0 +1,57 @@
+Problem 26: Reciprocal Cycles
+
+<p><b>The setup</b></p>
+<p>A <b>unit fraction</b> is a fraction with 1 on top: $1/2$, $1/3$, $1/4$ and so on. This problem writes it as $1/d$, where $d$ is a positive whole number.</p>
+<p>Write $1/d$ as a decimal. One of two things happens:</p>
+<ul>
+<li>The decimal ends. For example, $1/8 = 0.125$.</li>
+<li>The decimal never ends. From some point on, the same block of digits repeats forever. For example, $1/3 = 0.3333\cdots$, where the block 3 repeats forever.</li>
+</ul>
+<p>The block that repeats forever is called the <b>recurring cycle</b>. Its length is the number of digits in the shortest block that repeats. The problem writes the recurring cycle inside parentheses.</p>
+<p>A decimal that ends has no recurring cycle.</p>
+
+<p><b>Example</b></p>
+<p>Here are the unit fractions with denominators 2 to 10:</p>
+$$\begin{align}
+1/2 &amp;= 0.5\\
+1/3 &amp;=0.(3)\\
+1/4 &amp;=0.25\\
+1/5 &amp;= 0.2\\
+1/6 &amp;= 0.1(6)\\
+1/7 &amp;= 0.(142857)\\
+1/8 &amp;= 0.125\\
+1/9 &amp;= 0.(1)\\
+1/10 &amp;= 0.1
+\end{align}$$
+<ul>
+<li>$0.(3)$ means $0.3333\cdots$. The recurring cycle is 3. It is 1 digit long.</li>
+<li>$0.1(6)$ means $0.166666\cdots$. The digit 1 comes before the cycle and is not part of it. The recurring cycle is 6. It is 1 digit long.</li>
+<li>$0.(142857)$ means $0.142857142857\cdots$. The recurring cycle is 142857. It is 6 digits long.</li>
+<li>$0.(1)$ means $0.1111\cdots$. The recurring cycle is 1 digit long.</li>
+<li>$1/2$, $1/4$, $1/5$, $1/8$ and $1/10$ end. They have no recurring cycle.</li>
+</ul>
+<p>So among the denominators 2 to 10, the longest recurring cycle belongs to $d = 7$. Its cycle is 6 digits long.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>For every positive whole number $d$ that is less than 1000, write $1/d$ as a decimal and find the length of its recurring cycle. The largest $d$ to test is 999.</li>
+<li>Find the $d$ whose recurring cycle is the longest. Exactly one $d$ has the longest cycle.</li>
+<li>That value of $d$ is the answer. The answer is $d$. It is not the length of the cycle.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Numerator</b>: the top number of a fraction. <b>Denominator</b>: the bottom number. In $1/7$ the numerator is 1 and the denominator is 7.</li>
+<li><b>Reciprocal</b> (in the title): the reciprocal of $d$ is $1/d$.</li>
+<li><b>Decimal fraction part</b>: the digits after the decimal point.</li>
+<li><b>Recurring</b>: repeating forever.</li>
+<li>$\cdots$: the digits continue in the same way without end.</li>
+<li>$d \lt 1000$: $d$ is less than 1000.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=26">Project Euler problem 26</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Work out 1/7 by long division on paper and watch the remainders.
+2. What must have happened in the long division at the moment the digits start to repeat?
+3. Ordinary decimal (floating point) numbers keep only about 16 digits, which is not enough to see a long cycle. Work with whole numbers instead.

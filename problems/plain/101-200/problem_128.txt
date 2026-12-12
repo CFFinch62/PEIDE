@@ -1,0 +1,69 @@
+Problem 128: Hexagonal Tile Differences
+
+<p><b>The setup</b></p>
+<p>This problem is about numbered six-sided tiles (hexagons) that fit together with no gaps, like a honeycomb.</p>
+<p><b>How the tiles are numbered</b></p>
+<ul>
+<li>Tile 1 is in the middle.</li>
+<li>A ring of 6 tiles surrounds tile 1. They are numbered 2 to 7. Tile 2 is directly above tile 1. The original problem calls this position "12 o'clock". The numbers then go around the ring anti-clockwise: tile 3 is to the upper left of tile 1, tile 4 to the lower left, tile 5 directly below, tile 6 to the lower right and tile 7 to the upper right.</li>
+<li>The next ring surrounds the first ring. It is numbered 8 to 19 in the same way. Tile 8 is directly above tile 2, and the numbers go around anti-clockwise. The ring ends with tile 19, which touches tile 8.</li>
+<li>The next rings are numbered 20 to 37, then 38 to 61, and so on. Each ring starts with the tile directly above the first tile of the ring before it. So tiles 1, 2, 8 and 20 are in one straight column, going upward.</li>
+<li>Rings are added without end. The tiles cover the whole plane.</li>
+</ul>
+<div class="center">
+<img src="resources/images/0128.png" class="dark_img" alt=""></div>
+<p>The picture shows tile 1 and the first three rings, which are tiles 2 to 37. Each tile has a flat top and a flat bottom. Tiles 8 and 17 are shaded because they are used in the examples below. The picture stops at tile 37, but the pattern continues outward.</p>
+
+<p><b>Neighbors and $\operatorname{PD}(n)$</b></p>
+<p>Two tiles are neighbors when they share an edge. Every tile has exactly 6 neighbors, because the rings go on without end.</p>
+<p>For a tile numbered $n$, do this:</p>
+<ol>
+<li>Find the numbers on its 6 neighbors.</li>
+<li>For each neighbor, find the difference between the neighbor's number and $n$. Subtract the smaller number from the larger, so the difference is never negative.</li>
+<li>Count how many of the 6 differences are prime numbers.</li>
+</ol>
+<p>That count is called $\operatorname{PD}(n)$. The number 1 is not a prime.</p>
+
+<p><b>Example</b></p>
+<p>Tile 8. Going clockwise and starting with the tile directly above it, its neighbors are 20, 37, 19, 2, 9 and 21. The differences are:</p>
+<ul>
+<li>$20 - 8 = 12$, not prime</li>
+<li>$37 - 8 = 29$, prime</li>
+<li>$19 - 8 = 11$, prime</li>
+<li>$8 - 2 = 6$, not prime</li>
+<li>$9 - 8 = 1$, not prime</li>
+<li>$21 - 8 = 13$, prime</li>
+</ul>
+<p>3 of the differences are prime. So $\operatorname{PD}(8) = 3$.</p>
+<p>Tile 17. Going clockwise and starting with the tile directly above it, its neighbors are 18, 34, 33, 16, 6 and 7. The differences are 1, 17, 16, 1, 11 and 10. Only 17 and 11 are prime. So $\operatorname{PD}(17) = 2$.</p>
+<p>The original problem states one more fact: $\operatorname{PD}(n)$ is never larger than 3, for any tile.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>Make a list of every tile number $n$ for which $\operatorname{PD}(n) = 3$, in increasing order. The 10th number in that list is 271.</p>
+<p>Tile 1 belongs to this list. Its neighbors are tiles 2 to 7, so its differences are 1, 2, 3, 4, 5 and 6. Three of them (2, 3 and 5) are prime, so $\operatorname{PD}(1) = 3$. Tile 1 is the 1st number in the list.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Make the list of every tile number $n$ for which $\operatorname{PD}(n) = 3$, in increasing order. Count positions in the list starting from 1.</li>
+<li>Find the number at position 2000 in that list. That number is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Hexagonal tile</b>: a flat tile with 6 straight sides of equal length.</li>
+<li><b>12 o'clock</b>: straight up, where the 12 is on a clock face.</li>
+<li><b>Anti-clockwise</b>: turning in the opposite direction to the hands of a clock. Also called counterclockwise.</li>
+<li><b>Clockwise</b>: turning in the same direction as the hands of a clock.</li>
+<li><b>Neighbor</b>: a tile that shares an edge with the tile you are looking at. The original problem spells it "neighbour".</li>
+<li><b>Difference</b>: the result of subtracting the smaller of two numbers from the larger. In Python, <code>abs(8 - 20)</code> gives 12.</li>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li>$\operatorname{PD}(n)$: for tile $n$, the number of its 6 differences that are prime.</li>
+<li><b>Ascending order</b>: from smallest to largest.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=128">Project Euler problem 128</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

@@ -14,21 +14,6 @@ XVI</p>
 <p class="smaller">Note: You can assume that all the Roman numerals in the file contain no more than four consecutive identical units.</p>
 
 Hint:
-1. We need to convert Roman numerals to minimal form and count saved characters
-2. Strategy:
-   - Parse Roman numerals
-   - Convert to decimal
-   - Convert back to minimal form
-3. Implementation:
-   - Read and parse file
-   - Handle Roman numeral rules
-   - Calculate character savings
-4. Optimization:
-   - Use efficient conversion
-   - Consider numeral patterns
-   - Store conversion rules
-5. Key points:
-   - Follow Roman numeral rules
-   - Find minimal representation
-   - Count character differences
-   - Handle all valid forms
+1. Check on the example: sixteen written the shortest way is XVI.
+2. The answer is the number of letters saved over the whole file, not the numerals themselves.
+3. You do not need to shorten the letters directly. What does each line of the file stand for?

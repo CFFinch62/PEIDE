@@ -16,7 +16,6 @@ $$\begin{align}
 <p>Find the value of $d \lt 1000$ for which $1/d$ contains the longest recurring cycle in its decimal fraction part.</p>
 
 Hint:
-1. Implement long division to find the decimal representation
-2. Track remainders to detect cycles
-3. Find the length of the recurring cycle
-4. Keep track of the maximum cycle length
+1. Work out 1/7 by long division on paper and watch the remainders.
+2. What must have happened in the long division at the moment the digits start to repeat?
+3. Ordinary decimal (floating point) numbers keep only about 16 digits, which is not enough to see a long cycle. Work with whole numbers instead.

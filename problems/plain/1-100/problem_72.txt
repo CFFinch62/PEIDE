@@ -1,0 +1,50 @@
+Problem 72: Counting Fractions
+
+<p><b>The setup</b></p>
+<p>This problem is about fractions written as $\dfrac n d$, where $n$ (the top number) and $d$ (the bottom number) are positive whole numbers.</p>
+
+<p><b>Reduced proper fractions</b></p>
+<p>The fraction $\dfrac n d$ is called a reduced proper fraction when both of these are true:</p>
+<ul>
+<li>$n$ is smaller than $d$. This makes the fraction smaller than 1. That is what "proper" means.</li>
+<li>No whole number larger than 1 divides both $n$ and $d$ evenly. So the fraction cannot be simplified. That is what "reduced" means. The original writes this as $\operatorname{HCF}(n,d)=1$.</li>
+</ul>
+<p>For example, $\dfrac 3 8$ is a reduced proper fraction. $\dfrac 2 4$ is not, because 2 divides both 2 and 4. $\dfrac 8 3$ is not, because 8 is not smaller than 3.</p>
+<p>Because simplified forms are the only ones allowed, no two reduced proper fractions have the same value.</p>
+
+<p><b>The set of fractions</b></p>
+<p>Pick a limit for the bottom number $d$. Collect every reduced proper fraction whose $d$ is at most that limit. The problem asks how many fractions are in that collection.</p>
+<p>The smallest possible $d$ is 2, because $n$ must be at least 1 and smaller than $d$.</p>
+
+<p><b>Example</b></p>
+<p>With the limit $d \le 8$, the bottom number can be 2, 3, 4, 5, 6, 7 or 8. All the reduced proper fractions, sorted from smallest to largest, are:</p>
+$$\frac 1 8, \frac 1 7, \frac 1 6, \frac 1 5, \frac 1 4, \frac 2 7, \frac 1 3, \frac 3 8, \frac 2 5, \frac 3 7, \frac 1 2, \frac 4 7, \frac 3 5, \frac 5 8, \frac 2 3, \frac 5 7, \frac 3 4, \frac 4 5, \frac 5 6, \frac 6 7, \frac 7 8$$
+<p>There are 21 fractions in this list.</p>
+<p>The sorting only makes the list easier to read. It does not change the count.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Use the limit $d \le 1\,000\,000$. So $d$ can be any whole number from 2 to 1,000,000 (both 2 and 1,000,000 are included).</li>
+<li>Count every reduced proper fraction with such a $d$. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$\dfrac n d$: $n$ divided by $d$.</li>
+<li><b>Numerator</b>: the top number of a fraction, here $n$. <b>Denominator</b>: the bottom number, here $d$.</li>
+<li><b>Positive integer</b>: a whole number that is 1 or more.</li>
+<li>$n \lt d$: $n$ is less than $d$.</li>
+<li>$\operatorname{HCF}(n,d)$: the highest common factor of $n$ and $d$. It is the largest whole number that divides both evenly. It is the same thing as the greatest common divisor. In Python, <code>math.gcd(n, d)</code>.</li>
+<li>$\operatorname{HCF}(n,d)=1$: $n$ and $d$ share no common factor larger than 1.</li>
+<li>$d \le 8$: $d$ is at most 8.</li>
+<li>$1\,000\,000$: one million. The original writes it with small gaps instead of commas.</li>
+<li><b>Set</b>: a collection in which nothing appears twice. <b>Element</b>: one member of a set. Here each element is one fraction.</li>
+<li><b>Ascending order of size</b>: sorted from the smallest value to the largest value.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=72">Project Euler problem 72</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the small case: for d up to 8 there are 21 fractions.
+2. For one denominator d, how many numerators give a fraction that cannot be reduced? Count them for d = 2 to 8 and compare with the list.
+3. Problems 69 and 70 use a function that counts exactly this.

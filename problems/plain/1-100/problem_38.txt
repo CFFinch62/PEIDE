@@ -1,0 +1,51 @@
+Problem 38: Pandigital Multiples
+
+<p><b>The setup</b></p>
+<p><b>Concatenated product</b></p>
+<p>Start with a positive whole number and a count $n$. Then:</p>
+<ol>
+<li>Multiply the starting number by 1, by 2, by 3, and so on up to $n$. This gives $n$ products.</li>
+<li>Write the products one after another, in that order, with nothing between them. Read the result as one long number.</li>
+</ol>
+<p>This long number is called the <b>concatenated product</b> of the starting number and $(1, 2, \dots, n)$.</p>
+<p><b>1 to 9 pandigital</b></p>
+<p>A number is <b>1 to 9 pandigital</b> when it has exactly 9 digits and uses each of the digits 1, 2, 3, 4, 5, 6, 7, 8 and 9 exactly once. It never contains the digit 0.</p>
+
+<p><b>Example</b></p>
+<p>Start with 192 and use $n = 3$:</p>
+$$\begin{align}
+192 \times 1 &amp;= 192\\
+192 \times 2 &amp;= 384\\
+192 \times 3 &amp;= 576
+\end{align}$$
+<p>Writing 192, 384 and 576 one after another gives 192384576. This number has 9 digits and uses each digit from 1 to 9 exactly once. So 192384576 is 1 to 9 pandigital. It is the concatenated product of 192 and $(1,2,3)$.</p>
+<p>Start with 9 and use $n = 5$. The products are 9, 18, 27, 36 and 45. Writing them one after another gives 918273645. This is also 1 to 9 pandigital. It is the concatenated product of 9 and $(1,2,3,4,5)$.</p>
+
+<p><b>What to find</b></p>
+<p>Two things are free to choose:</p>
+<ul>
+<li>The starting number. It can be any positive whole number.</li>
+<li>The count $n$. It can be any whole number greater than 1. So the starting number is always multiplied by at least 1 and 2.</li>
+</ul>
+<ol>
+<li>Consider every choice of starting number and $n$ whose concatenated product is a 9-digit number that is 1 to 9 pandigital.</li>
+<li>Among all those 9-digit numbers, find the largest one.</li>
+<li>That 9-digit number is the answer. The answer is the pandigital number. It is not the starting number.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Concatenate</b>: join end to end. In Python, <code>str(192) + str(384) + str(576)</code> gives <code>'192384576'</code>.</li>
+<li><b>Product</b>: the result of a multiplication.</li>
+<li><b>Integer</b>: a whole number. The original says "an integer" for the starting number.</li>
+<li>$(1, 2, \dots, n)$: the whole numbers from 1 up to $n$, in order. With $n = 3$ this is $(1,2,3)$.</li>
+<li>$n \gt 1$: $n$ is greater than 1.</li>
+<li><b>Multiples</b> (in the title): the results of multiplying one number by 1, 2, 3 and so on.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=38">Project Euler problem 38</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the examples: 192 gives 192384576, and 9 gives 918273645.
+2. n must be at least 2, so the starting number is multiplied by at least 1 and 2. What does that say about how many digits the starting number can have?
+3. The example 918273645 already starts with 9. What must the starting number of any larger result begin with?

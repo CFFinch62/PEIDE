@@ -5,7 +5,6 @@ Problem 17: Number Letter Counts
 <br><p class="note"><b>NOTE:</b> Do not count spaces or hyphens. For example, $342$ (three hundred and forty-two) contains $23$ letters and $115$ (one hundred and fifteen) contains $20$ letters. The use of "and" when writing out numbers is in compliance with British usage.</p>
 
 Hint:
-1. Create a function to convert numbers to words
-2. Handle special cases for numbers 1-19, 20-99, and 100-999
-3. Count the letters in each word (excluding spaces and hyphens)
-4. Sum the letter counts for all numbers from 1 to 1000
+1. Check on the small cases: one to five uses 19 letters, 342 uses 23 letters, and 115 uses 20 letters.
+2. Look for the parts that repeat: the words for 1 to 9 appear again inside 21 to 29, 31 to 39 and so on, and inside every hundred.
+3. Check your spelling of every number word, and check where 'and' is used. Small spelling slips are the usual cause of a wrong answer here.

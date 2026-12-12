@@ -1,0 +1,36 @@
+Problem 193: Squarefree Numbers
+
+<p><b>The setup</b></p>
+<p>The square of a prime is that prime multiplied by itself. The squares of the first few primes are $2 \times 2 = 4$, $3 \times 3 = 9$, $5 \times 5 = 25$ and $7 \times 7 = 49$.</p>
+<p>A positive whole number $n$ is called <b>squarefree</b> when no square of a prime divides it evenly. If at least one square of a prime divides $n$ evenly, then $n$ is not squarefree.</p>
+
+<p><b>Example</b></p>
+<p>Among the numbers from 1 to 12:</p>
+<ul>
+<li>1, 2, 3, 5, 6, 7, 10 and 11 are squarefree. Neither 4 nor 9 divides any of them evenly.</li>
+<li>4, 8, 9 and 12 are not squarefree. 4 divides 4, 8 and 12 evenly. 9 divides 9 evenly.</li>
+</ul>
+<p>The number 1 is squarefree.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Consider every positive whole number below $2^{50}$. $2^{50}$ is 1125899906842624. The numbers to consider start at 1 and end at 1125899906842623. The number $2^{50}$ itself is not included.</li>
+<li>Count the ones that are squarefree. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Prime</b>: a whole number larger than 1 that can only be divided evenly by 1 and by itself. The first few are 2, 3, 5, 7, 11.</li>
+<li><b>Square</b>: a number multiplied by itself. The square of 3 is 9.</li>
+<li><b>Divides</b>: $a$ divides $n$ when $n$ divided by $a$ leaves no remainder. 4 divides 12, because $12 = 4 \times 3$. In Python, <code>12 % 4</code> gives 0.</li>
+<li><b>Positive integer</b>: a whole number that is 1 or larger.</li>
+<li>$2^{50}$: 2 multiplied by itself, using 2 a total of 50 times. In Python, <code>2**50</code>.</li>
+<li><b>Below</b>: less than.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=193">Project Euler problem 193</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

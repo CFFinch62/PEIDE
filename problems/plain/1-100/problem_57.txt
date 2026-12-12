@@ -1,0 +1,47 @@
+Problem 57: Square Root Convergents
+
+<p><b>The setup</b></p>
+<p>The square root of 2 can be written as a fraction that never ends. Its bottom part contains another fraction, whose bottom part contains another fraction, and so on forever:</p>
+<p class="center">$\sqrt 2 =1+ \frac 1 {2+ \frac 1 {2 +\frac 1 {2+ \dots}}}$</p>
+<p>This is called an infinite continued fraction. The pattern is always the same: every bottom part is "2 plus 1 over the next bottom part".</p>
+<p><b>Expansions</b></p>
+<p>Cut the pattern off after a number of steps and you get an ordinary fraction. The original problem calls each cut-off version an <b>expansion</b>. It also calls them iterations.</p>
+<ul>
+<li>The 1st expansion is $1 + \frac 1 2$.</li>
+<li>To get the next expansion, take the current one and replace the very last 2 (the one at the bottom) with $2 + \frac 1 2$.</li>
+</ul>
+<p>So the 1st expansion contains one fraction, the 2nd contains two nested fractions, the 3rd contains three, and so on.</p>
+<p>Each expansion can be worked out into a single fraction: one whole number over another. The top number is the <b>numerator</b>. The bottom number is the <b>denominator</b>. Write the fraction in lowest terms, as the original problem does in its examples.</p>
+
+<p><b>Example</b></p>
+<p>The first four expansions are:</p>
+<p>$1 + \frac 1 2 = \frac  32 = 1.5$<br>
+$1 + \frac 1 {2 + \frac 1 2} = \frac 7 5 = 1.4$<br>
+$1 + \frac 1 {2 + \frac 1 {2+\frac 1 2}} = \frac {17}{12} = 1.41666 \dots$<br>
+$1 + \frac 1 {2 + \frac 1 {2+\frac 1 {2+\frac 1 2}}} = \frac {41}{29} = 1.41379 \dots$<br></p>
+<p>The 5th, 6th and 7th expansions are $\frac {99}{70}$, $\frac {239}{169}$ and $\frac {577}{408}$.</p>
+<p>The 8th expansion is $\frac {1393}{985}$. Its numerator, 1393, has 4 digits. Its denominator, 985, has 3 digits. This is the first expansion in which the numerator has more digits than the denominator. In each of the first seven expansions the numerator and the denominator have the same number of digits.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Work out the first 1000 expansions, from the 1st to the 1000th. Write each one as a single fraction in lowest terms.</li>
+<li>Count the expansions in which the numerator has more digits than the denominator. The 8th expansion is one of them. That count is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li>$\sqrt 2$: the square root of 2. It is the number that gives 2 when multiplied by itself. It is about 1.41421. In Python, <code>2 ** 0.5</code>.</li>
+<li>$\frac 1 2$: a fraction, 1 divided by 2.</li>
+<li><b>Numerator</b>: the top number of a fraction. <b>Denominator</b>: the bottom number. In $\frac {17}{12}$ the numerator is 17 and the denominator is 12.</li>
+<li><b>Lowest terms</b>: no whole number larger than 1 divides both the numerator and the denominator. $\frac 3 2$ is in lowest terms. $\frac 6 4$ is the same value but is not in lowest terms.</li>
+<li><b>Continued fraction</b>: a fraction whose bottom part contains another fraction, which may contain another, and so on.</li>
+<li><b>Convergents</b>: the title's word for the expansions.</li>
+<li>$\dots$: "and so on". After a decimal such as 1.41666 it means more digits follow.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=57">Project Euler problem 57</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint:
+1. Check on the list in the problem: the eighth expansion, 1393/985, is the first with more digits on top.
+2. Keep the top and the bottom of each fraction as two separate whole numbers. Decimal numbers lose the digits you need.
+3. Look at the fractions 3/2, 7/5, 17/12, 41/29. Can you see how to get the next top and bottom from the ones before?

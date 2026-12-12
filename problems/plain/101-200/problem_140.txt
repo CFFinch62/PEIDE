@@ -1,0 +1,98 @@
+Problem 140: Modified Fibonacci Golden Nuggets
+
+<p><b>The setup</b></p>
+<p>This problem builds a sum with infinitely many terms from a sequence called $G$ and a number $x$. It then asks which whole numbers that sum can equal when $x$ is a fraction.</p>
+<p><b>The sequence $G$</b></p>
+<p>The sequence is written $G_1, G_2, G_3$, and so on. $G_k$ is the term at position $k$.</p>
+<ul>
+<li>$G_1 = 1$ and $G_2 = 4$.</li>
+<li>Every later term is the sum of the two terms before it: $G_k = G_{k-1} + G_{k-2}$.</li>
+</ul>
+<p>The sequence starts $1, 4, 5, 9, 14, 23, \dots$</p>
+<p>This is the same rule as the Fibonacci sequence, with a different second term. That is why the title says "Modified Fibonacci".</p>
+
+<p><b>The infinite sum $A_G(x)$</b></p>
+<p>Pick a number $x$. It does not have to be a whole number. Then form this list of terms, which never ends:</p>
+<ul>
+<li>term 1 is $x \times G_1$</li>
+<li>term 2 is $x^2 \times G_2$</li>
+<li>term 3 is $x^3 \times G_3$</li>
+<li>and so on: term $k$ is $x^k \times G_k$</li>
+</ul>
+<p>$A_G(x)$ is the result of adding all of these terms together:</p>
+$$A_G(x) = x G_1 + x^2 G_2 + x^3 G_3 + \cdots$$
+
+<p><b>What it means for an infinite sum to have a value</b></p>
+<p>You cannot finish adding infinitely many terms. The value of an infinite sum is defined in this way:</p>
+<ol>
+<li>Add the terms one at a time, in order, and write down the running total after each term.</li>
+<li>For some values of $x$, the running totals settle toward one fixed number. They get closer and closer to it. By adding enough terms you can get as close to it as you like, and the totals stay that close from then on.</li>
+<li>That fixed number is the value of $A_G(x)$.</li>
+</ol>
+<p>For other values of $x$ the running totals never settle. For example, with $x = 1$ the running totals are 1, 5, 10, 19, 33, 56, and they keep growing without limit. For such an $x$, $A_G(x)$ has no value, and that $x$ plays no part in this problem.</p>
+
+<p><b>Example</b></p>
+<p>Take $x = \tfrac{1}{2}$. The first five terms are $\tfrac{1}{2}$, $\tfrac{4}{4}$, $\tfrac{5}{8}$, $\tfrac{9}{16}$ and $\tfrac{14}{32}$. Each one is a term of $G$ divided by a power of 2.</p>
+<p>The running total is:</p>
+<ul>
+<li>3.125 after 5 terms</li>
+<li>about 4.35059 after 10 terms</li>
+<li>about 4.92200 after 20 terms</li>
+<li>about 4.99887 after 40 terms</li>
+<li>about 4.99998 after 60 terms</li>
+</ul>
+<p>The running totals settle toward 5. So $A_G(\tfrac{1}{2}) = 5$. This agrees with the last row of the table below.</p>
+
+<p><b>Which values of $x$ give a whole number</b></p>
+<p>This problem is only interested in values of $x$ for which $A_G(x)$ is a positive whole number: 1, 2, 3, and so on.</p>
+<p>The table below is from the original problem. For each of the whole numbers 1 to 5, it shows the value of $x$ that makes $A_G(x)$ equal to that whole number.</p>
+<div class="center">
+<table cellspacing="0" cellpadding="2" border="1" align="center"><tr><th>$x$</th><th width="50">$A_G(x)$</th>
+</tr><tr><td>$\frac{\sqrt{5}-1}{4}$</td><td>$1$</td>
+</tr><tr><td>$\tfrac{2}{5}$</td><td>$2$</td>
+</tr><tr><td>$\frac{\sqrt{22}-2}{6}$</td><td>$3$</td>
+</tr><tr><td>$\frac{\sqrt{137}-5}{14}$</td><td>$4$</td>
+</tr><tr><td>$\tfrac{1}{2}$</td><td>$5$</td>
+</tr></table></div>
+<p>As decimals, the five values of $x$ are about 0.309017, 0.4, 0.448403, 0.478907 and 0.5.</p>
+<p>Two of these five values of $x$ are rational numbers: $\tfrac{2}{5}$ and $\tfrac{1}{2}$. The other three contain a square root that does not come out as a rational number, so they are not rational.</p>
+
+<p><b>What a golden nugget is</b></p>
+<p>A positive whole number is called a <b>golden nugget</b> when it is the value of $A_G(x)$ for an $x$ that is a rational number.</p>
+<p>The golden nugget is the value of $A_G(x)$. It is not $x$.</p>
+<p>From the table: 2 and 5 are golden nuggets, because $A_G(\tfrac{2}{5}) = 2$ and $A_G(\tfrac{1}{2}) = 5$, and both $\tfrac{2}{5}$ and $\tfrac{1}{2}$ are rational. The numbers 1, 3 and 4 are not golden nuggets, because their values of $x$ are not rational.</p>
+<p>List the golden nuggets from smallest to largest. 2 is the 1st golden nugget and 5 is the 2nd. They become rarer as the numbers grow.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>The 20th golden nugget is 211345365.</p>
+
+<p><b>What to find</b></p>
+<ol>
+<li>List the golden nuggets in increasing order. Count positions in the list starting from 1.</li>
+<li>Take the first 30 golden nuggets in that list. These are the 30 smallest.</li>
+<li>Add up those 30 numbers. That total is the answer.</li>
+</ol>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Sequence</b>: a list of numbers in a fixed order.</li>
+<li><b>Term</b>: one item in a sequence or one of the pieces being added in a sum.</li>
+<li>$G_k$: the term at position $k$ of the sequence $G$. The small lowered $k$ is a position number, not a multiplication. $G_{k-1}$ and $G_{k-2}$ are the two terms just before $G_k$.</li>
+<li><b>Second order recurrence relation</b>: the original problem's name for a rule that builds each new term from the 2 terms before it. Here the rule is $G_k = G_{k-1} + G_{k-2}$.</li>
+<li>$x^k$: $x$ multiplied by itself, using $x$ a total of $k$ times. $(\tfrac{1}{2})^3 = \tfrac{1}{2} \times \tfrac{1}{2} \times \tfrac{1}{2} = \tfrac{1}{8}$.</li>
+<li>$x G_1$: $x$ multiplied by $G_1$. Symbols written side by side mean multiply.</li>
+<li>$A_G(x)$: the value of the infinite sum for the chosen $x$. The small lowered $G$ is part of the name. It says the sum is built from the sequence $G$.</li>
+<li><b>Infinite polynomial series</b>: the original problem's name for this kind of sum. It is a sum of powers of $x$, each multiplied by a fixed number, that goes on without end.</li>
+<li>$\dots$ and $\cdots$: "and so on in the same way, without end".</li>
+<li><b>Positive integer</b>, <b>natural number</b>: a whole number that is 1 or larger.</li>
+<li><b>Rational number</b>: a number that can be written exactly as one whole number divided by another, such as $\tfrac{1}{2}$ or $\tfrac{2}{5}$. Whole numbers are rational too.</li>
+<li>$\sqrt{5}$: the square root of 5. It is the positive number that gives 5 when multiplied by itself, about 2.236068. It is not a rational number.</li>
+<li>$\frac{\sqrt{5}-1}{4}$: take the square root of 5, subtract 1, then divide the result by 4.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=140">Project Euler problem 140</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem

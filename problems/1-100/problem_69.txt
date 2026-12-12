@@ -47,21 +47,6 @@ Problem 69: Totient Maximum
 <p>Find the value of $n\leq 1\,000\,000$ for which $n/\phi(n)$ is a maximum.</p>
 
 Hint:
-1. We need to find n that maximizes n/φ(n) up to one million
-2. Strategy:
-   - Calculate φ(n) for each number
-   - Calculate n/φ(n) ratio
-   - Keep track of maximum ratio and corresponding n
-3. Implementation:
-   - Use Euler's product formula for φ(n)
-   - Generate prime factors efficiently
-   - Handle large numbers carefully
-4. Optimization:
-   - Use sieve to find prime factors
-   - Consider that n/φ(n) is maximized when n has many prime factors
-   - Look for patterns in the ratios
-5. Key points:
-   - φ(n) counts numbers coprime to n
-   - n/φ(n) ratio is key
-   - Need efficient prime factorization
-   - Consider mathematical properties of the ratio
+1. Check on the table: for n up to 10 the largest value of n/phi(n) is 3, at n = 6.
+2. Add a column to the table with the prime factors of each n. Compare the numbers that have a high n/phi(n) with those that have a low one.
+3. What kind of number has few numbers below it that are relatively prime to it?

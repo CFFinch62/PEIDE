@@ -1,0 +1,61 @@
+Problem 115: Counting Block Combinations II
+
+<p><b>The setup</b></p>
+<p>Picture a row of black squares in a straight line. Each square is 1 unit long. The row is $n$ units long, so it has $n$ squares.</p>
+<p>Red blocks are placed on the row. Each red block covers some squares that are next to each other. The rules are:</p>
+<ul>
+<li>Every red block is at least $m$ units long. It can be longer, up to the length of the whole row. Its length is a whole number of units.</li>
+<li>Every red block lies fully inside the row and covers whole squares.</li>
+<li>Any two red blocks have at least 1 black square between them. Red blocks never touch each other and never overlap.</li>
+<li>The red blocks in a row can have different lengths.</li>
+<li>A row can hold any number of red blocks that fit. It can also hold no red blocks at all. The row that is all black counts as 1 way.</li>
+</ul>
+<p>Each different result is 1 way of filling the row. Two ways are different when at least 1 square is red in one of them and black in the other.</p>
+<p>$F(m, n)$ is the number of ways of filling a row that is $n$ units long when every red block is at least $m$ units long. The original problem calls $F$ the fill-count function.</p>
+<p>In this problem $m$ is given. The row length $n$ is not given. You search for it.</p>
+
+<p><b>Example</b></p>
+<p>Problem 114 uses the same rules with $m = 3$. It states that a row 7 units long can be filled in 17 ways. So $F(3, 7) = 17$.</p>
+
+<p><b>A known result you can test against</b></p>
+<p>For $m = 3$:</p>
+<ul>
+<li>$F(3, 29) = 673135$. This is not more than one million.</li>
+<li>$F(3, 30) = 1089155$. This is more than one million.</li>
+<li>So for $m = 3$, the smallest $n$ for which $F(m, n)$ is more than one million is $n = 30$.</li>
+</ul>
+<p>For $m = 10$:</p>
+<ul>
+<li>$F(10, 56) = 880711$. This is not more than one million.</li>
+<li>$F(10, 57) = 1148904$. This is more than one million.</li>
+<li>So for $m = 10$, the smallest $n$ for which $F(m, n)$ is more than one million is $n = 57$.</li>
+</ul>
+
+<p><b>What to find</b></p>
+<ol>
+<li>Take $m = 50$. Every red block is at least 50 units long.</li>
+<li>Find the smallest row length $n$ for which $F(50, n)$ is more than one million (1000000). A value of exactly 1000000 is not enough.</li>
+<li>That value of $n$ is the answer. The answer is the row length, not the number of ways.</li>
+</ol>
+
+<p><b>Note from the original problem</b></p>
+<p>This is a more difficult version of <a href="https://projecteuler.net/problem=114">Problem 114</a>.</p>
+
+<p><b>Words and symbols</b></p>
+<ul>
+<li><b>Unit</b>: the length of 1 square.</li>
+<li><b>Block</b>: one red piece that covers $m$ or more squares in a line.</li>
+<li><b>Minimum length</b>: the shortest length allowed.</li>
+<li>$F(m, n)$: the number of ways of filling a row of $n$ units when the minimum block length is $m$. The first number in the brackets is $m$ and the second is $n$.</li>
+<li><b>Fill-count function</b>: the original problem's name for $F$.</li>
+<li><b>Exceeds</b>: is more than.</li>
+<li><b>Least value</b>: the smallest value.</li>
+<li><b>Black square</b>: an uncovered square. Problem 114 calls the uncovered squares grey. The color makes no difference to the counting.</li>
+</ul>
+
+<p class="smaller"><i>Plain-language adaptation of <a href="https://projecteuler.net/problem=115">Project Euler problem 115</a>. The original problem and this adaptation are licensed CC BY-NC-SA 4.0.</i></p>
+
+Hint: 
+1. Break down the problem into smaller steps
+2. Consider mathematical properties that might simplify the solution
+3. Think about efficient algorithms to solve this type of problem
